@@ -21,6 +21,8 @@
 		<module>gwt</module>
 		<module>entity</module>
 		<module>gwt-dev-peer</module>
+		<module>impl/jboss-hibernate</module>
+		<module>servlet</module>
 	</modules>
 
 	<dependencies>

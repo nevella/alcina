@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.commonmark.Extension;
 import org.commonmark.ext.gfm.tables.TablesExtension;
 import org.commonmark.node.Node;
@@ -13,25 +13,25 @@ import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
 import org.openqa.selenium.WebElement;
 
-import cc.alcina.framework.dev.webdriver.WDUtils.TimedOutException;
-import cc.alcina.framework.dev.webdriver.WdExec;
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.process.ProcessObservers;
 import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.CommonUtils;
+import cc.alcina.framework.dev.webdriver.WDUtils.TimedOutException;
+import cc.alcina.framework.dev.webdriver.WdExec;
 import cc.alcina.framework.entity.Configuration;
 import cc.alcina.framework.entity.Io;
 import cc.alcina.framework.entity.util.JacksonUtils;
-import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
-import cc.alcina.framework.gwtpeer.client.dom.DomNodeBuilder;
 import cc.alcina.framework.gwt.client.tour.Tour;
 import cc.alcina.framework.gwt.client.tour.Tour.ConditionEvaluator;
 import cc.alcina.framework.gwt.client.tour.Tour.PopupInfo;
 import cc.alcina.framework.gwt.client.tour.Tour.Step;
 import cc.alcina.framework.gwt.client.tour.TourManager;
 import cc.alcina.framework.gwt.client.tour.TourManager.UIRenderer;
+import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.gwtpeer.client.dom.DomNodeBuilder;
 
 public class UIRendererWd extends UIRenderer {
 	public static UIRendererWd get() {

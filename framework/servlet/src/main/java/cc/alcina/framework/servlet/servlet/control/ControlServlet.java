@@ -9,7 +9,7 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -311,7 +311,7 @@ public class ControlServlet extends AlcinaServlet {
 				.replaceFirst("https?://(.+?)/.+", "$1");
 		String html = String.format(
 				"<html><head><style>body{font-family:courier;white-space:pre;font-size:13px}</style><title>%s control servlet</title></head><body>%s</body></html>",
-				host, StringEscapeUtils.escapeHtml(s));
+				host, StringEscapeUtils.escapeHtml4(s));
 		resp.getWriter().write(html);
 		resp.getWriter().close();
 	}

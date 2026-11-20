@@ -31,11 +31,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
 
 import cc.alcina.framework.common.client.Preconditions;
-
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.context.LooseContext;
 import cc.alcina.framework.common.client.domain.Domain;
@@ -1690,7 +1689,7 @@ public abstract class DevConsoleCommand {
 			if ("".isEmpty()) {
 				throw new RuntimeException("some eclipse build problem...");
 			}
-			jsun = StringEscapeUtils.unescapeJavaScript(jsun);
+			jsun = StringEscapeUtils.unescapeEcmaScript(jsun);
 			System.out.println(jsun);
 			console.setClipboardContents(jsun);
 			System.out.println("\n");

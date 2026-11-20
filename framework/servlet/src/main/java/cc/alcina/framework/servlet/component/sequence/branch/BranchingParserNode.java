@@ -2,19 +2,19 @@ package cc.alcina.framework.servlet.component.sequence.branch;
 
 import java.util.List;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 
-import cc.alcina.framework.gwtpeer.client.dom.Location;
-import cc.alcina.framework.gwtpeer.client.dom.Location.Range;
-import cc.alcina.framework.gwtpeer.client.dom.Measure;
-import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.Branch;
-import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.BranchNode;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.FormatBuilder;
 import cc.alcina.framework.common.client.util.HasStringRepresentation;
 import cc.alcina.framework.common.client.util.NestedName;
 import cc.alcina.framework.gwt.client.dirndl.model.HasClassNames;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
+import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.Branch;
+import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.BranchNode;
+import cc.alcina.framework.gwtpeer.client.dom.Location;
+import cc.alcina.framework.gwtpeer.client.dom.Location.Range;
+import cc.alcina.framework.gwtpeer.client.dom.Measure;
 
 /**
  * <p>
@@ -139,7 +139,7 @@ class BranchingParserNode extends Model
 				int end = Math.min(startIndex + maxChars, docEndIndex);
 				Range range = new Location.Range(preMatchStart, preMatchStart
 						.textRelativeLocation(end - startIndex, false));
-				format.append(StringEscapeUtils.escapeHtml(range.text()));
+				format.append(StringEscapeUtils.escapeHtml4(range.text()));
 			} else {
 				int matchStart = match.start.getIndex();
 				format.append("<div>");
@@ -156,7 +156,7 @@ class BranchingParserNode extends Model
 					Range range = new Location.Range(preMatchStart,
 							preMatchStart.textRelativeLocation(end - startIndex,
 									false));
-					format.append(StringEscapeUtils.escapeHtml(range.text()));
+					format.append(StringEscapeUtils.escapeHtml4(range.text()));
 					if (ellipses) {
 						format.append("...");
 					}
@@ -174,7 +174,7 @@ class BranchingParserNode extends Model
 						format.append(match.markup());
 					} else {
 						format.append(
-								StringEscapeUtils.escapeHtml(match.text()));
+								StringEscapeUtils.escapeHtml4(match.text()));
 					}
 					format.append("</match>");
 				}
@@ -187,7 +187,7 @@ class BranchingParserNode extends Model
 					int end = Math.min(postMatchStart + 30, docEndIndex);
 					Range range = new Location.Range(match.end, match.end
 							.textRelativeLocation(end - postMatchStart, false));
-					format.append(StringEscapeUtils.escapeHtml(range.text()));
+					format.append(StringEscapeUtils.escapeHtml4(range.text()));
 					if (ellipses) {
 						format.append("...");
 					}

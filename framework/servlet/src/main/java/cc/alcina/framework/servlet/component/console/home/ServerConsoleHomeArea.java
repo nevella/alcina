@@ -13,6 +13,7 @@ import cc.alcina.framework.servlet.component.console.ServerConsoleContents;
 import cc.alcina.framework.servlet.component.console.ServerConsolePlace;
 import cc.alcina.framework.servlet.component.console.rcs.RomcomSessionPlace;
 
+//
 @Registration({ ServerConsoleContents.class, ServerConsoleHomePlace.class })
 class ServerConsoleHomeArea extends ServerConsoleContents {
 	Heading heading = new Heading("Server console");

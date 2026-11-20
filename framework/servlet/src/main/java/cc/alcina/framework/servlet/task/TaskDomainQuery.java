@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 
 import cc.alcina.framework.common.client.domain.Domain.EntityTreeLogger;
 import cc.alcina.framework.common.client.job.Task;

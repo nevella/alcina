@@ -7,11 +7,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
-import cc.alcina.framework.gwtpeer.client.dom.DomNodeHtmlTableBuilder;
 import cc.alcina.framework.common.client.entity.ClientLogRecord;
 import cc.alcina.framework.common.client.logic.domaintransform.PersistentImpl;
 import cc.alcina.framework.common.client.logic.permissions.Permissions;
@@ -22,6 +19,9 @@ import cc.alcina.framework.common.client.util.FormatBuilder;
 import cc.alcina.framework.entity.Io;
 import cc.alcina.framework.entity.XmlUtils;
 import cc.alcina.framework.entity.logic.EntityLayerUtils;
+import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.gwtpeer.client.dom.DomNodeHtmlTableBuilder;
 import cc.alcina.framework.servlet.publication.ContentRenderer.ContentRendererResults;
 import cc.alcina.framework.servlet.publication.Publisher.PublicationPersister;
 
@@ -66,7 +66,7 @@ public class PublicationViews {
 				.getContentRendererResults(publication);
 		String nodeHtml = crr.htmlContent;
 		nodeHtml = nodeHtml.replaceFirst("(?si)<html>(.+)</html>.*", "$1");
-		nodeHtml = StringEscapeUtils.escapeJavaScript(nodeHtml);
+		nodeHtml = StringEscapeUtils.escapeEcmaScript(nodeHtml);
 		FormatBuilder fb = new FormatBuilder();
 		fb.line("var content=\"%s\";", nodeHtml);
 		fb.line("document.getElementById('content-frame').contentDocument.documentElement.innerHTML= content;");

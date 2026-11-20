@@ -15,7 +15,7 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -276,7 +276,7 @@ public class RemoteComponentHandler {
 				logger.warn("Exception creating session", e);
 			}
 			if (session != null) {
-				String sessionJson = StringEscapeUtils.escapeJavaScript(
+				String sessionJson = StringEscapeUtils.escapeEcmaScript(
 						ReflectiveSerializer.serializeForRpc(session));
 				String websocketTransportClientPrefix = featurePath.isEmpty()
 						? ""

@@ -20,6 +20,7 @@ import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -29,9 +30,7 @@ import java.util.stream.Stream;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
 
-import org.apache.commons.lang.StringEscapeUtils;
-
-import java.util.function.Function;
+import org.apache.commons.lang3.StringEscapeUtils;
 
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.entity.ClientLogRecord;
@@ -604,7 +603,7 @@ public class DevConsoleDebugCommands {
 								firstFrame += String.format(
 										"\n%s\n============\n%s\n",
 										jsLine.getKey(),
-										StringEscapeUtils.escapeJavaScript(
+										StringEscapeUtils.escapeEcmaScript(
 												CommonUtils.trimToWsChars(
 														jsLine.getValue(),
 														500)));

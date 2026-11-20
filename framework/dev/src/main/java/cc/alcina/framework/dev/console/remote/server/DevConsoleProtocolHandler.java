@@ -7,7 +7,7 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.eclipse.jetty.server.Request;
 import org.eclipse.jetty.server.handler.AbstractHandler;
 
@@ -19,9 +19,9 @@ import cc.alcina.framework.common.client.util.TimeConstants;
 import cc.alcina.framework.dev.console.DevConsole;
 import cc.alcina.framework.dev.console.remote.protocol.RemoteConsoleConsoleChanges;
 import cc.alcina.framework.dev.console.remote.protocol.RemoteConsoleRequest;
+import cc.alcina.framework.dev.console.remote.protocol.RemoteConsoleRequest.RemoteConsoleRequestType;
 import cc.alcina.framework.dev.console.remote.protocol.RemoteConsoleResponse;
 import cc.alcina.framework.dev.console.remote.protocol.RemoteConsoleStartupModel;
-import cc.alcina.framework.dev.console.remote.protocol.RemoteConsoleRequest.RemoteConsoleRequestType;
 import cc.alcina.framework.dev.console.remote.server.DevConsoleRemote.ConsoleRecord;
 import cc.alcina.framework.entity.Configuration;
 import cc.alcina.framework.entity.Io;
