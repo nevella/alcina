@@ -1,6 +1,6 @@
 package cc.alcina.framework.dev.console.remote.rebind;
 
-import cc.alcina.framework.entity.gwt.reflection.ClientReflectionFilterPeer;
+import cc.alcina.framework.gwtdevpeer.reflection.ClientReflectionFilterPeer;
 
 public class RemoteConsoleReflectionFilterPeer
 		implements ClientReflectionFilterPeer {

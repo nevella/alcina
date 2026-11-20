@@ -16,13 +16,10 @@
 package com.google.gwt.dev;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FilenameFilter;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.PrintStream;
-import java.lang.reflect.Field;
 import java.net.BindException;
 import java.net.URL;
 import java.util.LinkedHashMap;
@@ -71,15 +68,13 @@ import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.DateTzAdjustment;
 import cc.alcina.framework.common.client.util.NestedName;
 import cc.alcina.framework.common.client.util.Timer;
-import cc.alcina.framework.dev.console.DevConsole;
-import cc.alcina.framework.entity.SEUtilities;
 import cc.alcina.framework.entity.SEUtilities.NestedNameJvm;
 import cc.alcina.framework.entity.util.BiPrintStream.StreamNumber;
 import cc.alcina.framework.entity.util.CollectionCreatorsJvm.DelegateMapCreatorConcurrentNoNulls;
 import cc.alcina.framework.entity.util.TerminalStreams;
 import cc.alcina.framework.entity.util.TerminalStreams.TerminalStream;
-import cc.alcina.framework.gwtdevpeer.jscodeserver.JsCodeServerHttp;
 import cc.alcina.framework.entity.util.TimerJvm;
+import cc.alcina.framework.gwtdevpeer.jscodeserver.JsCodeServerHttp;
 
 /**
  * The main executable class for the hosted mode shell. NOTE: the public API for

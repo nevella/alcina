@@ -10,8 +10,8 @@ import cc.alcina.framework.common.client.logic.domain.Entity;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.entity.Io;
 import cc.alcina.framework.entity.SEUtilities;
-import cc.alcina.framework.entity.gwt.reflection.jdk.JdkReflectionGenerator;
 import cc.alcina.framework.entity.util.Shell;
+import cc.alcina.framework.gwtdevpeer.reflection.jdk.JdkReflectionGenerator;
 
 public class AlcSub1TestReflectionGeneration extends AlcinaDevConsoleRunnable {
 	@Override

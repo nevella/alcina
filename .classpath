@@ -2,14 +2,14 @@
 <classpath>
 	<classpathentry kind="src" path="framework/common/src/main/java"/>
 	<classpathentry kind="src" path="framework/gwt-user-peer/src/main/java"/>
-	<classpathentry excluding="org/json/|registry.properties" kind="src" path="framework/entity/src"/>
-	<classpathentry kind="src" path="framework/impl/jboss-hibernate/src"/>
-	<classpathentry excluding="registry.properties" kind="src" path="framework/gwt/src/main/java"/>
-	<classpathentry excluding="registry.properties" kind="src" path="framework/servlet/src"/>
-	<classpathentry kind="src" path="framework/dev/src/main/java"/>
-	<classpathentry kind="src" path="framework/gwt-dev-peer/src/main/java"/>
 	<classpathentry kind="src" output="framework/meta/bin" path="framework/meta/src/main/java"/>
-	<classpathentry kind="src" output="framework/story/bin" path="framework/story/src"/>
+	<classpathentry excluding="registry.properties" kind="src" path="framework/gwt/src/main/java"/>
+	<classpathentry excluding="org/json/|registry.properties" kind="src" path="framework/entity/src/main/java"/>
+	<classpathentry kind="src" path="framework/impl/jboss-hibernate/src/main/java"/>
+	<classpathentry kind="src" output="framework/story/bin" path="framework/story/src/main/java"/>
+	<classpathentry excluding="registry.properties" kind="src" path="framework/servlet/src/main/java"/>
+	<classpathentry kind="src" path="framework/gwt-dev-peer/src/main/java"/>
+	<classpathentry kind="src" path="framework/dev/src/main/java"/>
 	<classpathentry exported="true" kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
 		<attributes>
 			<attribute name="module" value="true"/>

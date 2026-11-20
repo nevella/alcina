@@ -3,21 +3,15 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>cc.alcina.framework</groupId>
+	<parent>
+		<groupId>cc.alcina.framework</groupId>
+		<artifactId>base</artifactId>
+		<version>1.0-SNAPSHOT</version>
+		<relativePath>../pom-base.xml</relativePath>
+	</parent>
+
 	<artifactId>common</artifactId>
-	<version>1.0-SNAPSHOT</version>
-
 	<name>alcina-common</name>
-	<url>https://alcina.cc</url>
-
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.release>21</maven.compiler.release>
-	</properties>
-
-	<dependencyManagement>
-
-	</dependencyManagement>
 
 	<dependencies>
 		<dependency>
@@ -58,18 +52,4 @@
 			<systemPath>${basedir}/lib/pruned/gwt-elemental-2.9.0-pruned.jar</systemPath>
 		</dependency>
 	</dependencies>
-
-	<build>
-		<plugins>
-			<plugin>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.13.0</version>
-				<configuration>
-					<compilerArgs>
-						<!--<arg>-Xlint:unchecked</arg>-->
-					</compilerArgs>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
 </project>
