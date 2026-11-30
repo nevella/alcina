@@ -3,24 +3,24 @@ package cc.alcina.framework.servlet.component.sequence.branch;
 import java.util.List;
 import java.util.Map;
 
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.logic.reflection.Display;
 import cc.alcina.framework.common.client.process.ProcessObserver;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
 import cc.alcina.framework.common.client.service.InstanceOracle.Query;
 import cc.alcina.framework.common.client.service.InstanceProvider;
 import cc.alcina.framework.common.client.service.InstanceQuery;
-import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser;
-import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.Branch;
-import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.BranchNode;
-import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.Exit;
 import cc.alcina.framework.common.client.util.AlcinaCollectors;
 import cc.alcina.framework.common.client.util.Multimap;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Directed;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
 import cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer;
 import cc.alcina.framework.gwt.client.dirndl.layout.ModelTransform;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
+import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser;
+import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.Branch;
+import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.BranchNode;
+import cc.alcina.framework.gwt.client.traversal.layer.BranchingParser.Exit;
 import cc.alcina.framework.servlet.component.sequence.branch.BranchingParserNode.GroupType;
 import cc.alcina.framework.servlet.component.sequence.branch.BranchingParserNode.MatchType;
 
@@ -28,7 +28,7 @@ import cc.alcina.framework.servlet.component.sequence.branch.BranchingParserNode
 public class BranchingParserNodeSequence
 		extends Sequence.Abstract.Passthrough<BranchingParserNode> {
 	@Override
-	public SequenceSearchDefinition getDefaultSearchDefinition() {
+	public BindableSearchDefinition getDefaultSearchDefinition() {
 		return new BranchingParserNodeSearchDefinition();
 	}
 

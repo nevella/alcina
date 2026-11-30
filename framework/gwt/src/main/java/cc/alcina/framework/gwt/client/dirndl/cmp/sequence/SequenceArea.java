@@ -14,6 +14,7 @@ import com.google.gwt.dom.client.StyleInjector;
 import com.google.gwt.dom.client.Text;
 
 import cc.alcina.framework.common.client.csobjects.Bindable;
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.domain.search.BindableSearchFilter;
 import cc.alcina.framework.common.client.domain.search.criterion.PropertyCriterion;
 import cc.alcina.framework.common.client.domain.search.criterion.PropertyOrderCriterion;
@@ -74,7 +75,7 @@ public class SequenceArea extends Model.Fields
 		TableColumnsMetadata.Change.Reflector {
 	/**
 	 * The service required by the SequenceArea (provided by the host, generally
-	 * the directed paren t)
+	 * the directed parent)
 	 */
 	public interface Service extends ContextService {
 		public interface ServiceProvider extends ContextService.Provider {
@@ -92,6 +93,10 @@ public class SequenceArea extends Model.Fields
 		SequenceSettings getSettings();
 
 		long getElementLimit();
+
+		default List<Class<? extends ModelEvent>> getActions() {
+			return List.of();
+		}
 	}
 
 	class IndexPredicate implements Predicate {
@@ -155,7 +160,7 @@ public class SequenceArea extends Model.Fields
 			 * a decent approximation
 			 */
 			metadata.filterVisible = propertyTypeIsComparable;
-			SequenceSearchDefinition def = service.getPlaceProperty()
+			BindableSearchDefinition def = service.getPlaceProperty()
 					.get().search;
 			if (def != null) {
 				def.allCriteria(PropertyCriterion.class).stream()
@@ -192,7 +197,7 @@ public class SequenceArea extends Model.Fields
 		public void onFilterModified(FilterModified event) {
 			FilterModified.Data data = event.getModel();
 			SequencePlace place = getPlace().copy();
-			SequenceSearchDefinition search = place.search;
+			BindableSearchDefinition search = place.search;
 			if (search == null || !search
 					.permitsCriterionType(PropertyOrderCriterion.class)) {
 				return;
@@ -231,7 +236,7 @@ public class SequenceArea extends Model.Fields
 			TableColumn tableColumn = event.getModel();
 			Property property = tableColumn.getField().getProperty();
 			SequencePlace place = getPlace().copy();
-			SequenceSearchDefinition search = place.search;
+			BindableSearchDefinition search = place.search;
 			if (search == null || !search
 					.permitsCriterionType(PropertyOrderCriterion.class)) {
 				return;
@@ -493,6 +498,7 @@ public class SequenceArea extends Model.Fields
 		this.oracleQuery = oracleQuery;
 		oracleQuery.withInstanceConsumer(this::putSequence);
 		oracleQuery.withOneOff(false);
+		oracleQuery.withAsync(true);
 		oracleQuery.submit();
 	}
 
@@ -564,9 +570,9 @@ public class SequenceArea extends Model.Fields
 	List<?> filteredSequenceElements(Sequence sequence, boolean ignoreRowsLimit,
 			boolean onlySelectedIfAnySelected) {
 		Stream<?> stream = sequence.getElements().stream();
-		SequenceSearchDefinition search = getPlace().search;
-		SequenceSearchDefinition preTransformSearch = null;
-		SequenceSearchDefinition postTransformSearch = null;
+		BindableSearchDefinition search = getPlace().search;
+		BindableSearchDefinition preTransformSearch = null;
+		BindableSearchDefinition postTransformSearch = null;
 		if (search != null) {
 			preTransformSearch = search.copy();
 			postTransformSearch = search.copy();
@@ -615,13 +621,17 @@ public class SequenceArea extends Model.Fields
 				.collect(Collectors.toList());
 		preFilterCount = preFiltered.size();
 		if (onlySelectedIfAnySelected) {
-			List<?> selectedElements = sequenceTable.selectionSupport
-					.getSelectedModels();
+			List<?> selectedElements = getSelectedElements();
 			if (selectedElements.size() > 0) {
 				filteredElements = selectedElements;
 			}
 		}
 		return filteredElements;
+	}
+
+	@Property.Not
+	public List<?> getSelectedElements() {
+		return sequenceTable.selectionSupport.getSelectedModels();
 	}
 
 	class TransformedCache implements ModelTransform {

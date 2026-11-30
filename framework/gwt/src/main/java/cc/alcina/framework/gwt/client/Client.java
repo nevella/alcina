@@ -45,6 +45,7 @@ import cc.alcina.framework.gwt.client.dirndl.event.VariableDispatchEventBus;
 import cc.alcina.framework.gwt.client.dirndl.event.VariableDispatchEventBus.QueuedEvent;
 import cc.alcina.framework.gwt.client.entity.view.EntityClientUtils;
 import cc.alcina.framework.gwt.client.entity.view.UiController;
+import cc.alcina.framework.gwt.client.impl.CommonExtensionsGwt;
 import cc.alcina.framework.gwt.client.logic.CommitToStorageTransformListener;
 import cc.alcina.framework.gwt.client.place.BasePlace;
 import cc.alcina.framework.gwt.client.place.BasePlace.PlaceNavigator;
@@ -73,6 +74,7 @@ public abstract class Client implements ContextFrame {
 		public static void init() {
 			preRegistry();
 			registry();
+			CommonExtensionsGwt.register();
 			/*
 			 * initialise localdom, mutations
 			 */

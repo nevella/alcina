@@ -276,11 +276,7 @@ public class LayoutTokens {
 
 		@Override
 		public boolean allowDescendantContainment(Token otherToken) {
-			if (otherToken instanceof StructuralTokens.CitedLegislationRun) {
-				return false;
-			} else {
-				return true;
-			}
+			return true;
 		}
 
 		public static class Data {
@@ -451,6 +447,18 @@ public class LayoutTokens {
 
 			public interface Has {
 				Data getBoxData();
+			}
+
+			public static class Impl extends Data implements Data.Has {
+				public Impl(String style, String className) {
+					this.style = style;
+					this.className = className;
+				}
+
+				@Override
+				public Data getBoxData() {
+					return this;
+				}
 			}
 		}
 	}

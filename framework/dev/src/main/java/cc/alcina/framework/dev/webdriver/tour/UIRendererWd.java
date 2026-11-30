@@ -210,7 +210,7 @@ public class UIRendererWd extends UIRenderer {
 				"var __UIRendererWd_css=\"%s\";\n" + "%s\n"
 						+ "window.__UIRendererWd = new UIRendererWd();\n"
 						+ "__UIRendererWd.start()",
-				StringEscapeUtils.escapeJavaScript(css), js);
+				StringEscapeUtils.escapeEcmaScript(css), js);
 		exec.executeScript(cmd);
 	}
 
@@ -228,7 +228,7 @@ public class UIRendererWd extends UIRenderer {
 		Object[] escapedArgs = new Object[args.length];
 		for (int i = 0; i < args.length; i++) {
 			escapedArgs[i] = StringEscapeUtils
-					.escapeJavaScript(args[i].toString());
+					.escapeEcmaScript(args[i].toString());
 		}
 		String wdCommand = Ax.format(template, escape ? escapedArgs : args);
 		String command = Ax.format("return __UIRendererWd.%s;", wdCommand);

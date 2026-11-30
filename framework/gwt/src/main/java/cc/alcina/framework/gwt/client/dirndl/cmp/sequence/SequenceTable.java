@@ -24,7 +24,7 @@ import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout.Node;
 import cc.alcina.framework.gwt.client.dirndl.layout.ModelTransform;
 import cc.alcina.framework.gwt.client.dirndl.model.BeanViewModifiers;
 import cc.alcina.framework.gwt.client.dirndl.model.HasClassNames;
-import cc.alcina.framework.gwt.client.dirndl.model.Heading;
+import cc.alcina.framework.gwt.client.dirndl.model.HeadingActions;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
 import cc.alcina.framework.gwt.client.dirndl.model.TableEvents;
 import cc.alcina.framework.gwt.client.dirndl.model.TableEvents.RowsModelAttached;
@@ -147,7 +147,7 @@ class SequenceTable extends Model.Fields
 	}
 
 	@Directed
-	Heading header;
+	HeadingActions header;
 
 	@Binding(type = Type.PROPERTY)
 	ColumnSet columnSet;
@@ -168,8 +168,9 @@ class SequenceTable extends Model.Fields
 		int filteredSize = filteredElements.size();
 		String preFilterPart = sequenceArea.preFilterCount == filteredSize ? ""
 				: "/" + sequenceArea.preFilterCount;
-		header = new Heading(Ax.format("Sequence elements [%s%s]", filteredSize,
-				preFilterPart));
+		header = new HeadingActions(Ax.format("Sequence elements [%s%s]",
+				filteredSize, preFilterPart));
+		header.withModelActions(sequenceArea.service.getActions());
 		from(sequenceArea.service.getSettings().properties().columnSet())
 				.to(properties().columnSet()).oneWay();
 	}

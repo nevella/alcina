@@ -41,3 +41,9 @@
 @mixin top-offset($offset)
   top: $offset
   transform: translate(-50%, 0%)
+
+@mixin input-dialog-overlay
+  body > .overlay-container > overlay > input-string-area
+    @include context-menu.context-menu-std-padding
+    @include context-menu.context-menu-text-only
+    padding-top: 0.5rem !important    

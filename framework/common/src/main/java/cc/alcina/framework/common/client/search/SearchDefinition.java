@@ -29,6 +29,7 @@ import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.collections.IsInstanceFilter;
 import cc.alcina.framework.common.client.context.LooseContext;
 import cc.alcina.framework.common.client.csobjects.Bindable;
+import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 import cc.alcina.framework.common.client.logic.domain.HasValue;
 import cc.alcina.framework.common.client.logic.domaintransform.lookup.LightSet;
 import cc.alcina.framework.common.client.logic.permissions.HasPermissionsValidation;
@@ -51,7 +52,6 @@ import cc.alcina.framework.common.client.util.FormatBuilder;
 import cc.alcina.framework.common.client.util.HasReflectiveEquivalence;
 import cc.alcina.framework.common.client.util.StringMap;
 import cc.alcina.framework.common.client.util.TreeRenderable;
-import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 
 /**
  * <p>
@@ -88,8 +88,29 @@ public abstract class SearchDefinition extends Bindable
 
 	public static final transient String PROPERTY_CRITERIA_GROUPS = "criteriaGroups";
 
-	public static class Parameter
-			extends InstanceQuery.Parameter<SearchDefinition> {
+	/*
+	 * to tree-serialize an iq parameter, you'll need a concrete, non-generic
+	 * subtype
+	 */
+	public abstract static class BaseParameter<SD extends SearchDefinition>
+			extends InstanceQuery.Parameter<SD>
+			implements InstanceQuery.Parameter.HasQueryResultIgnorable {
+		public BaseParameter() {
+			Class<SD> definitionType = Reflections.at(getClass())
+					.getGenericBounds().bounds.get(0);
+			setValue(Reflections.newInstance(definitionType));
+		}
+
+		@Override
+		public boolean provideIsQueryResultIgnorable() {
+			SearchDefinition value = getValue();
+			if (value instanceof InstanceQuery.Parameter.HasQueryResultIgnorable) {
+				return ((InstanceQuery.Parameter.HasQueryResultIgnorable) value)
+						.provideIsQueryResultIgnorable();
+			} else {
+				return false;
+			}
+		}
 	}
 
 	/*

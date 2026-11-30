@@ -1,0 +1,47 @@
+@use '../multi/media'
+
+@mixin disabled-default-button
+  > button, 
+  > dropdown > button,
+  > a
+    &:hover
+      opacity: 0.4
+
+@mixin enabled-button
+  opacity: 1.0
+
+  &:hover
+    outline: solid 1px #ccc
+
+@mixin actions
+  grid-area: actions
+  display: flex
+  column-gap: 1em
+  justify-content: flex-end
+  //'top baseline'
+  padding-top: 2px
+
+  > button, 
+  > dropdown > button,
+  > a
+    flex-grow: 0
+    /*FIXME - mixin */
+    width: 20px
+    height: 20px
+    opacity: 0.4
+    &.icon-closed
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ctitle%3Eionicons-v5-m%3C/title%3E%3Cpath d='M448,256c0-106-86-192-192-192S64,150,64,256s86,192,192,192S448,362,448,256Z' style='fill:none;stroke:%23000;stroke-miterlimit:10;stroke-width:32px'/%3E%3Cline x1='320' y1='320' x2='192' y2='192' style='fill:none;stroke:%23000;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px'/%3E%3Cline x1='192' y1='320' x2='320' y2='192' style='fill:none;stroke:%23000;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px'/%3E%3C/svg%3E")
+    &.icon-toggle
+      background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48dGl0bGU+aW9uaWNvbnMtdjUtYTwvdGl0bGU+PHBhdGggZD0nTTQ0OCwyNTZjMC0xMDYtODYtMTkyLTE5Mi0xOTJTNjQsMTUwLDY0LDI1NnM4NiwxOTIsMTkyLDE5MlM0NDgsMzYyLDQ0OCwyNTZaJyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojMDAwO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS13aWR0aDozMnB4Jy8+PGxpbmUgeDE9JzI1NicgeTE9JzE3NicgeDI9JzI1NicgeTI9JzMzNicgc3R5bGU9J2ZpbGw6bm9uZTtzdHJva2U6IzAwMDtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLXdpZHRoOjMycHgnLz48bGluZSB4MT0nMzM2JyB5MT0nMjU2JyB4Mj0nMTc2JyB5Mj0nMjU2JyBzdHlsZT0nZmlsbDpub25lO3N0cm9rZTojMDAwO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6MzJweCcvPjwvc3ZnPg==")
+    &:hover
+      opacity: 0.8
+
+    @include media.tablet
+    // fix - sass - patch - this was to invert against a black background. Instead, keep consistent (and possibly reinstate 
+      // global nav with mobile layout - just have panel titles be full width
+        // generally, this will involve pushing padding down
+      //filter: invert(100%) sepia(10%) saturate(0%) hue-rotate(66deg) brightness(115%) contrast(101%)
+      &.icon.view-in-jade
+        background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI3LjAuMSwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCAxNzguMSAyNTYuOCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgMTc4LjEgMjU2Ljg7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojRkZGRkZGO30KPC9zdHlsZT4KPGcgaWQ9IkxheWVyXzEtMiI+Cgk8Zz4KCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMCwxMzkuNGMxLjcsMCwzLDAuNCw0LjcsMC40YzkuOSwwLjksMTguOSwzLjksMjgsOC4yYzE2LjgsOC42LDI5LjIsMjEuMSwzNy45LDM3LjljNC43LDksNy4zLDE4LjksOC4yLDI5LjIKCQkJYzAuNCwyLjYsMC40LDUuMiwwLjQsNy43VjI1NmMwLDAuOS0wLjQsMC45LTEuMywwLjljLTEwLjgtMC45LTIxLjEtMy40LTMwLjYtOC4yYy0xNi40LTguMi0yOC44LTIwLjItMzcuNC0zNi4xCgkJCWMtNC43LTguNi03LjMtMTcuNi04LjYtMjcuMWMtMC40LTIuMS0wLjQtNC4zLTAuOS02LjV2LTAuNEMwLDE2NS4yLDAsMTUyLjMsMCwxMzkuNEwwLDEzOS40eiIvPgoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xNzguMSw4OS45djg0LjNjMCwxOC4xLTUuNiwzNC45LTE2LjgsNDkuNWMtMTIuNSwxNi40LTI4LjgsMjYuNy00OC42LDMxLjRjLTQuMywwLjktOC4yLDEuMy0xMi41LDEuNwoJCQljLTAuNiwwLTAuOS0wLjMtMC45LTAuOVY4M2MwLTIxLjksNy43LTQxLjMsMjIuOC01Ny4yQzEzMy44LDEzLjgsMTQ3LjYsNiwxNjMuOSwyLjJjNC4zLTAuOSw5LTEuNywxMy4zLTIuMgoJCQljMC42LDAsMC45LDAuMywwLjksMC45QzE3OC4xLDMwLjUsMTc4LjEsNjAuMiwxNzguMSw4OS45TDE3OC4xLDg5Ljl6Ii8+Cgk8L2c+CjwvZz4KPC9zdmc+Cg==)
+        filter: none
+        background-repeat: no-repeat

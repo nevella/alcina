@@ -1,0 +1,2538 @@
+{
+  "entries" : [
+    {
+      "registered" : "cc.alcina.framework.common.client.csobjects.UrlRequest.HashGenerator",
+      "keys" : [
+        "cc.alcina.framework.common.client.csobjects.UrlRequest.HashGenerator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.domain.BindableQuery.StreamProviderDomain",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.BindableQuery.StreamProvider",
+        "cc.alcina.framework.common.client.logic.domain.Entity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.domain.DomainCollections",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.DomainCollections"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.domain.search.BindableSearcher.DomainSearcherAppFilter_DefaultImpl",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.search.BindableSearcher.DomainSearcherAppFilter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.domain.search.SearchContext",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.search.SearchContext"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.domain.search.SearcherCollectionSource.SearcherCollectionSource_Domain",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.search.SearcherCollectionSource"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.job.Job.DebugLogWriter",
+      "keys" : [
+        "cc.alcina.framework.common.client.job.Job.DebugLogWriter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.logic.domaintransform.DomainTransformRequestTagProvider",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.domaintransform.DomainTransformRequestTagProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.logic.domaintransform.DomainUpdate.DomainTransformCommitPositionProvider",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.domaintransform.DomainUpdate.DomainTransformCommitPositionProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.logic.domaintransform.TransformManager.Serializer",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.domaintransform.TransformManager.Serializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.logic.permissions.UserlandProvider",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.permissions.UserlandProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.logic.permissions.rules.PermittedDuringCreationRequest",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.permissions.Permissions.PermissionsExtensionForRule"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.logic.reflection.DefaultAnnotationResolver",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.reflection.resolution.AnnotationLocation.Resolver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.reflection.ClassReflector.TypeInvoker",
+      "keys" : [
+        "cc.alcina.framework.common.client.reflection.ClassReflector.TypeInvoker"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.search.SearchCriterion.ListSelectionTransform",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.HasListSelectionText.To",
+        "cc.alcina.framework.common.client.search.SearchCriterion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.search.SearchDefinition.Parameter",
+      "keys" : [
+        "cc.alcina.framework.common.client.search.SearchDefinition.Parameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.search.SearchDefinition.Parameter",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceQuery.Parameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.search.SearchUtils.SearchUtilsIdsHelperSingleThreaded",
+      "keys" : [
+        "cc.alcina.framework.common.client.search.SearchUtils.SearchUtilsIdsHelper"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.search.SearchUtils.SearchUtilsRegExpHelperSingleThreaded",
+      "keys" : [
+        "cc.alcina.framework.common.client.search.SearchUtils.SearchUtilsRegExpHelper"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ReflectiveTypeSerializer",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ReflectiveTypeSerializer_Entity",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_Collection",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_CountingMap",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_LiSet",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_LightMap",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_LightSet",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_LinkedList",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_List",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_Map",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_MultikeyMap",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_Multimap",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_Set",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_SortedMap",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_SortedSet",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.TypeSerializer_Value",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerBoolean",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerByte",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerByteArray",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerClass",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerDate",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerDouble",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerEnum",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerExtensibleEnum",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerFloat",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerInteger",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerLong",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerShort",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerString",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerTimestamp",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.serializer.ReflectiveSerializers.ValueSerializerUUID",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.service.InstanceOracle",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceOracle"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.service.InstanceOracle.ProviderInvoker",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceOracle.ProviderInvoker"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.service.InstanceQuery.Parameter.BooleanParameter",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceQuery.Parameter.BooleanParameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.service.InstanceQuery.Parameter.BooleanParameter",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceQuery.Parameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.ConcurrentMapCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.ConcurrentMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.HashMapCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.HashMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.HashSetCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.HashSetCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.LinkedHashSetCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.LinkedHashSetCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.LinkedMapCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.LinkedMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.MultiTrieCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.MultiTrieCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.TreeMapCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.TreeMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.TreeMapRevCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.TreeMapRevCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.UnsortedMapCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.UnsortedMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.CollectionCreators.WeakMapCreator",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.WeakMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.DateTzAdjustment.ContextAdjustment",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.DateTzAdjustment.ContextAdjustment"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.EnumSerializer",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.EnumSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.FastLcProvider",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.FastLcProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.common.client.util.NestedName",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.NestedName"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.Client.PlaceNavigatorImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace.PlaceNavigator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ClientState",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ClientState"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.behavior.EditAreaBehavior.ExtendKeyboardNavigationAction",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.behavior.EditAreaBehavior.ExtendKeyboardNavigationAction2",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.behavior.EditAreaBehavior.InterceptUpDownBehaviour",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.behavior.EditAreaBehavior.RejectConflictingMutation",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.behavior.InterceptKeys",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.RenderContext",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.RenderContext"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.activity.DirectedActivity.Topics",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.activity.DirectedActivity.Topics"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.activity.DirectedBindableSearchActivity",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.activity.DirectedBindableSearchActivity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.activity.DirectedBindableSearchActivity.DirectedBindableSearchActivity_Entity",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.activity.DirectedBindableSearchActivity",
+        "cc.alcina.framework.gwt.client.entity.place.EntityPlace"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.activity.DirectedCategoriesActivity",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.activity.DirectedCategoriesActivity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.activity.DirectedCategoryActivity",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.activity.DirectedCategoryActivity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.activity.DirectedEntityActivity",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.activity.DirectedEntityActivity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.activity.RootArea.ChannelOverlayPosition",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.activity.RootArea.ChannelOverlayPosition"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.appsuggestor.AppSuggestorCommands",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.cmp.appsuggestor.AppSuggestorCommands"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.help.HelpPlace",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.help.HelpPlace.Tokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Blank.LoaderImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Loader"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Loader.LoaderLocation",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Loader.LoaderLocation"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Loader.LoaderLocation",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceQuery.Parameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Loader.LoaderType",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Loader.LoaderType"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.Loader.LoaderType",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceQuery.Parameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence.SequenceProvider",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceProvider",
+        "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequencePlace",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequencePlace.Tokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition.Noop",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.cmp.status.StatusModule",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.cmp.status.StatusModule"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.BeforeInput.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.BeforeInput"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Blur.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Blur"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Change.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Change"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Click.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Click"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Copy.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Copy"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focus.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focus"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focusin.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focusin"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focusout.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focusout"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Input.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Input"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.KeyDown.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.KeyDown"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.KeyPress.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.KeyPress"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.KeyUp.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.KeyUp"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseDown.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseDown"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseMove.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseMove"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseOut.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseOut"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseOver.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseOver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseUp.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.MouseUp"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Paste.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Paste"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Scroll.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Scroll"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.SelectionChanged.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.SelectionChanged"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Submit.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Submit"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.GwtEvents.ValueChange.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.GwtEvents.ValueChange"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ActionOutside.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ActionOutside"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ClickOutside.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ClickOutside"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.CtrlEnterPressed.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.CtrlEnterPressed"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.EnterDown.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.EnterDown"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.EnterPressed.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.EnterPressed"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.EscapePressed.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.EscapePressed"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.InputEnterCommit.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.InputEnterCommit"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.IntersectionObserved.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.IntersectionObserved"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.LeftClick.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.LeftClick"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.MouseDownOutside.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.MouseDownOutside"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.Mutation.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.Mutation"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ResizeObserved.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ResizeObserved"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ResizeObserved.RequestAnimation.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.ResizeObserved.RequestAnimation"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.SelectionChanged.BindingImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DomBinding",
+        "cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.SelectionChanged"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.handler.PermissibleEntityActionHandler",
+      "keys" : [
+        "cc.alcina.framework.common.client.actions.PermissibleActionHandler",
+        "cc.alcina.framework.common.client.actions.PermissibleEntityAction"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.DelegatingValue",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Viewer",
+        "java.lang.Object"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer.BindableRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "cc.alcina.framework.common.client.csobjects.Bindable"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer.Collection",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "java.util.AbstractCollection"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer.WidgetRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "com.google.gwt.user.client.ui.Widget"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer.BooleanRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "java.lang.Boolean"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer.DateRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "java.util.Date"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer.EntityRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "cc.alcina.framework.common.client.logic.domain.Entity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer.EnumRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "java.lang.Enum"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer.NumberNode",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "java.lang.Number"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer.StringNode",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "java.lang.String"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.RootModifier",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.RootModifier"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.doc.example.entity.Pastry",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.domain.VersionableEntity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.layout.doc.example.entity.Pastry",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.domain.Entity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.Choices.Choice.ListSelectionTransform",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.HasListSelectionText.To",
+        "cc.alcina.framework.gwt.client.dirndl.model.Choices.Choice"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.Choices.ListEditor",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "java.util.List"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.FormModel.FormModelProvider",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.FormModelProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.StandardModels.PageCssClass",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.StandardModels.PageCssClass"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.Status.StatusTransform.DefaultImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Status.StatusTransform"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.TableModel.EmptyResultHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.TableModel.EmptyResultHandler"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.CheckboxInput",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "java.lang.Boolean"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.CheckboxInput",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "boolean"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.EntityNode.ContextLocatorTransformLeft",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.ToStringRepresentation",
+        "cc.alcina.framework.common.client.logic.domaintransform.EntityLocator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.EntityNode.ContextLocatorTransformLeftEntity",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.ToStringRepresentation",
+        "cc.alcina.framework.common.client.logic.domain.Entity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.EntityNode.ContextLocatorTransformRight",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.FromStringRepresentation",
+        "cc.alcina.framework.common.client.logic.domaintransform.EntityLocator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.EntitySelector",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "cc.alcina.framework.common.client.logic.domain.Entity"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.EnumSelect",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "java.lang.Enum"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.FileInput",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "cc.alcina.framework.gwt.client.gwittir.widget.FileData"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.StringInput.DateEditor",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "java.util.Date"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.StringInput.Editor",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "java.lang.String"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.StringInput.Editor",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "java.lang.Number"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.PassthroughTransformLeft",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.ToStringRepresentation",
+        "java.lang.String"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.PassthroughTransformRight",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.FromStringRepresentation",
+        "java.lang.String"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.ToStringRepresentationDefault",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.ToStringRepresentation",
+        "java.lang.Object"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocumentVersion.UNKNOWN",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocumentVersion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocumentVersion._1_0",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocumentVersion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.GenericDocument",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.GenericDocument"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.GenericDocument",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocument"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.GenericDocumentRoot",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.GenericDocumentRoot"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.GenericDocumentRoot",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocumentRoot"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Box.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Box"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReference.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReference"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReferenceTarget.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReferenceTarget"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReferenceTargetContents.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReferenceTargetContents"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReferenceTargetNumber.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.FootnoteReferenceTargetNumber"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Heading.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Heading"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Image.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Image"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentData.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentData"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentRoot.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentRoot"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentRun.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentRun"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentStyles.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.IndentStyles"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.LeafBlock.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.LeafBlock"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ListItem.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ListItem"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ListItemContents.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ListItemContents"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ListItemLabel.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ListItemLabel"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Pagebreak.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Pagebreak"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ParaBlock.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.ParaBlock"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.PassthroughLink.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.PassthroughLink"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.PositionedBlock.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.PositionedBlock"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.RootToken.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.RootToken"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Section.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Section"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.SectionHeader.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.SectionHeader"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Styled.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Styled"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.SubHeading.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.SubHeading"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.TableOfContents.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.TableOfContents"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Text.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.Text"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.TocEntry.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.TocEntry"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.VolumeStart.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.VolumeStart"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.StructuralTokens.CitedLegislationRun.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.StructuralTokens.CitedLegislationRun"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.Table.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.Table"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableBody.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableBody"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableCell.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableCell"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableHead.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableHead"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableHeaderCell.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableHeaderCell"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableRow.Transformer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.FragmentDocumentOverlayToken.Transformer",
+        "cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken.TableRow"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.search.FilterEditor",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "cc.alcina.framework.common.client.domain.search.criterion.PropertyCriterion.Filter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.search.OrderEditor",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.Model.Value",
+        "cc.alcina.framework.gwt.client.dirndl.model.FormModel.Editor",
+        "cc.alcina.framework.common.client.domain.search.criterion.PropertyOrderCriterion.Order"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.search.Searchable.ListSelectionTransform",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.HasListSelectionText.To",
+        "cc.alcina.framework.gwt.client.dirndl.model.search.Searchable"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.search.Searchable.ToStringRepresentationImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.ToStringRepresentation",
+        "cc.alcina.framework.gwt.client.dirndl.model.search.Searchable"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.suggest.Suggestor.StringAsk.Parameter",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.suggest.Suggestor.StringAsk.Parameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.model.suggest.Suggestor.StringAsk.Parameter",
+      "keys" : [
+        "cc.alcina.framework.common.client.service.InstanceQuery.Parameter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.dirndl.overlay.OverlayPositions",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.overlay.OverlayPositions"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.GeneralProperties",
+      "keys" : [
+        "cc.alcina.framework.common.client.logic.reflection.misc.PerUserProperties"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.GeneralProperties.Holder",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.entity.GeneralProperties.Holder"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.ActionPlace.Tokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.EntityPlace.FilteringEntitiesProviderImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.entity.place.EntityPlace.FilteringEntitiesProviderImpl"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.EntityPlace.FilteringEntitiesProviderImpl",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.search.EntitySearchDefinition.FilteringEntitiesProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.KnownPlace",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.KnownPlace.KnownPlaceTokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.NamedPlace.Tokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.PublicationPlace",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.PublicationPlace.PublicationPlaceAbsoluteHrefSupplier",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.entity.place.PublicationPlace.PublicationPlaceAbsoluteHrefSupplier"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.place.PublicationPlace.PublicationPlaceTokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.view.AppController",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.entity.view.AppController"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.view.AppViewModel",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.entity.view.AppViewModel"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.view.BplMapCreatorClient",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.BaseProjectionLookupBuilder.BplDelegateMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.view.WidgetResolver",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.entity.view.WidgetResolver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.entity.view.WindowTitleManager",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.entity.view.WindowTitleManager"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.feature.FeatureFlagProviderClient",
+      "keys" : [
+        "cc.alcina.framework.common.client.feature.FeatureFlagProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.gwittir.BeanFields.DomainListProvider",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.gwittir.BeanFields.DomainListProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.WorkspaceDefaultActionHandlers.DefaultCloneActionHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.WorkspaceActionHandler.CloneActionHandler"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.WorkspaceDefaultActionHandlers.DefaultCreateActionHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.WorkspaceActionHandler.CreateActionHandler"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.WorkspaceDefaultActionHandlers.DefaultDeleteActionHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.WorkspaceActionHandler.DeleteActionHandler"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.WorkspaceDefaultActionHandlers.DefaultEditActionHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.WorkspaceActionHandler.EditActionHandler"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.WorkspaceDefaultActionHandlers.DefaultViewActionHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.WorkspaceActionHandler.ViewActionHandler"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.node.DomainNode.DefaultHasSatisfiesFilter",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.widget.VisualFilterable.HasSatisfiesFilter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.node.NodeFactory",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.node.NodeFactory"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.node.NodeFactory.DefaultNodeCreator",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.node.NodeFactory.NodeCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.ide.provider.LooseActionRegistry",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.ide.provider.LooseActionRegistry"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.AlcinaPrehistory",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.AlcinaPrehistory"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.CallManager",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.CallManager"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.ClientProperties",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.ClientProperties"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.ClientTransformExceptionResolutionSkipAndReload",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.ClientTransformExceptionResolver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.CommitToStorageTransformListener",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.CommitToStorageTransformListener"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.CommitToStorageTransformListener.WithFlushedTransforms",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.CommitToStorageTransformListener.WithFlushedTransforms"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.DevCSSHelper",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.DevCSSHelper"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.MessageManager",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.MessageManager"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.WaitForTransformsClient",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.WaitForTransformsClient"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.WidgetByElementTracker",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.WidgetByElementTracker"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.domain.EntityDataObject.OneToManyMultipleSummaryRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer",
+        "cc.alcina.framework.gwt.client.logic.domain.EntityDataObject.OneToManyMultipleSummary"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.domain.EntitySuggestion.ToStringRepresentationImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.dirndl.model.edit.StringRepresentable.RepresentableToStringTransform.ToStringRepresentation",
+        "cc.alcina.framework.gwt.client.logic.domain.EntitySuggestion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.domain.search.OrderProviderImpl",
+      "keys" : [
+        "cc.alcina.framework.common.client.domain.search.DisplaySearchOrder.OrderProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.handshake.HandleObjectDeserializationIssuePlayer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.handshake.HandleObjectDeserializationIssuePlayer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.handshake.HandshakeConsort",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.handshake.HandshakeConsort"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.handshake.HandshakeConsortModel",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.handshake.HandshakeConsortModel"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.handshake.StartAppPlayer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.handshake.StartAppPlayer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.handshake.objectdata.CheckOfflineSufficentPlayer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.handshake.objectdata.CheckOfflineSufficentPlayer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.handshake.objectdata.CheckSoleOfflineTabPlayer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.handshake.objectdata.CheckSoleOfflineTabPlayer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.handshake.objectdata.LoadObjectsHelloPlayer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.handshake.objectdata.LoadObjectsHelloPlayer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.process.ProcessMetrics",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.process.ProcessMetrics"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.process.ProcessMetrics.RpcMessageHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.OutOfBandMessageHandler",
+        "cc.alcina.framework.gwt.client.logic.process.ProcessMetric.Observer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityModuleTest.LeftoverReflect",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityModuleTest.LeftoverReflect"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityModuleTest.Module1Reflect",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityModuleTest.Module1Reflect"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityModuleTest.Module2Reflect",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityModuleTest.Module2Reflect"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityRpcTest.ReflectiveLoginRemoteServiceAsync2",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityRpcTest.ReflectiveLoginRemoteServiceAsync2"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityRpcTest.Reg2",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityRpcTest.Int2",
+        "cc.alcina.framework.gwt.client.logic.reflection.test.ReachabilityRpcTest.Reg1"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.module.CodeModules",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.module.CodeModules"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.module.support.login.pub.ForgotPasswordPlace",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.module.support.login.pub.ForgotPasswordPlace.ForgotPasswordPlaceTokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.module.support.login.pub.LoginPlace",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.module.support.login.pub.LoginPlace.LoginPlaceTokenizer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlaceTokenizer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.TreeRenderingInfoProvider",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderingInfoProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.CriteriaGroupRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.CriteriaGroup"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.DateCriterionRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.AbstractDateCriterion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.EnumCriterionRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.EnumCriterion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.EnumMultipleCriterionRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.EnumMultipleCriterion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.LongCriterionRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.LongCriterion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.PersistentObjectCriteriaGroupRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.PersistentObjectCriteriaGroup"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.SearchCriterionRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.SearchCriterion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.SearchDefinitionRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.SearchDefinition"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.basic.TextCriterionRenderer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.TreeRenderer",
+        "cc.alcina.framework.common.client.search.TextCriterion"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.objecttree.search.FlatSearchable.HasSearchables.Bindables",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.objecttree.search.FlatSearchable.HasSearchables",
+        "cc.alcina.framework.common.client.csobjects.Bindable"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.place.BasePlace.BasePlaceAbsoluteHrefSupplier",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.place.BasePlace.BasePlaceAbsoluteHrefSupplier"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.provider.ClientRandomProvider",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.RandomProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.provider.ClientURLComponentEncoder",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.UrlComponentEncoder"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.remote.ReflectiveCommonRemoteServiceAsync",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.remote.ReflectiveCommonRemoteServiceAsync"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.remote.ReflectiveLoginRemoteServiceAsync",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.remote.ReflectiveLoginRemoteServiceAsync"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.remote.ReflectiveValidationRemoteServiceAsync",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.remote.ReflectiveValidationRemoteServiceAsync"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.res.AlcinaProperties",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.res.AlcinaProperties"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.rpc.AlcinaRpcRequestBuilder.ApplicationHeaders",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.rpc.AlcinaRpcRequestBuilder.ApplicationHeaders"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.ClientInstanceMessageHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.OutOfBandMessageHandler",
+        "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.ClientInstanceMessage"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.ExceptionMessageHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.OutOfBandMessageHandler",
+        "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.ExceptionMessage"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.ReadonlyInstanceMessageHandler",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.OutOfBandMessageHandler",
+        "cc.alcina.framework.gwt.client.rpc.OutOfBandMessage.ReadonlyInstanceMessage"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.serializer.ReflectiveSerializersGwt.TypeSerializer_Value_GWT",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.TypeSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.serializer.ReflectiveSerializersGwt.ValueSerializerBasePlace",
+      "keys" : [
+        "cc.alcina.framework.common.client.serializer.ReflectiveSerializer.ValueSerializer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.stdlayout.image.StandardDataImageProvider",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.stdlayout.image.StandardDataImageProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Caption.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Caption"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Clear.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Clear"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Highlight.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Highlight"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.HighlightScreenshotClear.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.HighlightScreenshotClear"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Screenshot.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Annotate.Screenshot"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Environment.AwaitNewDownload.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Environment.AwaitNewDownload"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Environment.MarkDownloads.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Environment.MarkDownloads"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitAbsent.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitAbsent"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitAttributePresent.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitAttributePresent"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitAttributeValue.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitAttributeValue"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitPresent.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitPresent"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitSelection.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.AwaitSelection"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Click.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Click"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.CloseWindow.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.CloseWindow"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.DragAndDropBy.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.DragAndDropBy"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.FocusWindow.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.FocusWindow"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Hover.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Hover"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.KeyConstant.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.KeyConstant"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Keys.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Keys"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.KeysWithClear.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.KeysWithClear"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Mark.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Mark"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Navigation.Get.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Navigation.Get"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Navigation.Go.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Navigation.Go"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Navigation.Refresh.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Navigation.Refresh"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.ResizeViewport.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.ResizeViewport"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Script.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Script"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.ScrollIntoView.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.ScrollIntoView"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Select.ByText.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Select.ByText"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Select.ByValue.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Select.ByValue"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.SelectArea.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.SelectArea"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestAbsent.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestAbsent"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestAttributePresent.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestAttributePresent"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestAttributeValue.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestAttributeValue"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestPresent.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.TestPresent"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Wait.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Action.UI.Wait"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Location.CurrentFocus.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.CurrentFocus"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Marked.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Marked"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Url.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Url"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Xpath.ConverterImpl",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Function",
+        "cc.alcina.framework.gwt.client.story.Story.Decl.Location.Xpath"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.StoryPerformer.Code",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.StoryPerformer.ActionTypePerformer",
+        "cc.alcina.framework.gwt.client.story.Story.Action.Code"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.story.StoryTellerPeer",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.story.StoryTellerPeer"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.tour.condition.ReadOnlyEvaluator.ReadOnlyEvaluatorValueProvider",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.tour.condition.ReadOnlyEvaluator.ReadOnlyEvaluatorValueProvider"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.traversal.SelectionViewUi.RowView.Default",
+      "keys" : [
+        "cc.alcina.framework.common.client.traversal.SelectionView.RowView",
+        "cc.alcina.framework.common.client.traversal.AbstractSelection"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.util.AlcinaLogUtils.LogMuter",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.util.AlcinaLogUtils.LogMuter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.util.CollectionCreatorsClient.CacheMultisetCreatorClient",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.MultisetCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.util.CollectionCreatorsClient.TypedMapCreatorCreatorClient",
+      "keys" : [
+        "cc.alcina.framework.common.client.util.CollectionCreators.TypedMapCreator"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.util.DomUtils.DomUtilsBlockResolver",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.util.DomUtils.DomUtilsBlockResolver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.util.HasFilterableText.HasFilterableTextAdapter",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.util.HasFilterableText.HasFilterableTextAdapter"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.client.widget.layout.Ui1LayoutEvents",
+      "keys" : [
+        "cc.alcina.framework.gwt.client.widget.layout.Ui1LayoutEvents"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.persistence.client.ClientSession._Default",
+      "keys" : [
+        "cc.alcina.framework.gwt.persistence.client.ClientSession"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.persistence.client.DatabaseStatsObserver",
+      "keys" : [
+        "cc.alcina.framework.gwt.persistence.client.DatabaseStatsObserver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.persistence.client.DeltaStore",
+      "keys" : [
+        "cc.alcina.framework.gwt.persistence.client.DeltaStore"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.persistence.client.FromOfflineConflictResolver",
+      "keys" : [
+        "cc.alcina.framework.gwt.persistence.client.FromOfflineConflictResolver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.persistence.client.KeyValueStore",
+      "keys" : [
+        "cc.alcina.framework.gwt.persistence.client.KeyValueStore"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.persistence.client.LogStore",
+      "keys" : [
+        "cc.alcina.framework.gwt.persistence.client.LogStore"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwt.persistence.client.PersistenceExceptionInterceptor",
+      "keys" : [
+        "cc.alcina.framework.gwt.persistence.client.PersistenceExceptionInterceptor"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwtpeer.client.dom.DomDocument.ReadonlyDocCache",
+      "keys" : [
+        "cc.alcina.framework.gwtpeer.client.dom.DomDocument.ReadonlyDocCache"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwtpeer.client.dom.DomEnvironment.StyleResolverHtml",
+      "keys" : [
+        "cc.alcina.framework.gwtpeer.client.dom.DomEnvironment.StyleResolver"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.gwtpeer.client.dom.DomEnvironmentClientImpl",
+      "keys" : [
+        "cc.alcina.framework.gwtpeer.client.dom.DomEnvironment"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.RemoteObjectModelComponentState",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.RemoteObjectModelComponentState"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ClientRpc",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ClientRpc"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.EnvironmentInitCompleteHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.EnvironmentInitComplete"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.InvokeHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.Invoke"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.MutationsHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.Mutations"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.PersistSettingsHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.PersistSettings"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.ProcessingExceptionHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.ProcessingException"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.ResourceHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.Resource"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.ResourceRequiredLoader",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.ResourceRequired"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.ServerDebugProtocolResponseHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.ServerDebugProtocolResponse"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient.SetCookieServerSideHandler",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.ProtocolMessageHandlerClient",
+        "cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentProtocol.Message.SetCookieServerSide"
+      ]
+    },
+    {
+      "registered" : "cc.alcina.framework.servlet.component.romcom.client.common.logic.RemoteComponentSettings",
+      "keys" : [
+        "cc.alcina.framework.servlet.component.romcom.client.common.logic.RemoteComponentSettings"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.Document.PerDocumentSupplierGwtImpl",
+      "keys" : [
+        "cc.alcina.framework.gwtpeer.client.dom.DomDocument.PerDocumentSupplier"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.Document.TypeInvokerImpl",
+      "keys" : [
+        "cc.alcina.framework.common.client.reflection.ClassReflector.TypeInvoker",
+        "com.google.gwt.dom.client.Document"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.Element.TypeInvokerImpl",
+      "keys" : [
+        "cc.alcina.framework.common.client.reflection.ClassReflector.TypeInvoker",
+        "com.google.gwt.dom.client.Element"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.Style.TypeInvokerImpl",
+      "keys" : [
+        "cc.alcina.framework.common.client.reflection.ClassReflector.TypeInvoker",
+        "com.google.gwt.dom.client.Style"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.BehaviorRegistry",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.BehaviorRegistry"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.DisableContentEditableOnIsolateMousedown",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.EnsureCursorTargetIsTextNode",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.EnsureEditableNodesAtUneditableBoundaries",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.EnsureTopLevelCursorTargetIsWrappedBehaviour",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.FragmentIsolateBehavior",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.MarkContainsCursorBehaviour",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.PreventDefaultAnchorBehaviour",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.PreventDefaultClickBehaviour",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.PreventDefaultEnterBehaviour",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.PreventDefaultMousedownBehaviour",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementBehavior.UndoEditableAutocreatedBr",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementOffsetsRequired",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.behavior.ElementOffsetsRequired.DescendantRelativeFixed",
+      "keys" : [
+        "com.google.gwt.dom.client.behavior.ElementBehavior"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.dom.client.mutations.MutableDocumentDecoratorImpl",
+      "keys" : [
+        "cc.alcina.framework.gwtpeer.client.dom.DomDocument.MutableDocumentDecorator"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.place.shared.PlaceController.DefaultDelegate",
+      "keys" : [
+        "com.google.gwt.place.shared.PlaceController.DefaultDelegate"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.place.shared.PlaceHistoryHandler.DefaultHistorian",
+      "keys" : [
+        "com.google.gwt.place.shared.PlaceHistoryHandler.DefaultHistorian"
+      ]
+    },
+    {
+      "registered" : "com.google.gwt.user.client.ui.EnvironmentPanels",
+      "keys" : [
+        "com.google.gwt.user.client.ui.EnvironmentPanels"
+      ]
+    }
+  ]
+}

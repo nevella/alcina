@@ -1,7 +1,9 @@
 package cc.alcina.framework.gwt.client.dirndl.cmp.sequence;
 
+import java.util.List;
 import java.util.Objects;
 
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean.PropertySource;
 import cc.alcina.framework.common.client.reflection.Reflections;
@@ -41,14 +43,16 @@ public class SequencePlace extends BasePlace implements TreeSerializable {
 
 	public IntPair selectedRange;
 
+	public transient List<?> elements;
+
 	/**
 	 * Models the filter of sequence elements. The field type is abstract, so
-	 * any value will be a subtype of {@link SequenceSearchDefinition}
+	 * any value will be a subtype of {@link BindableSearchDefinition}
 	 */
 	@PropertySerialization(
 		typesProvider = { TypesProvider_Registry.class,
-				SequenceSearchDefinition.class })
-	public SequenceSearchDefinition search;
+				BindableSearchDefinition.class })
+	public BindableSearchDefinition search;
 
 	@Override
 	public SequencePlace copy() {
@@ -169,7 +173,7 @@ public class SequencePlace extends BasePlace implements TreeSerializable {
 		if (parameter != null) {
 			parameter.setValue(searchDefinition);
 		} else {
-			this.search = (SequenceSearchDefinition) searchDefinition;
+			this.search = (BindableSearchDefinition) searchDefinition;
 		}
 	}
 }

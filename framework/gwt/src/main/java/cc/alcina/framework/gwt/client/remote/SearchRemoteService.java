@@ -21,6 +21,7 @@ import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.domain.search.ModelSearchResults;
 import cc.alcina.framework.common.client.logic.domaintransform.EntityLocator;
 import cc.alcina.framework.common.client.search.SearchDefinition;
+import cc.alcina.framework.common.client.service.InstanceQuery;
 import cc.alcina.framework.gwt.client.dirndl.model.suggest.Suggestor.StringAsk;
 import cc.alcina.framework.gwt.client.gwittir.widget.BoundSuggestBox.BoundSuggestOracleRequest;
 
@@ -44,6 +45,18 @@ public interface SearchRemoteService extends RemoteService {
 	}
 
 	public static class PopulateDisplayTextResponse {
+		public SearchDefinition searchDefinition;
+	}
+
+	public static class PopulateDisplayTextRequest {
+		public PopulateDisplayTextRequest(SearchDefinition searchDefinition) {
+			this.searchDefinition = searchDefinition;
+		}
+
+		public static class Parameter
+				extends InstanceQuery.Parameter<PopulateDisplayTextRequest> {
+		}
+
 		public SearchDefinition searchDefinition;
 	}
 }

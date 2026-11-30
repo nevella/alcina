@@ -322,6 +322,9 @@ public class ContentDecorator<T> implements DomEvents.Input.Handler,
 			DecoratorNode decorator = descriptor.createNode();
 			decorator.putReferenced(((Model) decoratorParent).provideNode(),
 					event.getModel());
+			if (suggestingNode.provideIsUnbound()) {
+				return;
+			}
 			suggestingNode.nodes().insertAfterThis(decorator);
 			suggestingNode.removeFromParent();
 			if (decoratorParent.isCheckRepositionPostSelection()) {

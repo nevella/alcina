@@ -277,7 +277,6 @@
 			<jvmarg value="java.base/java.lang.reflect=ALL-UNNAMED" />
 			<jvmarg value="--add-opens" />
 			<jvmarg value="java.base/java.lang=ALL-UNNAMED" />
-			<jvmarg value="-Dgwt.usearchives=false" />
 			<jvmarg value="-Dcom.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize=true" />
 			<jvmarg value="${project.gwt.compile.jvmarg1}" />
 			<jvmarg value="${project.gwt.compile.jvmarg2}" />

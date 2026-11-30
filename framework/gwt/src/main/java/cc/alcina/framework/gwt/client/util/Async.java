@@ -5,9 +5,9 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 import com.google.gwt.core.client.RunAsyncCallback;
-import cc.alcina.framework.common.client.util.AsyncCallback;
 
 import cc.alcina.framework.common.client.WrappedRuntimeException;
+import cc.alcina.framework.common.client.util.AsyncCallback;
 
 public class Async {
 	private static Set<Object> inflight = new LinkedHashSet<>();

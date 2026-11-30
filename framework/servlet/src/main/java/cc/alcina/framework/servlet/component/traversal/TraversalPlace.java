@@ -27,7 +27,6 @@ import cc.alcina.framework.gwt.client.dirndl.model.TableColumnsMetadata.ColumnMe
 import cc.alcina.framework.gwt.client.dirndl.model.TableModel.SortDirection;
 import cc.alcina.framework.gwt.client.place.BasePlace;
 import cc.alcina.framework.gwt.client.place.BasePlaceTokenizer;
-import cc.alcina.framework.servlet.component.traversal.StandardLayerAttributes.Filter;
 import cc.alcina.framework.servlet.component.traversal.TraversalBrowser.Ui;
 
 /**
@@ -554,7 +553,8 @@ public class TraversalPlace extends BasePlace {
 	public ColumnMetadata getColumnMetadata(Layer selectionLayer,
 			Property property) {
 		LayerAttributes attributes = ensureAttributes(selectionLayer.index);
-		Filter filter = attributes.get(StandardLayerAttributes.Filter.class);
+		StandardLayerAttributes.Filter filter = attributes
+				.get(StandardLayerAttributes.Filter.class);
 		boolean filtered = filter != null && filter.op != null
 				&& Objects.equals(filter.key, property.getName());
 		// FIXME - sortDirection

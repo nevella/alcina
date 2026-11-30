@@ -98,4 +98,4 @@ java  -Xms2000m -Xmx2000m -Xss4M -ea -XX:ParallelGCThreads=6 -Djava.awt.headless
 --add-opens java.base/java.util=ALL-UNNAMED -Dfile.encoding=UTF-8 \
 -classpath $CLASSPATH \
 $DEBUG_ARGS \
-cc.alcina.extras.dev.console.alcina.AlcinaDevConsole $@
+cc.alcina.app.console.AlcinaDevConsole $@

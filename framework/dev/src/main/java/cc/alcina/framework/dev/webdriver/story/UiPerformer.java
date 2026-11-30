@@ -11,12 +11,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import cc.alcina.framework.common.client.Preconditions;
-
-import cc.alcina.framework.dev.webdriver.WdExec;
-import cc.alcina.framework.dev.webdriver.query.ElementQuery;
-import cc.alcina.framework.dev.webdriver.story.WdActionPerformer.TypedPerformer;
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.util.Ax;
+import cc.alcina.framework.dev.webdriver.WdExec;
+import cc.alcina.framework.dev.webdriver.query.ElementQuery;
 import cc.alcina.framework.entity.Io;
 import cc.alcina.framework.entity.SimpleHttp;
 import cc.alcina.framework.gwt.client.story.Story;
@@ -100,7 +98,19 @@ public class UiPerformer extends WdActionPerformer<Story.Action.Ui> {
 		public void perform(WdActionPerformer wdPerformer,
 				Story.Action.Ui.Click action) throws Exception {
 			ElementQuery query = WdActionPerformer.createQuery(wdPerformer);
-			query.click();
+			WebElement element = query.getElement();
+			Actions actions = new Actions(ElementQuery.contextDriver());
+			if (action.shift) {
+				actions.keyDown(org.openqa.selenium.Keys.SHIFT);
+			}
+			if (action.right) {
+				actions.contextClick(element).perform();
+			} else {
+				actions.click(element).perform();
+			}
+			if (action.shift) {
+				actions.keyUp(org.openqa.selenium.Keys.SHIFT);
+			}
 			wdPerformer.context.log("Click --> %s", query);
 		}
 	}

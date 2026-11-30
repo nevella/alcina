@@ -1234,10 +1234,7 @@ public abstract class Choices<T> extends Model implements
 	}
 
 	public void setChoices(List<Choices.Choice<T>> choices) {
-		var old_choices = this.choices;
-		this.choices = choices;
-		propertyChangeSupport().firePropertyChange("choices", old_choices,
-				choices);
+		set("choices", this.choices, choices, () -> this.choices = choices);
 	}
 
 	public void putSupplierValues(List<T> values) {

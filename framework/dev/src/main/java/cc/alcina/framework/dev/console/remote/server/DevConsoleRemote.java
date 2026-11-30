@@ -30,7 +30,6 @@ import org.eclipse.jetty.servlet.ServletHolder;
 import org.eclipse.jetty.util.resource.Resource;
 
 import cc.alcina.framework.common.client.Preconditions;
-
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.context.LooseContext;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
@@ -230,8 +229,8 @@ public class DevConsoleRemote {
 			throw new RuntimeException("Unable to find resource directory");
 		}
 		// Resolve file to directory
-		URI consoleWebRootUri = consoleGwtHtmlFile.toURI().resolve("./")
-				.normalize();
+		URI consoleWebRootUri = new URI(consoleGwtHtmlFile.toURI().toString()
+				.replaceFirst("(.+)/.+", "$1"));
 		handlers = new HandlerCollection();
 		{
 			ContextHandler protocolHandler = new ContextHandler(handlers,

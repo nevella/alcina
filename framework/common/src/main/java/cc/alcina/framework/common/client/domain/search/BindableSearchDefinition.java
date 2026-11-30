@@ -14,6 +14,7 @@ import cc.alcina.framework.common.client.csobjects.Bindable;
 import cc.alcina.framework.common.client.domain.search.SearchOrders.SpecificIdOrder;
 import cc.alcina.framework.common.client.domain.search.criterion.PropertyOrderCriterion;
 import cc.alcina.framework.common.client.logic.domain.Entity;
+import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.TypedProperty;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
@@ -28,6 +29,7 @@ import cc.alcina.framework.common.client.search.SearchUtils;
 import cc.alcina.framework.common.client.search.TextCriterion;
 import cc.alcina.framework.common.client.serializer.PropertySerialization;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
+import cc.alcina.framework.common.client.service.InstanceQuery;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.FormatBuilder;
 
@@ -35,7 +37,9 @@ import cc.alcina.framework.common.client.util.FormatBuilder;
  *
  * Uses 'searchorders' rather than 'order groups'
  */
-public abstract class BindableSearchDefinition extends SearchDefinition {
+@Registration(BindableSearchDefinition.class)
+public abstract class BindableSearchDefinition extends SearchDefinition
+		implements InstanceQuery.Parameter.HasQueryResultIgnorable {
 	@Reflected
 	@TypeSerialization(flatSerializable = false)
 	public static class DataNullSearchDefinition
@@ -73,6 +77,11 @@ public abstract class BindableSearchDefinition extends SearchDefinition {
 
 	public boolean isReturnSingleDataObjectImplementations() {
 		return this.returnSingleDataObjectImplementations;
+	}
+
+	@Override
+	public boolean provideIsQueryResultIgnorable() {
+		return provideHasNoCriteria();
 	}
 
 	public boolean provideIsDefaultSortOrder() {

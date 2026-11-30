@@ -4,13 +4,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.Document;
+import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.behavior.ElementBehavior;
 import com.google.gwt.dom.client.behavior.HasElementBehaviors;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.process.ProcessObservers;
 import cc.alcina.framework.common.client.reflection.Property;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
@@ -45,6 +45,7 @@ import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentNode;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentResolver;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.TextNode;
 import cc.alcina.framework.gwt.client.dirndl.overlay.OverlayPositionObservable;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 
 /**
  * <p>
@@ -88,7 +89,56 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 	@Binding(type = Type.PROPERTY, to = "contenteditable")
 	public boolean contentEditable = true;
 
-	public boolean editSoleChild = false;
+	@Binding(type = Type.PROPERTY, to = "editMode")
+	public EditMode editMode = EditMode.container;
+
+	public enum EditMode {
+		container, sole_child, read_only;
+
+		String adjustElementValue(String innerHTML) {
+			switch (this) {
+			case sole_child:
+				return innerHTML.replaceFirst(" contenteditable=\"true\"", "");
+			default:
+				return innerHTML;
+			}
+		}
+
+		boolean getContainerContentEditable() {
+			switch (this) {
+			case container:
+				return true;
+			default:
+				return false;
+			}
+		}
+
+		void onBound(Element containerElement) {
+			switch (this) {
+			case sole_child:
+				Preconditions.checkState(containerElement.getChildCount() == 1);
+				containerElement.getFirstChildElement().setAttribute(
+						"contenteditable", Boolean.TRUE.toString());
+				break;
+			}
+		}
+
+		void onFocusin(EditArea editArea) {
+			switch (this) {
+			case container:
+				// if (!contentEditable) {
+				// properties.contentEditable.set(this, true);
+				// }
+				/*
+				 * wip - decorator - shouldn't be needed - is because browser
+				 * synchronous attr change isn't syncing?
+				 */
+				editArea.properties().contentEditable().set(false);
+				editArea.properties().contentEditable().set(true);
+				break;
+			}
+		}
+	}
 
 	/*
 	 * true if the user has entered text - used by single-selection
@@ -126,10 +176,7 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 	private String elementValue() {
 		if (!provideIsShowingPlaceholder()) {
 			String innerHTML = provideElement().getInnerHTML();
-			if (editSoleChild) {
-				innerHTML = innerHTML.replaceFirst(" contenteditable=\"true\"",
-						"");
-			}
+			innerHTML = editMode.adjustElementValue(innerHTML);
 			return innerHTML;
 		} else {
 			return null;
@@ -145,14 +192,11 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 
 	@Override
 	public void onNodeContext(NodeContext event) {
-		from(properties().editSoleChild()).withSetOnInitialise(false)
-				.signal(() -> {
-					throw new IllegalStateException(
-							"Cannot update after initialisation");
-				});
-		if (editSoleChild) {
-			contentEditable = false;
-		}
+		from(properties().editMode()).withSetOnInitialise(false).signal(() -> {
+			throw new IllegalStateException(
+					"Cannot update after initialisation");
+		});
+		contentEditable = editMode.getContainerContentEditable();
 	}
 
 	@Override
@@ -181,10 +225,8 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 	public void onBind(Bind event) {
 		super.onBind(event);
 		fragmentModel.onBind(event);
-		if (event.isBound() && editSoleChild) {
-			Preconditions.checkState(provideElement().getChildCount() == 1);
-			provideElement().getFirstChildElement()
-					.setAttribute("contenteditable", Boolean.TRUE.toString());
+		if (event.isBound()) {
+			editMode.onBound(provideElement());
 		}
 	}
 
@@ -436,22 +478,13 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 	public List<ElementBehavior> getBehaviors() {
 		return List.of(
 				new ElementBehavior.DisableContentEditableOnIsolateMousedown(),
+				new EditAreaBehavior.ExtendKeyboardNavigationAction2(),
 				new EditAreaBehavior.RejectConflictingMutation());
 	}
 
 	@Override
 	public void onFocusin(Focusin event) {
-		// if (!contentEditable) {
-		// properties.contentEditable.set(this, true);
-		// }
-		/*
-		 * wip - decorator - shouldn't be needed - is because browser
-		 * synchronous attr change isn't syncing?
-		 */
-		if (!editSoleChild) {
-			properties().contentEditable().set(false);
-			properties().contentEditable().set(true);
-		}
+		editMode.onFocusin(this);
 	}
 
 	/*

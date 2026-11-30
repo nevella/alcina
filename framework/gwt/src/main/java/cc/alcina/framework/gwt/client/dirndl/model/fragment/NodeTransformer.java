@@ -1,18 +1,21 @@
 package cc.alcina.framework.gwt.client.dirndl.model.fragment;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode.TypeTag;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode.TypeTagClassName;
-import cc.alcina.framework.gwtpeer.client.dom.DomNodeType;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
 import cc.alcina.framework.common.client.logic.reflection.resolution.AnnotationLocation;
 import cc.alcina.framework.common.client.reflection.Reflections;
+import cc.alcina.framework.common.client.util.Al;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.NestedName;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Directed;
 import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout;
 import cc.alcina.framework.gwt.client.dirndl.layout.DirectedRenderer;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
+import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocumentNode.Mapping;
+import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.FragmentDocumentRoot;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode.TypeTag;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode.TypeTagClassName;
+import cc.alcina.framework.gwtpeer.client.dom.DomNodeType;
 
 /**
  * Transforms a dom node (including attr/text) to a model
@@ -186,6 +189,20 @@ public interface NodeTransformer {
 		@Override
 		public void apply(DirectedLayout.Node parentNode) {
 			Model model = (Model) Reflections.newInstance(fragmentNodeType);
+			if (model instanceof FragmentDocumentRoot) {
+				FragmentDocumentRoot fdModel = (FragmentDocumentRoot) model;
+				Object parentModel = parentNode.getModel();
+				if (parentModel instanceof FragmentModel.Has) {
+					FragmentModel fragmentModel = ((FragmentModel.Has) parentModel)
+							.provideFragmentModel();
+					fdModel.setFragmentModel(fragmentModel);
+				} else if (parentModel instanceof FragmentNode) {
+					FragmentNode fragmentNode = (FragmentNode) parentModel;
+					fdModel.setFragmentModel(fragmentNode.fragmentModel);
+				} else {
+					int debug = 3;
+				}
+			}
 			setLayoutNode(
 					parentNode.insertFragmentChild(model, node.w3cNode()));
 		}
@@ -202,7 +219,18 @@ public interface NodeTransformer {
 				AnnotationLocation annotationLocation = new AnnotationLocation(
 						fragmentNodeType, null,
 						fragmentModel.provideResolver());
-				directed = annotationLocation.getAnnotation(Directed.class);
+				if (Al.isClient()) {
+					// #fixme #dirndl #fragmentdoc - use a resolver, as per
+					// server
+					Mapping mapping = annotationLocation
+							.getAnnotation(Mapping.class);
+					if (mapping != null) {
+						directed = mapping.directed();
+					}
+				}
+				if (directed == null) {
+					directed = annotationLocation.getAnnotation(Directed.class);
+				}
 			}
 			return directed;
 		}

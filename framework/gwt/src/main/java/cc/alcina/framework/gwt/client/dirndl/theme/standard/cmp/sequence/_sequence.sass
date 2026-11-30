@@ -1,6 +1,7 @@
 @use '../action'
 @use '../context-menu'
 @use '../table'
+@use '../heading'
 
 @mixin contents
   display: block
@@ -8,6 +9,9 @@
   background: #f7f7f7
   width: 100%
   overflow-x: auto
+
+  > heading-actions
+    @include heading.heading-actions
 
   > table
     @include table.data-table

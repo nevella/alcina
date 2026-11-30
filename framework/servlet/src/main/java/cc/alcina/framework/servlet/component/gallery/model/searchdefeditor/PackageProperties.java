@@ -1,8 +1,8 @@
 package cc.alcina.framework.servlet.component.gallery.model.searchdefeditor;
 
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.logic.reflection.InstanceProperty;
 import cc.alcina.framework.common.client.logic.reflection.TypedProperty;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
 import cc.alcina.framework.gwt.client.dirndl.model.Heading;
 import cc.alcina.framework.servlet.component.gallery.GalleryPlace;
 import cc.alcina.framework.servlet.component.gallery.model.searchdefeditor.SearchDefinitionEditorArea_Gallery;
@@ -35,10 +35,10 @@ public class PackageProperties {
     }
     
     public static class _SearchDefinitionEditorGalleryPlace_Definition implements TypedProperty.Container {
-      public TypedProperty<SearchDefinitionEditorGalleryPlace.Definition, SequenceSearchDefinition> def = new TypedProperty<>(SearchDefinitionEditorGalleryPlace.Definition.class, "def");
+      public TypedProperty<SearchDefinitionEditorGalleryPlace.Definition, BindableSearchDefinition> def = new TypedProperty<>(SearchDefinitionEditorGalleryPlace.Definition.class, "def");
       public static class InstanceProperties extends 	InstanceProperty.Container<SearchDefinitionEditorGalleryPlace.Definition> {
         public  InstanceProperties(SearchDefinitionEditorGalleryPlace.Definition source){super(source);}
-        public InstanceProperty<SearchDefinitionEditorGalleryPlace.Definition, SequenceSearchDefinition> def(){return new InstanceProperty<>(source,PackageProperties.searchDefinitionEditorGalleryPlace_definition.def);}
+        public InstanceProperty<SearchDefinitionEditorGalleryPlace.Definition, BindableSearchDefinition> def(){return new InstanceProperty<>(source,PackageProperties.searchDefinitionEditorGalleryPlace_definition.def);}
       }
       
       public  InstanceProperties instance(SearchDefinitionEditorGalleryPlace.Definition instance) {

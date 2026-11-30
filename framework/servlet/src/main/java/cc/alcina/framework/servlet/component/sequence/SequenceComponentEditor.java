@@ -1,12 +1,12 @@
 package cc.alcina.framework.servlet.component.sequence;
 
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
 import cc.alcina.framework.common.client.search.SearchDefinition;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Directed;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceEvents;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceEvents.SequencePlaceChanged;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequencePlace;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSettings.DetailDisplayMode;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvent;
 import cc.alcina.framework.gwt.client.dirndl.event.NodeEvent;
@@ -71,7 +71,7 @@ public class SequenceComponentEditor extends Model.All
 	}
 
 	public void updateDefinition(SequencePlace sequencePlace,
-			SequenceSearchDefinition search) {
+			BindableSearchDefinition search) {
 		properties().sequencePlace().set(sequencePlace);
 		header.properties().searchDefinition().set(search);
 	}

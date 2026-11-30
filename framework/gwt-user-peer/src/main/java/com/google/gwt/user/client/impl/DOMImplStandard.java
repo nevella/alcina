@@ -26,8 +26,6 @@ import com.google.gwt.dom.client.Node;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
 
-import cc.alcina.framework.common.client.util.Ax;
-
 /**
  * Base implementation of {@link com.google.gwt.user.client.impl.DOMImpl} shared
  * by those browsers that come a bit closer to supporting a common standard (ie,
@@ -219,6 +217,11 @@ public abstract class DOMImplStandard extends DOMImpl {
 
 			dragenter: @com.google.gwt.user.client.impl.DOMImplStandard::dispatchCapturedMouseEvent(*),
 			dragover:  @com.google.gwt.user.client.impl.DOMImplStandard::dispatchCapturedMouseEvent(*),
+
+			// Nick - misc
+
+			contextmenu:  @com.google.gwt.user.client.impl.DOMImplStandard::dispatchCapturedMouseEvent(*),
+			selectstart:  @com.google.gwt.user.client.impl.DOMImplStandard::dispatchCapturedMouseEvent(*),
 
 			// Touch events
 			touchstart:   @com.google.gwt.user.client.impl.DOMImplStandard::dispatchCapturedMouseEvent(*),

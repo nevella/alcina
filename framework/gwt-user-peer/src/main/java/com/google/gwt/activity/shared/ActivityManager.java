@@ -34,6 +34,8 @@ import com.google.gwt.user.client.ui.IsWidget;
 import com.google.web.bindery.event.shared.EventBus;
 import com.google.web.bindery.event.shared.HandlerRegistration;
 
+import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
+
 /**
  * <p>
  * Manages {@link Activity} objects that should be kicked off in response to
@@ -138,13 +140,19 @@ public class ActivityManager
 		}
 		StructuredPlace structuredPlace = (StructuredPlace) event.getNewPlace();
 		Set<Class<? extends StructuredPlace>> fragmentClasses = new LinkedHashSet<>();
-		structuredPlace.getFragments().forEach(fragment -> {
-			Class<? extends StructuredPlace> fragmentClass = fragment
-					.getClass();
-			fragmentClasses.add(fragmentClass);
-			ensureChannel(fragmentClass)
-					.onPlaceChange(new PlaceChangeEvent(fragment));
-		});
+		structuredPlace.getFragments().stream()
+				.filter(fragment -> Registry
+						.optional(StructuredPlace.Filter.class,
+								structuredPlace.getClass(), fragment.getClass())
+						.map(filter -> filter.test(structuredPlace, fragment))
+						.orElse(true))
+				.forEach(fragment -> {
+					Class<? extends StructuredPlace> fragmentClass = fragment
+							.getClass();
+					fragmentClasses.add(fragmentClass);
+					ensureChannel(fragmentClass)
+							.onPlaceChange(new PlaceChangeEvent(fragment));
+				});
 		Iterator<Entry<Class<? extends StructuredPlace>, ActivityManager>> itr = channelManagers
 				.entrySet().iterator();
 		while (itr.hasNext()) {

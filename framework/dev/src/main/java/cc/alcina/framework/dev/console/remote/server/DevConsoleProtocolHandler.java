@@ -177,7 +177,7 @@ public class DevConsoleProtocolHandler extends AbstractHandler {
 						}
 						String escaped = text.contains("<a href=")
 								&& !text.contains("\"<") ? text
-										: StringEscapeUtils.escapeHtml(text);
+										: StringEscapeUtils.escapeHtml4(text);
 						String span = Ax.format("<span class='%s'>%s</span>",
 								consoleRecord.style.toString().toLowerCase(),
 								escaped);

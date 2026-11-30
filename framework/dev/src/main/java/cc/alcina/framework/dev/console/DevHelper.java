@@ -166,7 +166,9 @@ public abstract class DevHelper {
 	protected String getConsoleSourcePath() {
 		return getClass().getProtectionDomain().getCodeSource().getLocation()
 				.toString()//
-				.replaceFirst("(file:)(.+)(/bin)", "$2/src/")
+				.replaceFirst("(file:)(.+)(/bin)", "$2/src/main/java")
+				.replaceFirst("(file:)(.+)(/target/classes)",
+						"$2/src/main/java")
 				+ getClass().getPackageName().replace(".", "/");
 	}
 

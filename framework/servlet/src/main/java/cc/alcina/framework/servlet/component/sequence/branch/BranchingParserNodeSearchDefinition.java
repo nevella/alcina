@@ -5,15 +5,16 @@ import java.util.Set;
 import cc.alcina.framework.common.client.context.LooseContext;
 import cc.alcina.framework.common.client.csobjects.Bindable;
 import cc.alcina.framework.common.client.domain.BindableFilter;
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.domain.search.DomainDefinitionHandler;
 import cc.alcina.framework.common.client.search.SearchDefinition;
 import cc.alcina.framework.common.client.search.TextCriterion;
 import cc.alcina.framework.common.client.serializer.PropertySerialization;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
-import cc.alcina.framework.gwt.client.traversal.layer.BranchToken.Group;
 import cc.alcina.framework.common.client.util.AlcinaCollections;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
+import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinitionAspect;
+import cc.alcina.framework.gwt.client.traversal.layer.BranchToken.Group;
 
 @TypeSerialization(
 	value = "bpnsd",
@@ -21,8 +22,8 @@ import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefiniti
 		name = SearchDefinition.PROPERTY_CRITERIA_GROUPS,
 		types = BranchingParserNodeCriterion.CriteriaGroup.class,
 		defaultProperty = true) })
-public class BranchingParserNodeSearchDefinition
-		extends SequenceSearchDefinition {
+public class BranchingParserNodeSearchDefinition extends
+		BindableSearchDefinition implements SequenceSearchDefinitionAspect {
 	static class SearchContext {
 		static final LooseContext.Key<SearchContext> CONTEXT_SEACH_CONTEXT = LooseContext
 				.key(SearchContext.class, "CONTEXT_SEACH_CONTEXT");

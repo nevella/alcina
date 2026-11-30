@@ -1,5 +1,6 @@
 package cc.alcina.framework.gwt.client.dirndl.model.edit;
 
+import java.beans.PropertyChangeEvent;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -10,7 +11,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
@@ -22,8 +22,7 @@ import com.google.gwt.event.dom.client.KeyCodes;
 import com.google.gwt.event.dom.client.KeyDownEvent;
 import com.google.gwt.user.client.ui.impl.FocusImpl;
 
-import cc.alcina.framework.gwt.client.gwittir.validator.Iso8601DateValidator;
-import cc.alcina.framework.gwt.client.gwittir.validator.ShortIso8601DateValidator;
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.Registration.Priority;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
@@ -53,11 +52,14 @@ import cc.alcina.framework.gwt.client.dirndl.event.NodeEvent;
 import cc.alcina.framework.gwt.client.dirndl.event.ReflectedEvents;
 import cc.alcina.framework.gwt.client.dirndl.layout.ContextService;
 import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout.Rendered;
+import cc.alcina.framework.gwt.client.dirndl.layout.HandlesModelChange;
 import cc.alcina.framework.gwt.client.dirndl.layout.HasTag;
 import cc.alcina.framework.gwt.client.dirndl.layout.ModelTransform;
 import cc.alcina.framework.gwt.client.dirndl.model.FormModel;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
 import cc.alcina.framework.gwt.client.dirndl.model.Model.FocusOnBind;
+import cc.alcina.framework.gwt.client.gwittir.validator.Iso8601DateValidator;
+import cc.alcina.framework.gwt.client.gwittir.validator.ShortIso8601DateValidator;
 import cc.alcina.framework.gwt.client.util.WidgetUtils;
 
 /**
@@ -106,7 +108,7 @@ public class StringInput extends Model.Value<String> implements FocusOnBind,
 		DomEvents.Focusout.Handler, DomEvents.KeyDown.Handler,
 		ReflectedEvents.FormElementLabelClicked.Handler, HasElementBehaviors,
 		ReflectedEvents.FocusEditor.Handler,
-		ReflectedEvents.CommitEditor.Handler {
+		ReflectedEvents.CommitEditor.Handler, HandlesModelChange {
 	PackageProperties._StringInput.InstanceProperties properties() {
 		return PackageProperties.stringInput.instance(this);
 	}
@@ -149,6 +151,13 @@ public class StringInput extends Model.Value<String> implements FocusOnBind,
 
 	public interface Service extends ContextService {
 		boolean isCommitOnEnter();
+
+		public static class True implements Service {
+			@Override
+			public boolean isCommitOnEnter() {
+				return true;
+			}
+		}
 	}
 
 	@Binding(type = Type.PROPERTY, to = "maxlength")
@@ -322,6 +331,9 @@ public class StringInput extends Model.Value<String> implements FocusOnBind,
 	public void onBind(Bind event) {
 		super.onBind(event);
 		updateSize();
+		if (!event.isBound()) {
+			int debug = 3;
+		}
 	}
 
 	@Override
@@ -390,6 +402,10 @@ public class StringInput extends Model.Value<String> implements FocusOnBind,
 		case KeyCodes.KEY_ENTER:
 			if (commitOnEnter) {
 				commitCurrentValue();
+				if (provideIsBound()) {
+					event.reemitAs(this, ModelEvents.Change.class,
+							currentValue);
+				}
 				event.reemitAs(this, Commit.class);
 				domEvent.preventDefault();
 			}
@@ -774,5 +790,10 @@ public class StringInput extends Model.Value<String> implements FocusOnBind,
 	@Override
 	public void onCommitEditor(ReflectedEvents.CommitEditor event) {
 		commitCurrentValue();
+	}
+
+	@Override
+	public boolean handlesModelChange(PropertyChangeEvent evt) {
+		return true;
 	}
 }

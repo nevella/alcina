@@ -7,7 +7,7 @@
 		<groupId>cc.alcina.framework</groupId>
 		<artifactId>base</artifactId>
 		<version>1.0-SNAPSHOT</version>
-		<relativePath>../pom-base.xml</relativePath>
+		<relativePath>../base/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>gwtuserpeer</artifactId>
@@ -20,11 +20,9 @@
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 		<dependency>
-			<groupId>gwt-pruned</groupId>
+			<groupId>cc.alcina.framework</groupId>
 			<artifactId>gwt-user-2.9.0-pruned.jar</artifactId>
-			<scope>system</scope>
 			<version>1.0</version>
-			<systemPath>${basedir}/lib/pruned/gwt-user-2.9.0-pruned.jar</systemPath>
 		</dependency>
 	</dependencies>
 </project>

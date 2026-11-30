@@ -165,6 +165,9 @@ public class FlatTreeSerializer {
 
 	private static Map<RootClassPropertyKey, Map<String, Class>> deSerializationPropertyAliasClass = Registry
 			.impl(ConcurrentMapCreator.class).create();
+	static {
+		int debug = 3;
+	}
 
 	public static final Topic<StringPair> unequalSerialized = Topic.create();
 

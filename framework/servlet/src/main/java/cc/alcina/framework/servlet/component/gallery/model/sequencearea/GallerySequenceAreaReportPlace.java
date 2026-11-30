@@ -1,6 +1,5 @@
 package cc.alcina.framework.servlet.component.gallery.model.sequencearea;
 
-import java.io.File;
 import java.net.URL;
 
 import cc.alcina.framework.common.client.WrappedRuntimeException;
@@ -31,9 +30,8 @@ public class GallerySequenceAreaReportPlace extends GalleryPlace {
 			try {
 				sequencePlace = new SequencePlace();
 				URL resource = getClass().getResource("flight-events.zip");
-				String path = new File(resource.toURI()).getPath();
 				sequencePlace.instanceQuery = FlightEventSequence
-						.createInstanceQuery(path);
+						.createInstanceQuery(resource.toURI().toString());
 			} catch (Exception e) {
 				throw WrappedRuntimeException.wrap(e);
 			}

@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cc.alcina.framework.common.client.csobjects.Bindable;
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.process.GlobalObservable;
 import cc.alcina.framework.common.client.reflection.Reflections;
-import cc.alcina.framework.common.client.reflection.TypeBounds;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
 import cc.alcina.framework.common.client.service.InstanceOracle.Query;
 import cc.alcina.framework.common.client.service.InstanceProvider;
@@ -62,7 +62,7 @@ public interface Sequence<T> {
 		return null;
 	}
 
-	default SequenceSearchDefinition getDefaultSearchDefinition() {
+	default BindableSearchDefinition getDefaultSearchDefinition() {
 		return null;
 	}
 

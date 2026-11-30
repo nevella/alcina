@@ -25,11 +25,11 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.ClassNames;
 import com.google.gwt.dom.client.Element;
 
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.collections.NotifyingList;
 import cc.alcina.framework.common.client.csobjects.Bindable;
 import cc.alcina.framework.common.client.logic.RemovablePropertyChangeListener;
@@ -659,6 +659,12 @@ public class DirectedLayout implements AlcinaProcess {
 		}
 
 		void bind(boolean modelToRendered) {
+			if (!modelToRendered) {
+				if (model.getClass().getName().contains("RelationRef")) {
+					int debug = 3;
+				}
+				bindEvents();
+			}
 			bindModel(modelToRendered);
 			bindParentProperty();
 			/*

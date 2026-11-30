@@ -17,6 +17,7 @@ public class PackageProperties {
     public static _EndDateCriterion endDateCriterion = new _EndDateCriterion();
     public static _FinishedFromCriterion finishedFromCriterion = new _FinishedFromCriterion();
     public static _FinishedToCriterion finishedToCriterion = new _FinishedToCriterion();
+    public static _LimitCriterion limitCriterion = new _LimitCriterion();
     public static _ModifiedFromCriterion modifiedFromCriterion = new _ModifiedFromCriterion();
     public static _ModifiedToCriterion modifiedToCriterion = new _ModifiedToCriterion();
     public static _PropertyCriterion propertyCriterion = new _PropertyCriterion();
@@ -125,6 +126,25 @@ public class PackageProperties {
       }
       
       public  InstanceProperties instance(FinishedToCriterion instance) {
+        return new InstanceProperties( instance);
+      }
+      
+    }
+    
+    public static class _LimitCriterion implements TypedProperty.Container {
+      public TypedProperty<LimitCriterion, String> displayName = new TypedProperty<>(LimitCriterion.class, "displayName");
+      public TypedProperty<LimitCriterion, StandardSearchOperator> operator = new TypedProperty<>(LimitCriterion.class, "operator");
+      public TypedProperty<LimitCriterion, String> targetPropertyName = new TypedProperty<>(LimitCriterion.class, "targetPropertyName");
+      public TypedProperty<LimitCriterion, Integer> value = new TypedProperty<>(LimitCriterion.class, "value");
+      public static class InstanceProperties extends 	InstanceProperty.Container<LimitCriterion> {
+        public  InstanceProperties(LimitCriterion source){super(source);}
+        public InstanceProperty<LimitCriterion, String> displayName(){return new InstanceProperty<>(source,PackageProperties.limitCriterion.displayName);}
+        public InstanceProperty<LimitCriterion, StandardSearchOperator> operator(){return new InstanceProperty<>(source,PackageProperties.limitCriterion.operator);}
+        public InstanceProperty<LimitCriterion, String> targetPropertyName(){return new InstanceProperty<>(source,PackageProperties.limitCriterion.targetPropertyName);}
+        public InstanceProperty<LimitCriterion, Integer> value(){return new InstanceProperty<>(source,PackageProperties.limitCriterion.value);}
+      }
+      
+      public  InstanceProperties instance(LimitCriterion instance) {
         return new InstanceProperties( instance);
       }
       

@@ -141,6 +141,7 @@ public class RegistryScanner extends CachingScanner<RegistryScannerMetadata> {
 			new File(cachePath).delete();
 		}
 		this.ignoreClassnameRegex = ignoreClassnameRegex;
+		classDataCache.dump();
 		scan(classDataCache, cachePath);
 		if (commitAfterScan) {
 			commit();

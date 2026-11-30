@@ -47,6 +47,10 @@ public final class DomRect implements Serializable {
 		return result;
 	}
 
+	public static DomRect ofPoint(double x, double y) {
+		return ofCoordinatePairs(x, y, x, y);
+	}
+
 	public double top;
 
 	public double bottom;

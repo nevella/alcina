@@ -8,7 +8,7 @@ import java.util.function.Function;
 
 import com.google.gwt.dom.client.mutations.MutationRecord;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.flight.FlightEvent;
 import cc.alcina.framework.common.client.flight.FlightEventWrappable;
 import cc.alcina.framework.common.client.logic.reflection.Display;
@@ -26,7 +26,6 @@ import cc.alcina.framework.common.client.util.UrlComponentEncoder;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Binding;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Directed;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvents;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvents.Copy;
 import cc.alcina.framework.gwt.client.dirndl.layout.LeafTransforms;
@@ -36,6 +35,7 @@ import cc.alcina.framework.gwt.client.dirndl.model.Link;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
 import cc.alcina.framework.gwt.client.dirndl.model.ValueTransformer;
 import cc.alcina.framework.gwt.client.dirndl.model.edit.DecoratorEvent;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.servlet.component.romcom.protocol.Mutations;
 import cc.alcina.framework.servlet.component.romcom.server.RemoteComponentEvent;
 import cc.alcina.framework.servlet.flight.FlightEventStreamProviderZip;
@@ -56,7 +56,7 @@ public class FlightEventSequence extends Sequence.Abstract<FlightEvent> {
 	}
 
 	@Override
-	public SequenceSearchDefinition getDefaultSearchDefinition() {
+	public BindableSearchDefinition getDefaultSearchDefinition() {
 		return new FlightEventSearchDefinition();
 	}
 
@@ -66,15 +66,15 @@ public class FlightEventSequence extends Sequence.Abstract<FlightEvent> {
 		return new DetailTransformerAdditional();
 	}
 
-	@TypeSerialization("sequencepath")
-	public static class SequencePathParameter
+	@TypeSerialization("sequenceuri")
+	public static class SequenceUriParameter
 			extends InstanceQuery.Parameter<String> {
 	}
 
-	public static InstanceQuery createInstanceQuery(String sequencePath) {
+	public static InstanceQuery createInstanceQuery(String sequenceUri) {
 		return new InstanceQuery().withType(FlightEventSequence.class)
 				.addParameters(
-						new SequencePathParameter().withValue(sequencePath));
+						new SequenceUriParameter().withValue(sequenceUri));
 	}
 
 	class DetailTransformerAdditional
@@ -229,7 +229,7 @@ public class FlightEventSequence extends Sequence.Abstract<FlightEvent> {
 		}
 	}
 
-	@InstanceProvider.Parameter(SequencePathParameter.class)
+	@InstanceProvider.Parameter(SequenceUriParameter.class)
 	public static class InstanceProviderImpl
 			implements InstanceProvider<FlightEventSequence> {
 		@Override
@@ -237,7 +237,7 @@ public class FlightEventSequence extends Sequence.Abstract<FlightEvent> {
 				throws Exception {
 			FlightEventSequence sequence = new FlightEventSequence();
 			String path = PathEncoder
-					.decode(query.parameterValue(SequencePathParameter.class));
+					.decode(query.parameterValue(SequenceUriParameter.class));
 			FlightEventStreamProviderZip provider = new FlightEventStreamProviderZip(
 					path, s -> s);
 			provider.getReplayStream();

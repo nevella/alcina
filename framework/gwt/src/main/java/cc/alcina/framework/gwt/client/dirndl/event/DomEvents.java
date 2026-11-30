@@ -11,6 +11,7 @@ import com.google.gwt.event.dom.client.BeforeInputEvent;
 import com.google.gwt.event.dom.client.BlurEvent;
 import com.google.gwt.event.dom.client.ChangeEvent;
 import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ContextMenuEvent;
 import com.google.gwt.event.dom.client.CopyEvent;
 import com.google.gwt.event.dom.client.FocusEvent;
 import com.google.gwt.event.dom.client.FocusinEvent;
@@ -26,6 +27,7 @@ import com.google.gwt.event.dom.client.MouseOverEvent;
 import com.google.gwt.event.dom.client.MouseUpEvent;
 import com.google.gwt.event.dom.client.PasteEvent;
 import com.google.gwt.event.dom.client.ScrollEvent;
+import com.google.gwt.event.dom.client.SelectStartEvent;
 import com.google.gwt.event.dom.client.SelectionChangedEvent;
 import com.google.gwt.event.shared.HandlerRegistration;
 
@@ -137,6 +139,32 @@ public class DomEvents {
 		public interface Binding extends Handler {
 			@Override
 			default void onClick(Click event) {
+				((Model) this).bindings().onNodeEvent(event);
+			}
+		}
+	}
+
+	public static class ContextMenu extends NodeEvent<ContextMenu.Handler> {
+		@Override
+		public void dispatch(ContextMenu.Handler handler) {
+			handler.onContextMenu(this);
+		}
+
+		public static class BindingImpl extends DomBinding<ContextMenu> {
+			@Override
+			protected HandlerRegistration bind1(Element element) {
+				return element.addDomHandler(this::fireEvent,
+						ContextMenuEvent.getType());
+			}
+		}
+
+		public interface Handler extends NodeEvent.Handler {
+			void onContextMenu(ContextMenu event);
+		}
+
+		public interface Binding extends Handler {
+			@Override
+			default void onContextMenu(ContextMenu event) {
 				((Model) this).bindings().onNodeEvent(event);
 			}
 		}
@@ -356,6 +384,32 @@ public class DomEvents {
 
 		public interface Handler extends NodeEvent.Handler {
 			void onKeyUp(KeyUp event);
+		}
+	}
+
+	public static class SelectStart extends NodeEvent<SelectStart.Handler> {
+		@Override
+		public void dispatch(SelectStart.Handler handler) {
+			handler.onSelectStart(this);
+		}
+
+		public static class BindingImpl extends DomBinding<SelectStart> {
+			@Override
+			protected HandlerRegistration bind1(Element element) {
+				return element.addDomHandler(this::fireEvent,
+						SelectStartEvent.getType());
+			}
+		}
+
+		public interface Handler extends NodeEvent.Handler {
+			void onSelectStart(SelectStart event);
+		}
+
+		public interface Binding extends Handler {
+			@Override
+			default void onSelectStart(SelectStart event) {
+				((Model) this).bindings().onNodeEvent(event);
+			}
 		}
 	}
 

@@ -25,21 +25,6 @@ import cc.alcina.framework.gwt.client.dirndl.layout.LeafRenderer;
 public enum Status implements ProvidesStatus {
 	OK, WARN, ERROR;
 
-	public static Status okError(boolean ok) {
-		return ok ? OK : ERROR;
-	}
-
-	public static Status
-			provideMultiple(List<? extends ProvidesStatus> children) {
-		return children.stream().map(ProvidesStatus::provideStatus)
-				.max(Comparator.naturalOrder()).orElse(OK);
-	}
-
-	@Override
-	public Status provideStatus() {
-		return this;
-	}
-
 	@Directed(
 		bindings = { @Binding(
 			from = "status",
@@ -48,6 +33,8 @@ public enum Status implements ProvidesStatus {
 			transform = StatusTransform.class) })
 	public static class StatusReason extends Model.Fields
 			implements ProvidesStatus {
+		public static transient int DEFAULT_MAX_CHARS = -1;
+
 		public static StatusReason check(boolean condition,
 				String successReason, String failureReason) {
 			if (condition) {
@@ -55,9 +42,6 @@ public enum Status implements ProvidesStatus {
 			} else {
 				return error(failureReason, failureReason);
 			}
-		}
-
-		public StatusReason() {
 		}
 
 		public static StatusReason error(String reason) {
@@ -126,6 +110,19 @@ public enum Status implements ProvidesStatus {
 
 		private Status status;
 
+		private String reason;
+
+		private transient Object value;
+
+		public StatusReason() {
+		}
+
+		public StatusReason(Status status, String reason, Object value) {
+			this.status = status;
+			this.reason = reason;
+			this.value = value;
+		}
+
 		public void setStatus(Status status) {
 			this.status = status;
 		}
@@ -137,18 +134,6 @@ public enum Status implements ProvidesStatus {
 		public void setValue(Object value) {
 			this.value = value;
 		}
-
-		private String reason;
-
-		private transient Object value;
-
-		public StatusReason(Status status, String reason, Object value) {
-			this.status = status;
-			this.reason = reason;
-			this.value = value;
-		}
-
-		public static transient int DEFAULT_MAX_CHARS = -1;
 
 		@Directed(renderer = LeafRenderer.TextNode.class)
 		public Object getDisplayText() {
@@ -217,5 +202,20 @@ public enum Status implements ProvidesStatus {
 				return null;
 			}
 		}
+	}
+
+	public static Status okError(boolean ok) {
+		return ok ? OK : ERROR;
+	}
+
+	public static Status
+			provideMultiple(List<? extends ProvidesStatus> children) {
+		return children.stream().map(ProvidesStatus::provideStatus)
+				.max(Comparator.naturalOrder()).orElse(OK);
+	}
+
+	@Override
+	public Status provideStatus() {
+		return this;
 	}
 }

@@ -39,10 +39,8 @@ public abstract class GroupingParameters<GP extends GroupingParameters>
 		}
 
 		public void setGrouping(E grouping) {
-			var old_grouping = this.grouping;
-			this.grouping = grouping;
-			propertyChangeSupport().firePropertyChange("grouping", old_grouping,
-					grouping);
+			set("grouping", this.grouping, grouping,
+					() -> this.grouping = grouping);
 		}
 	}
 

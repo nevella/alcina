@@ -77,6 +77,7 @@ public abstract class FragmentDocumentNode extends FragmentNode implements
 	@Documented
 	@Repeatable(Mappings.class)
 	@Target({ ElementType.TYPE, ElementType.METHOD })
+	@ClientVisible
 	public @interface Mapping {
 		static class Impl implements Mapping {
 			boolean descend = true;

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import cc.alcina.framework.common.client.logic.reflection.AlcinaTransient;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean.PropertySource;
@@ -156,13 +157,17 @@ public final class InstanceQuery implements TreeSerializable {
 				InstanceQuery.Parameter.class })
 	public List<Parameter<?>> parameters = new ArrayList<>();
 
+	@AlcinaTransient
+	public transient List<Parameter<?>> transientParameters = new ArrayList<>();
+
 	@Property.Not
 	public boolean isBlank() {
 		return type == null;
 	}
 
 	public <T> InstanceOracle.Query<T> toOracleQuery() {
-		return new InstanceOracle.Query<>(type).addParameters(parameters);
+		return new InstanceOracle.Query<>(type).addParameters(parameters)
+				.addParameters(transientParameters);
 	}
 
 	public <T extends Parameter> T typedParameter(Class<T> clazz) {

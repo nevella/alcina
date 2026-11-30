@@ -101,6 +101,8 @@ public class BrowserEvents {
 
 	public static final String SELECTIONCHANGE = "selectionchange";
 
+	public static final String SELECTSTART = "selectstart";
+
 	public static final String TOUCHCANCEL = "touchcancel";
 
 	public static final String TOUCHEND = "touchend";

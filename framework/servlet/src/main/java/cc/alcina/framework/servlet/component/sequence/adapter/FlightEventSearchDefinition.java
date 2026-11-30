@@ -1,6 +1,7 @@
 package cc.alcina.framework.servlet.component.sequence.adapter;
 
 import cc.alcina.framework.common.client.csobjects.Bindable;
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.domain.search.EntitySearchDefinition;
 import cc.alcina.framework.common.client.flight.FlightEvent;
 import cc.alcina.framework.common.client.search.SearchDefinition;
@@ -8,7 +9,7 @@ import cc.alcina.framework.common.client.serializer.PropertySerialization;
 import cc.alcina.framework.common.client.serializer.TreeSerializable;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
+import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinitionAspect;
 
 @TypeSerialization(
 	value = "flightevent",
@@ -16,7 +17,8 @@ import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefiniti
 		name = SearchDefinition.PROPERTY_CRITERIA_GROUPS,
 		types = FlightEventCriterion.FlightEventCriteriaGroup.class,
 		defaultProperty = true) })
-public class FlightEventSearchDefinition extends SequenceSearchDefinition {
+public class FlightEventSearchDefinition extends BindableSearchDefinition
+		implements SequenceSearchDefinitionAspect {
 	@Override
 	public TreeSerializable.Customiser treeSerializationCustomiser() {
 		return new CustomiserImpl(this);

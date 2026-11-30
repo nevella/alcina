@@ -201,6 +201,62 @@ public interface ElementBehavior extends EventBehavior {
 		}
 	}
 
+	/**
+	 * Note that this *does not* prevent propagation as well. Note also it is
+	 * ignored if meta/ctrl is pressed
+	 */
+	public static class PreventMultiCellTextSelectBehaviour
+			extends ElementBehavior.NonParameterised {
+		public static PreventMultiCellTextSelectBehaviour INSTANCE = new PreventMultiCellTextSelectBehaviour();
+
+		@Override
+		public String getEventType() {
+			return BrowserEvents.SELECTSTART;
+		}
+
+		@Override
+		public void onNativeEvent(NativePreviewEvent event,
+				Element registeredElement) {
+			NativeEvent nativeEvent = event.getNativeEvent();
+			if (BehaviorRegistry.get().shiftKeyDown) {
+				Node originalFocusNode = Document.get().getSelection()
+						.getFocusNode();
+				Element newFocusNode = nativeEvent.getEventTarget().asElement();
+				DomNode tdOriginal = originalFocusNode.asDomNode().ancestors()
+						.orSelf().get("td");
+				DomNode tdNew = newFocusNode.asDomNode().ancestors().orSelf()
+						.get("td");
+				if (tdOriginal != tdNew) {
+					nativeEvent.preventDefault();
+				}
+			}
+		}
+	}
+
+	/**
+	 * Note that this *does not* prevent propagation as well. Note also it is
+	 * ignored if meta/ctrl is pressed
+	 */
+	public static class PreventDefaultContentMenuBehaviour
+			extends ElementBehavior.NonParameterised {
+		public static PreventDefaultContentMenuBehaviour INSTANCE = new PreventDefaultContentMenuBehaviour();
+
+		@Override
+		public String getEventType() {
+			return BrowserEvents.CONTEXTMENU;
+		}
+
+		@Override
+		public void onNativeEvent(NativePreviewEvent event,
+				Element registeredElement) {
+			NativeEvent nativeEvent = event.getNativeEvent();
+			if (nativeEvent.getMetaKey() || nativeEvent.getCtrlKey()) {
+				return;
+			}
+			nativeEvent.preventDefault();
+		}
+	}
+
 	public static class PreventDefaultAnchorBehaviour
 			extends ElementBehavior.Parameterised {
 		public PreventDefaultAnchorBehaviour() {

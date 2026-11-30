@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import cc.alcina.framework.common.client.Preconditions;
-
+import cc.alcina.framework.common.client.domain.DomainDescriptor.DomainStoreTask;
 import cc.alcina.framework.common.client.logic.domain.Entity;
 import cc.alcina.framework.common.client.logic.domaintransform.DomainTransformEvent;
 import cc.alcina.framework.common.client.logic.reflection.DefaultAnnotationResolver;
@@ -22,6 +22,8 @@ public abstract class DomainDescriptor {
 	public Map<Class, DomainClassDescriptor<?>> perClass = new LinkedHashMap<>();
 
 	public List<DomainStoreTask> postLoadTasks = new ArrayList<DomainStoreTask>();
+
+	public List<DomainStoreTask> postProjectionTasks = new ArrayList<DomainStoreTask>();
 
 	public List<PreProvideTask> preProvideTasks = new ArrayList<PreProvideTask>();
 

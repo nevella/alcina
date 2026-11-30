@@ -8,16 +8,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.dom.client.mutations.MutationRecord;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.traversal.HasMarkup;
-import cc.alcina.framework.gwt.client.traversal.layer.diff.MeasureDiff;
 import cc.alcina.framework.common.client.util.AlcinaCollections;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.StringMap;
@@ -27,11 +24,15 @@ import cc.alcina.framework.gwt.client.dirndl.event.Events.EmissionStyle;
 import cc.alcina.framework.gwt.client.dirndl.event.InferredDomEvents.Mutation;
 import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout;
 import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout.Rendered;
+import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentModel;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentModel.ModelMutation;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentNode;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentNodeOps;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.MappingResolver.ResolvedMapping;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.MarkupSchema.FragmentDocumentClass;
+import cc.alcina.framework.gwt.client.traversal.layer.diff.MeasureDiff;
+import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 
 /**
  * <p>
@@ -497,13 +498,20 @@ public abstract class FragmentDocument<R extends FragmentDocumentRoot> extends
 	protected void createFragmentModel() {
 		fragmentModel = new TransformingFragmentModel<>(this, root);
 		fragmentModel.events.emissionStyle = EmissionStyle.NONE;
+		addMappingsTo(fragmentModel, markupSchema,
+				permittedSpecialisedDescendants());
+	}
+
+	public static void addMappingsTo(FragmentModel fragmentModel,
+			MarkupSchema markupSchema,
+			Class<? extends SpecialisedDescendant> specialisedDescendantClass) {
 		/*
 		 * Fixme - better, traverse from the root node and add reachable node
 		 * types (but requires a complete schema)
 		 */
 		List<ResolvedMapping> matchers = markupSchema.schemaMappings
-				.getMappings(permittedSpecialisedDescendants()).mappings
-						.values().stream().collect(Collectors.toList());
+				.getMappings(specialisedDescendantClass).mappings.values()
+						.stream().collect(Collectors.toList());
 		Collections.reverse(matchers);
 		matchers.forEach(m -> fragmentModel.addModelled(m.nodeType()));
 	}

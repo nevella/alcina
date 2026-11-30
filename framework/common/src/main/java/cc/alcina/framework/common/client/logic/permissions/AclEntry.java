@@ -86,10 +86,8 @@ public abstract class AclEntry extends VersionableEntity<AclEntry> {
 	}
 
 	public void setEntityAction(EntityAction entityAction) {
-		var old_entityAction = this.entityAction;
-		this.entityAction = entityAction;
-		propertyChangeSupport().firePropertyChange("entityAction",
-				old_entityAction, entityAction);
+		set("entityAction", this.entityAction, entityAction,
+				() -> this.entityAction = entityAction);
 	}
 
 	public void setNegate(boolean negate) {

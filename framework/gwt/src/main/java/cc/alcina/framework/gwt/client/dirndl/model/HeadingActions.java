@@ -39,7 +39,12 @@ public class HeadingActions extends Model.All {
 
 	public HeadingActions
 			withModelActions(Class<? extends ModelEvent>... eventClasses) {
-		Arrays.stream(eventClasses).map(Link::of).forEach(actions::add);
+		return withModelActions(Arrays.stream(eventClasses).toList());
+	}
+
+	public HeadingActions
+			withModelActions(List<Class<? extends ModelEvent>> eventClasses) {
+		eventClasses.stream().map(Link::of).forEach(actions::add);
 		return this;
 	}
 }

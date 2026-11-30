@@ -16,7 +16,10 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import com.google.gwt.core.client.Scheduler;
+import com.google.gwt.dom.client.behavior.ElementBehavior;
+import com.google.gwt.dom.client.behavior.ElementBehavior.PreventMultiCellTextSelectBehaviour;
 import com.google.gwt.dom.client.behavior.ElementOffsetsRequired;
+import com.google.gwt.dom.client.behavior.HasElementBehaviors;
 import com.google.gwt.place.shared.Place;
 
 import cc.alcina.framework.common.client.csobjects.Bindable;
@@ -130,8 +133,8 @@ import cc.alcina.framework.meta.cc.alcina.framework.gwt.client.dirndl.model.Feat
  * </ul>
  */
 @Feature.Ref(Feature_Dirndl_TableModel.class)
-public class TableModel extends Model
-		implements NodeEditorContextService, TableEvents.CellClicked.Handler {
+public class TableModel extends Model implements NodeEditorContextService,
+		TableEvents.CellClicked.Handler, HasElementBehaviors {
 	public static class DirectedCategoriesActivityTransformer extends
 			AbstractContextSensitiveModelTransform<DirectedCategoriesActivity<?>, TableModel> {
 		@ObjectPermissions(read = @Permission(access = AccessLevel.EVERYONE))
@@ -1177,5 +1180,10 @@ public class TableModel extends Model
 			attributes.detached = args.detached();
 		}
 		return resolver;
+	}
+
+	@Override
+	public List<ElementBehavior> getBehaviors() {
+		return List.of(PreventMultiCellTextSelectBehaviour.INSTANCE);
 	}
 }

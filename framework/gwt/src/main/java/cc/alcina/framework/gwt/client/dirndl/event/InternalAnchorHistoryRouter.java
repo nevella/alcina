@@ -33,8 +33,10 @@ public interface InternalAnchorHistoryRouter extends Click.Handler {
 			if (href.startsWith(strUrlEndingAtPath)) {
 				href = href.substring(strUrlEndingAtPath.length());
 			}
+			boolean gwt = Window.Location.getHref().contains("?gwt.l");
 			String path = Window.Location.getPath();
-			if (path.startsWith("/ivory") && !href.startsWith("/ivory")) {
+			if (path.startsWith("/ivory") && !href.startsWith("/ivory")
+					&& !gwt) {
 				href = "/ivory" + href;
 			}
 			boolean fireContentEditable = elem

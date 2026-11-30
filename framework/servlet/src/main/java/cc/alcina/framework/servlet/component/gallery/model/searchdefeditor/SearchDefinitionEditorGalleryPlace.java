@@ -2,6 +2,7 @@ package cc.alcina.framework.servlet.component.gallery.model.searchdefeditor;
 
 import java.util.Date;
 
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.domain.search.criterion.CreatedFromCriterion;
 import cc.alcina.framework.common.client.domain.search.criterion.CreatedToCriterion;
 import cc.alcina.framework.common.client.publication.ContentDefinition;
@@ -9,7 +10,6 @@ import cc.alcina.framework.common.client.reflection.TypedProperties;
 import cc.alcina.framework.common.client.serializer.TreeSerializable;
 import cc.alcina.framework.common.client.util.TimeConstants;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Directed;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
 import cc.alcina.framework.gwt.client.dirndl.model.search.SearchDefinitionEditor;
 import cc.alcina.framework.servlet.component.gallery.GalleryPlace;
@@ -58,7 +58,7 @@ public class SearchDefinitionEditorGalleryPlace extends GalleryPlace {
 		@Directed.Transform(
 			value = SearchDefinitionEditor.class,
 			transformsNull = false)
-		public SequenceSearchDefinition def;
+		public BindableSearchDefinition def;
 
 		Definition() {
 			def = new FlightEventSearchDefinition();

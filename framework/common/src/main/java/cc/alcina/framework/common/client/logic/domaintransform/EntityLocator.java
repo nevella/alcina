@@ -99,9 +99,13 @@ public class EntityLocator implements Serializable, TreeSerializable {
 			return null;
 		}
 		String[] parts = recoverable.split("[/,]");
-		EntityLocator locator = new EntityLocator(clazz, 0L,
-				Long.parseLong(parts[1]));
-		locator.setClientInstanceId(Long.parseLong(parts[0]));
+		EntityLocator locator = null;
+		if (parts.length == 1) {
+			locator = new EntityLocator(clazz, Long.parseLong(parts[0]), 0L);
+		} else {
+			locator = new EntityLocator(clazz, 0L, Long.parseLong(parts[1]));
+			locator.setClientInstanceId(Long.parseLong(parts[0]));
+		}
 		return locator;
 	}
 
@@ -148,8 +152,8 @@ public class EntityLocator implements Serializable, TreeSerializable {
 				? (Class<? extends Entity>) Domain.resolveEntityClass(clazz)
 				: null;
 		this.id = id;
-		setLocalId(localId);
 		if (id == 0) {
+			setLocalId(localId);
 			if (Permissions.hasContext()) {
 				this.clientInstanceId = CommonUtils
 						.lv(specifiedOrCurrentClientInstanceId());

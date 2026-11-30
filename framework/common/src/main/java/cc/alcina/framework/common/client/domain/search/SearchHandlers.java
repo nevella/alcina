@@ -12,8 +12,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cc.alcina.framework.common.client.context.LooseContext;
-import cc.alcina.framework.common.client.domain.CompositeFilter;
 import cc.alcina.framework.common.client.domain.BindableFilter;
+import cc.alcina.framework.common.client.domain.CompositeFilter;
 import cc.alcina.framework.common.client.domain.search.BindableSearcher.BindableSearcherFilter;
 import cc.alcina.framework.common.client.domain.search.criterion.PropertyOrderCriterion;
 import cc.alcina.framework.common.client.domain.search.criterion.PropertyOrderCriterion.PropertyOrderComparator;
@@ -122,7 +122,7 @@ public class SearchHandlers {
 				for (SearchCriterion sc : (Set<SearchCriterion>) cg
 						.getCriteria()) {
 					if (!sc.provideIsFilteringCriterion()) {
-						return;
+						continue;
 					}
 					DomainCriterionHandler handler = getCriterionHandler(def,
 							sc);

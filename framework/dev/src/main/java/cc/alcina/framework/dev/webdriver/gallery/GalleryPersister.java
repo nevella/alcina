@@ -161,7 +161,7 @@ public class GalleryPersister {
 				.collect(Collectors.toList());
 		String json = JacksonUtils.serializeNoTypes(images);
 		String js = Ax.format("let __viewer_data=JSON.parse(\"%s\");",
-				StringEscapeUtils.escapeJavaScript(json));
+				StringEscapeUtils.escapeEcmaScript(json));
 		doc.html().head().builder().tag("script").append();
 		doc.html().head().builder().tag("script").append();
 		doc.html().head().builder().tag("style").append();

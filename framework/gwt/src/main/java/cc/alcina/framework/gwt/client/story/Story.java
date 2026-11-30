@@ -397,11 +397,17 @@ public interface Story {
 				@Target({ ElementType.TYPE })
 				@Registration(DeclarativeAction.class)
 				public @interface Click {
+					boolean right() default false;
+
+					boolean shift() default false;
+
 					public static class ConverterImpl
 							implements Function<Click> {
 						@Override
 						public Story.Action apply(Click ann) {
-							return new Story.Action.Ui.Click();
+							return new Story.Action.Ui.Click()
+									.withRight(ann.right())
+									.withShift(ann.shift());
 						}
 					}
 				}
@@ -1302,6 +1308,19 @@ public interface Story {
 			 * Click the located element
 			 */
 			public static class Click implements Ui, CausesDomEvent {
+				public Click withRight(boolean right) {
+					this.right = right;
+					return this;
+				}
+
+				public Click withShift(boolean shift) {
+					this.shift = shift;
+					return this;
+				}
+
+				public boolean right;
+
+				public boolean shift;
 			}
 
 			/**

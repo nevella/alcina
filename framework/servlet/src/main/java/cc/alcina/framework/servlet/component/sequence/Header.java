@@ -2,6 +2,7 @@ package cc.alcina.framework.servlet.component.sequence;
 
 import com.google.gwt.user.client.Window;
 
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.reflection.Property;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
 import cc.alcina.framework.common.client.util.Ax;
@@ -11,7 +12,7 @@ import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceEvents;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceEvents.SequenceChanged;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequencePlace;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
+import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinitionAspect;
 import cc.alcina.framework.gwt.client.dirndl.event.LayoutEvents.NodeContext;
 import cc.alcina.framework.gwt.client.dirndl.layout.ModelTransform;
 import cc.alcina.framework.gwt.client.dirndl.model.Link;
@@ -111,7 +112,7 @@ class Header extends Model.All {
 		@Directed.Transform(
 			value = SearchDefinitionEditor.class,
 			transformsNull = false)
-		SequenceSearchDefinition searchDefinition;
+		BindableSearchDefinition searchDefinition;
 
 		@Override
 		public void onSequenceChanged(SequenceChanged event) {
@@ -125,12 +126,13 @@ class Header extends Model.All {
 				// out-of-order init
 				return;
 			}
-			if (searchDefinition != null && searchDefinition
-					.sequenceClass() != sequence.getClass()) {
+			if (searchDefinition != null
+					&& ((SequenceSearchDefinitionAspect) searchDefinition)
+							.sequenceClass() != sequence.getClass()) {
 				properties().searchDefinition().set(null);
 				return;
 			}
-			SequenceSearchDefinition defaultSearchDefinition = sequence
+			BindableSearchDefinition defaultSearchDefinition = sequence
 					.getDefaultSearchDefinition();
 			if (defaultSearchDefinition != null) {
 				boolean set = searchDefinition == null || searchDefinition

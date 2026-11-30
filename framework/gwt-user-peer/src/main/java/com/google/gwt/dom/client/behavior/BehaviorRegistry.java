@@ -13,11 +13,11 @@ import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Event.NativePreviewEvent;
 import com.google.gwt.user.client.Event.NativePreviewHandler;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
-import cc.alcina.framework.gwtpeer.client.dom.Location;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.util.AlcinaCollections;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.gwtpeer.client.dom.Location;
 
 /**
  * Currently this is all or nothing (otherwise it's hard to avoid main-app-init
@@ -95,6 +95,8 @@ public class BehaviorRegistry
 				.filter(Objects::nonNull).forEach(eventTypes::add);
 	}
 
+	public boolean shiftKeyDown;
+
 	@Override
 	public void onPreviewNativeEvent(NativePreviewEvent event) {
 		if (event.isCanceled()) {
@@ -102,6 +104,15 @@ public class BehaviorRegistry
 		}
 		Event nativeEvent = (Event) event.getNativeEvent();
 		String eventType = nativeEvent.getType();
+		switch (eventType) {
+		case "keydown":
+		case "keyup":
+		case "mousedown":
+		case "mouseup":
+		case "click":
+			shiftKeyDown = nativeEvent.getShiftKey();
+			break;
+		}
 		if (!eventTypes.contains(eventType)) {
 			return;
 		}

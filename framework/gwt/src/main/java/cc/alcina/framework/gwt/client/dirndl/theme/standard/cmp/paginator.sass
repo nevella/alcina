@@ -1,0 +1,31 @@
+@use 'paginator-panel' as panel
+
+@mixin contents
+  width: 100%
+  display: flex
+  justify-content: center
+  gap: 0.5rem
+  margin: 1rem 0
+
+  > page-label
+    display: inline-block
+    padding-right: 1rem
+
+  > input
+    width: 3rem
+    border-color: transparent
+    background: #eee
+
+  > actions
+    @include panel.actions
+    @include panel.disabled-default-button
+    margin-top: 2px
+    padding-left: 1rem
+    flex-grow: 0
+    column-gap: 0.5rem
+
+  &[previous-enabled] > actions > button[model-event='ModelEvents.Previous']
+    @include panel.enabled-button
+    
+  &[next-enabled] > actions > button[model-event='ModelEvents.Next']
+    @include panel.enabled-button

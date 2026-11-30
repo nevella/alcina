@@ -1008,6 +1008,29 @@ public class DomainStoreLoaderDatabase implements DomainStoreLoader {
 		invokeAllWithThrow(calls);
 		MetricLogging.get().end("projections");
 		new StatCategory_DomainStore.Warmup.Loader.Projections().emit();
+		MetricLogging.get().start("postProjections");
+		for (final DomainStoreTask task : domainDescriptor.postProjectionTasks) {
+			calls.add(new Callable<Void>() {
+				@Override
+				public Void call() throws Exception {
+					MetricLogging.get().start(task.getClass().getSimpleName());
+					task.run();
+					MetricLogging.get().end(task.getClass().getSimpleName(),
+							store.metricLogger);
+					return null;
+				}
+			});
+		}
+		/*
+		 * running synchronously (do they collide? they do...)
+		 */
+		for (Callable callable : calls) {
+			callable.call();
+		}
+		calls.clear();
+		// invokeAllWithThrow(calls);
+		MetricLogging.get().end("postProjections");
+		new StatCategory_DomainStore.Warmup.Loader.PostProjections().emit();
 		store.topicStoreBeforeDbWarmupCompleted.signal();
 		store.initialising = false;
 		connectionPool.drain();

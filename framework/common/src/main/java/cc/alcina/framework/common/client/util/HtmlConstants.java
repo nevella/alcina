@@ -88,7 +88,7 @@ public class HtmlConstants {
 
 	public static final String LINK = "LINK";
 
-	public static final String CONTENT_EDITABLE = "contentEditable";
+	public static final String CONTENT_EDITABLE = "contenteditable";
 
 	public static final String TARGET_BLANK = "_blank";
 

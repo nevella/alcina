@@ -7,7 +7,7 @@ SCRIPT_PATH=`dirname $SCRIPT`
 cd $SCRIPT_PATH
 
 echo 'gwt.codestyle=pretty' >> local.ant.properties
-ant
+mvn
 echo 'gwt.codestyle=obf' >> local.ant.properties
 #ant
 

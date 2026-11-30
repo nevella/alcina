@@ -18,12 +18,12 @@ package com.google.gwt.dom.client;
 import java.util.HashSet;
 import java.util.Set;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.core.client.JavascriptObjectEquivalent;
 import com.google.gwt.core.client.JsArray;
 import com.google.gwt.dom.client.EventTarget.Type;
 import com.google.gwt.user.client.Window;
 
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.logic.reflection.AlcinaTransient;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean.PropertySource;
@@ -695,5 +695,11 @@ public class NativeEvent implements JavascriptObjectEquivalent {
 	public void squelch() {
 		preventDefault();
 		stopPropagation();
+	}
+
+	//
+	public DomRect asRect() {
+		return DomRect.ofPoint(getClientX() + Window.getScrollLeft(),
+				getClientY() + Window.getScrollTop());
 	}
 }

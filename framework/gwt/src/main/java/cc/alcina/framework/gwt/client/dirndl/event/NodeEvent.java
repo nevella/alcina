@@ -2,13 +2,14 @@ package cc.alcina.framework.gwt.client.dirndl.event;
 
 import java.lang.annotation.Annotation;
 
-import cc.alcina.framework.common.client.Preconditions;
+import com.google.gwt.dom.client.DomRect;
 import com.google.gwt.dom.client.NativeEvent;
 import com.google.gwt.event.dom.client.DomEvent;
 import com.google.gwt.event.dom.client.HasNativeEvent;
 import com.google.gwt.event.shared.EventHandler;
 import com.google.gwt.event.shared.GwtEvent;
 
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.context.LooseContext;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
@@ -197,6 +198,11 @@ public abstract class NodeEvent<H extends NodeEvent.Handler>
 				cursor = cursor.previous;
 			}
 			return format.toString();
+		}
+
+		public DomRect getBoundingClientRect() {
+			return getOriginatingNativeEvent().getEventTarget().asElement()
+					.getBoundingClientRect();
 		}
 	}
 

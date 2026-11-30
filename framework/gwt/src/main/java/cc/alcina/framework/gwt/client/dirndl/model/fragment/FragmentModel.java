@@ -321,13 +321,17 @@ public class FragmentModel implements InferredDomEvents.Mutation.Handler,
 		return this.fragmentRoot;
 	}
 
+	boolean binding;
+
 	@Override
 	public void onBind(Bind event) {
 		/*
 		 * initialise the transformer/attach structure with a root
 		 */
-		if (event.isBound()) {
+		if (event.isBound() && !binding) {
+			binding = true;
 			domToModel();
+			binding = false;
 			fragmentRoot.addNotificationHandler(this::onNotification);
 		}
 	}

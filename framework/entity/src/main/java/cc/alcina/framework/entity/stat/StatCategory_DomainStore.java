@@ -93,6 +93,12 @@ public class StatCategory_DomainStore extends StatCategory {
 				}
 			}
 
+			public static class PostProjections extends StatCategory {
+				public PostProjections() {
+					super(Loader.class, "post-projections");
+				}
+			}
+
 			public static class Segment extends StatCategory {
 				public Segment() {
 					super(Loader.class, "segment");

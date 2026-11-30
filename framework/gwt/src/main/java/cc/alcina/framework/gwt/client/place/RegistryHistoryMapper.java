@@ -14,7 +14,7 @@ import com.google.gwt.place.shared.UnparseablePlaceException;
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.csobjects.Bindable;
 import cc.alcina.framework.common.client.logic.domain.Entity;
-import cc.alcina.framework.common.client.logic.reflection.Registration.EnvironmentRegistration;
+import cc.alcina.framework.common.client.logic.reflection.Registration.EnvironmentSingleton;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.reflection.Reflections;
@@ -28,8 +28,8 @@ import cc.alcina.framework.gwt.client.entity.place.EntityPlaceTokenizer;
  * it's trickier to isolate the classpaths than register manually)
  */
 @Reflected
-@EnvironmentRegistration
-public class RegistryHistoryMapper implements PlaceHistoryMapper {
+@EnvironmentSingleton
+public final class RegistryHistoryMapper implements PlaceHistoryMapper {
 	public static RegistryHistoryMapper get() {
 		return Registry.impl(RegistryHistoryMapper.class);
 	}

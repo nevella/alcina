@@ -1,5 +1,6 @@
 package cc.alcina.framework.servlet.component.sequence;
 
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.logic.reflection.InstanceProperty;
 import cc.alcina.framework.common.client.logic.reflection.TypedProperty;
 import cc.alcina.framework.common.client.search.SearchDefinition;
@@ -7,7 +8,6 @@ import cc.alcina.framework.gwt.client.dirndl.cmp.command.CommandContext;
 import cc.alcina.framework.gwt.client.dirndl.cmp.command.KeybindingsHandler;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceArea;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequencePlace;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSettings;
 import cc.alcina.framework.gwt.client.dirndl.model.Heading;
 import cc.alcina.framework.gwt.client.dirndl.model.Link;
@@ -125,10 +125,10 @@ public class PackageProperties {
     }
     
     static class _Header_Search implements TypedProperty.Container {
-      TypedProperty<Header.Search, SequenceSearchDefinition> searchDefinition = new TypedProperty<>(Header.Search.class, "searchDefinition");
+      TypedProperty<Header.Search, BindableSearchDefinition> searchDefinition = new TypedProperty<>(Header.Search.class, "searchDefinition");
       static class InstanceProperties extends 	InstanceProperty.Container<Header.Search> {
          InstanceProperties(Header.Search source){super(source);}
-        InstanceProperty<Header.Search, SequenceSearchDefinition> searchDefinition(){return new InstanceProperty<>(source,PackageProperties.header_search.searchDefinition);}
+        InstanceProperty<Header.Search, BindableSearchDefinition> searchDefinition(){return new InstanceProperty<>(source,PackageProperties.header_search.searchDefinition);}
       }
       
        InstanceProperties instance(Header.Search instance) {

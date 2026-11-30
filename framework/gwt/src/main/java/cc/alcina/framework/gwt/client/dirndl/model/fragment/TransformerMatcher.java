@@ -4,12 +4,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import cc.alcina.framework.common.client.reflection.Reflections;
+import cc.alcina.framework.common.client.util.AlcinaCollectors;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode.TypeTag;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode.TypeTagClassName;
 import cc.alcina.framework.gwtpeer.client.dom.DomNodeType;
-import cc.alcina.framework.common.client.reflection.Reflections;
-import cc.alcina.framework.common.client.util.AlcinaCollectors;
 
 /**
  * Match a transformer to a domnode (to create a FragmentModel from a DomNode),

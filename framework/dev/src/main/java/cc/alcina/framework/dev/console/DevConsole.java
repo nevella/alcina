@@ -10,15 +10,12 @@ import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.ByteArrayOutputStream;
 import java.io.Console;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.PrintStream;
 import java.io.StreamTokenizer;
 import java.io.StringReader;
-import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -69,7 +66,6 @@ import cc.alcina.framework.dev.console.remote.server.DevConsoleRemote;
 import cc.alcina.framework.entity.Configuration;
 import cc.alcina.framework.entity.Io;
 import cc.alcina.framework.entity.MetricLogging;
-import cc.alcina.framework.entity.SEUtilities;
 import cc.alcina.framework.entity.console.ArgParser;
 import cc.alcina.framework.entity.logic.ServerClientInstance;
 import cc.alcina.framework.entity.persistence.domain.DomainStore;
@@ -242,17 +238,20 @@ public abstract class DevConsole implements ClipboardOwner {
 					fileOutPrintStream);
 			TerminalStreams.get().redirect(TerminalStream.err, StreamNumber._2,
 					fileOutPrintStream);
-			InputStream s1 = DevConsole.class
-					.getResourceAsStream("logging.properties");
-			// will be a bufferedinputstream wrapping a fileinputstream
-			Field f1 = SEUtilities.getFieldByName(s1.getClass(), "in");
-			f1.setAccessible(true);
-			FileInputStream s2 = (FileInputStream) f1.get(s1);
-			Field f2 = s2.getClass().getDeclaredField("path");
-			f2.setAccessible(true);
-			loggingPropertiesPath = (String) f2.get(s2);
+			// InputStream s1 = DevConsole.class
+			// .getResourceAsStream("logging.properties");
+			// // will be a bufferedinputstream wrapping a fileinputstream
+			// Field f1 = SEUtilities.getFieldByName(s1.getClass(), "in");
+			// f1.setAccessible(true);
+			// FileInputStream s2 = (FileInputStream) f1.get(s1);
+			// Field f2 = s2.getClass().getDeclaredField("path");
+			// f2.setAccessible(true);
+			// loggingPropertiesPath = (String) f2.get(s2);
+			/*
+			 * removed - since this may now be a jar (maven)
+			 */
 		} catch (Exception e) {
-			Ax.simpleExceptionOut(e);
+			e.printStackTrace();
 		}
 		logger = LoggerFactory.getLogger(getClass());
 		shells.push(DevConsoleCommand.class);

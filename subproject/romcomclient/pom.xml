@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>cc.alcina.app</groupId>
+	<artifactId>romcomclient</artifactId>
+	<version>1.0-SNAPSHOT</version>
+
+	<url>https://alcina.cc</url>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.release>21</maven.compiler.release>
+	</properties>
+
+	<name>alcina-romcom-client</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>cc.alcina.framework</groupId>
+			<artifactId>gwtcompile</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>cc.alcina.framework</groupId>
+			<artifactId>dev</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.7.0</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<executable>java</executable>
+					<workingDirectory>../../framework/servlet/src/main/java/cc/alcina/framework/servlet/component/romcom</workingDirectory>
+					<arguments>
+						<argument>-classpath</argument>
+						<!-- automatically creates the classpath using all project dependencies,
+						  also adding the project build directory -->
+						<classpath />
+						<argument>--add-opens</argument>
+						<argument>java.base/java.lang.reflect=ALL-UNNAMED</argument>
+						<argument>--add-opens</argument>
+						<argument>java.base/java.lang=ALL-UNNAMED</argument>
+						<argument>-Xss2M</argument>
+						<argument>-Xmx2G</argument>
+						<!--
+						<argument>-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:31099</argument>
+						-->
+						<argument>com.google.gwt.dev.Compiler</argument>
+						<argument>-style</argument>
+						<argument>pretty</argument>
+						<argument>-compileReport</argument>
+						<argument>-localWorkers</argument>
+						<argument>3</argument>
+						<argument>-logLevel</argument>
+						<argument>INFO</argument>
+						<argument>-sourceLevel</argument>
+						<argument>11</argument>
+						<argument>-gen</argument>
+						<argument>/tmp/var/local/gen-gwt</argument>
+						<argument>-optimize</argument>
+						<argument>1</argument>
+						<argument>cc.alcina.framework.servlet.component.romcom.RemoteObjectModelComponentClient</argument>
+					</arguments>
+				</configuration>
+			</plugin>
+		</plugins>
+
+		<resources>
+			<resource>
+				<directory>src/main/java</directory>
+			</resource>
+		</resources>
+	</build>
+</project>

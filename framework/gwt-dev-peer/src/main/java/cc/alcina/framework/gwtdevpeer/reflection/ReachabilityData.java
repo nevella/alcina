@@ -653,15 +653,15 @@ class ReachabilityData {
 		 * property set methods - e.g. setRecords(List<Record>) would have
 		 * settableTypes List and Record
 		 */
-		List<Type> settableTypes;
+		List<Type> settableTypes = new ArrayList<>();
 
 		/*
 		 * Types which are parameterized type arguments of ReflectiveRpc method
 		 * arguments - so login(LoginRequest request,
-		 * AsyncCallback<LoginResponse> callback) has rpcSerializableTypes and
-		 * LoginResponse LoginResponse
+		 * AsyncCallback<LoginResponse> callback) has rpcSerializableTypes
+		 * LoginResponse and LoginResponse
 		 */
-		List<Type> rpcSerializableTypes;
+		List<Type> rpcSerializableTypes = new ArrayList<>();
 
 		String packageName;
 

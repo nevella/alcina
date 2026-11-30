@@ -81,12 +81,6 @@ public class FragmentDocumentTokenOrder extends Measure.Token.Order.Simple {
 			return 25;
 		} else if (clazz == LayoutTokens.IndentRoot.class) {
 			return 30;
-		} else if (clazz == StructuralTokens.CitedLegislationRun.class) {
-			/*
-			 * this must be higher than indent run (so will split indent runs if
-			 * partial - e.g. CCBB)
-			 */
-			return STRUCT_BLOCK_CONTAINS_INDENT_RUN;
 		} else if (Reflections.isAssignableFrom(TableToken.class, clazz)) {
 			// several of these, TABLE, TBODY, TR, TD - their containment will
 			// always be OK

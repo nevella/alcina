@@ -1170,6 +1170,14 @@ public class WidgetUtils {
 		if (WidgetUtils.isNewTabModifier(event)) {
 			showInNewTab(url);
 		} else {
+			if (url.startsWith("http")) {
+				Url parsedCurrent = Url.parse(Window.Location.getHref());
+				Url parsedTarget = Url.parse(url);
+				if (Objects.equals(parsedCurrent.strUrlEndingAtPath(),
+						parsedTarget.strUrlEndingAtPath())) {
+					url = parsedTarget.strUrlStartingAtPath();
+				}
+			}
 			if (url.startsWith("/")) {
 				History.newItem(url);
 			} else {

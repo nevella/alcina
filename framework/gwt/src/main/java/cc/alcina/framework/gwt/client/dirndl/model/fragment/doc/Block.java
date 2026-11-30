@@ -3,8 +3,6 @@ package cc.alcina.framework.gwt.client.dirndl.model.fragment.doc;
 import java.util.stream.Stream;
 
 import cc.alcina.framework.common.client.Preconditions;
-
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.common.client.reflection.Property;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
 import cc.alcina.framework.common.client.util.Ax;
@@ -18,6 +16,7 @@ import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTok
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.HasSectionData;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.LayoutTokens.PositionedBlock.HorizontalAlignment;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.doc.tokens.TableToken;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 
 public abstract class Block extends FragmentDocumentNode {
 	@Mapping(
@@ -80,12 +79,6 @@ public abstract class Block extends FragmentDocumentNode {
 		public VolumeStart(LayoutTokens.VolumeStart.Data.Has has) {
 			name = has.getVolumeStartData().name;
 		}
-	}
-
-	@Mapping(
-		schema = MarkupSchema.FragmentDocumentClass.class,
-		directed = @Directed(tag = "block", className = "cited-legislation"))
-	public static class CitedLegislationRun extends IndentedBlock {
 	}
 
 	@Mapping(

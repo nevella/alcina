@@ -7,7 +7,7 @@
 		<groupId>cc.alcina.framework</groupId>
 		<artifactId>base</artifactId>
 		<version>1.0-SNAPSHOT</version>
-		<relativePath>../pom-base.xml</relativePath>
+		<relativePath>../base/pom.xml</relativePath>
 	</parent>
 
 	<artifactId>gwtdevpeer</artifactId>
@@ -15,11 +15,14 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>gwt-pruned</groupId>
+			<groupId>cc.alcina.framework</groupId>
 			<artifactId>gwt-dev-2.9.0-pruned.jar</artifactId>
-			<scope>system</scope>
 			<version>1.0</version>
-			<systemPath>${basedir}/lib/pruned/gwt-dev-2.9.0-pruned.jar</systemPath>
+		</dependency>
+		<dependency>
+			<groupId>cc.alcina.framework</groupId>
+			<artifactId>gwtx-1.5.2.jar</artifactId>
+			<version>1.0</version>
 		</dependency>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>

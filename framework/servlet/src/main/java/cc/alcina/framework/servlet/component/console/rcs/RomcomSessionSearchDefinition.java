@@ -1,6 +1,7 @@
 package cc.alcina.framework.servlet.component.console.rcs;
 
 import cc.alcina.framework.common.client.csobjects.Bindable;
+import cc.alcina.framework.common.client.domain.search.BindableSearchDefinition;
 import cc.alcina.framework.common.client.domain.search.criterion.PropertyCriterion;
 import cc.alcina.framework.common.client.search.BooleanEnum;
 import cc.alcina.framework.common.client.search.SearchDefinition;
@@ -9,7 +10,7 @@ import cc.alcina.framework.common.client.serializer.PropertySerialization;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.Sequence;
-import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinition;
+import cc.alcina.framework.gwt.client.dirndl.cmp.sequence.SequenceSearchDefinitionAspect;
 import cc.alcina.framework.servlet.component.console.rcs.RomcomSessionCriterion.ActiveCriterion;
 import cc.alcina.framework.servlet.component.console.rcs.RomcomSessionCriterion.ExceptionCriterion;
 import cc.alcina.framework.servlet.component.console.rcs.RomcomSessionCriterion.MarkedCriterion;
@@ -20,7 +21,8 @@ import cc.alcina.framework.servlet.component.console.rcs.RomcomSessionCriterion.
 		name = SearchDefinition.PROPERTY_CRITERIA_GROUPS,
 		types = RomcomSessionCriterion.CriteriaGroup.class,
 		defaultProperty = true) })
-public class RomcomSessionSearchDefinition extends SequenceSearchDefinition {
+public class RomcomSessionSearchDefinition extends BindableSearchDefinition
+		implements SequenceSearchDefinitionAspect {
 	enum Preset {
 		Active {
 			@Override

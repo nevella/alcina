@@ -9,12 +9,9 @@ import java.util.Date;
 import java.util.List;
 
 import cc.alcina.framework.common.client.Preconditions;
-
 import cc.alcina.framework.common.client.csobjects.Bindable;
-import cc.alcina.framework.gwt.client.gwittir.validator.ShortIso8601DateValidator;
 import cc.alcina.framework.common.client.logic.domain.HasValue;
 import cc.alcina.framework.common.client.logic.reflection.Display;
-import cc.alcina.framework.gwt.client.logic.reflection.Validator;
 import cc.alcina.framework.common.client.logic.reflection.reachability.ClientVisible;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
@@ -31,6 +28,8 @@ import cc.alcina.framework.gwt.client.dirndl.layout.ModelTransform.AbstractConte
 import cc.alcina.framework.gwt.client.dirndl.model.Heading;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
 import cc.alcina.framework.gwt.client.dirndl.model.TitleAttribute;
+import cc.alcina.framework.gwt.client.gwittir.validator.ShortIso8601DateValidator;
+import cc.alcina.framework.gwt.client.logic.reflection.Validator;
 
 // LeafModel itself is just a naming container
 public interface LeafModel {
@@ -174,12 +173,23 @@ public interface LeafModel {
 
 		private String tag;
 
+		private Object model;
+
 		public TagClass() {
 		}
 
 		public TagClass(String tag, String className) {
 			this.tag = tag;
 			this.className = className;
+		}
+
+		@Directed
+		public Object getModel() {
+			return model;
+		}
+
+		public void setModel(Object model) {
+			this.model = model;
 		}
 
 		public String getClassName() {
@@ -278,6 +288,13 @@ public interface LeafModel {
 
 	@Directed(renderer = LeafRenderer.Text.class)
 	public static class ToString extends Model {
+		public static class To implements ModelTransform<Object, ToString> {
+			@Override
+			public ToString apply(Object model) {
+				return new ToString(model);
+			}
+		}
+
 		String text;
 
 		public ToString() {
@@ -293,13 +310,6 @@ public interface LeafModel {
 		@Override
 		public String toString() {
 			return text;
-		}
-
-		public static class To implements ModelTransform<Object, ToString> {
-			@Override
-			public ToString apply(Object model) {
-				return new ToString(model);
-			}
 		}
 	}
 
@@ -460,11 +470,6 @@ public interface LeafModel {
 	@TypeSerialization(reflectiveSerializable = false)
 	public static class Toggle extends Model.All
 			implements DomEvents.Click.Handler {
-		public PackageProperties._LeafModel_Toggle.InstanceProperties
-				properties() {
-			return PackageProperties.leafModel_toggle.instance(this);
-		}
-
 		@Binding(type = Type.CSS_CLASS)
 		public boolean selected;
 
@@ -472,6 +477,11 @@ public interface LeafModel {
 
 		public Toggle(Object model) {
 			this.model = model;
+		}
+
+		public PackageProperties._LeafModel_Toggle.InstanceProperties
+				properties() {
+			return PackageProperties.leafModel_toggle.instance(this);
 		}
 
 		public void setSelected(boolean selected) {
@@ -488,24 +498,20 @@ public interface LeafModel {
 
 	@TypeSerialization(reflectiveSerializable = false)
 	public static class ToggleDown extends Model.All {
-		public Object model;
-
-		public Svg chevron = new Svg("0 0 24 24",
-				"<polyline points=\"6 9 12 15 18 9\"></polyline>");
-
 		public static Toggle of(Object model) {
 			ToggleDown body = new ToggleDown();
 			body.model = model;
 			return new Toggle(body);
 		}
+
+		public Object model;
+
+		public Svg chevron = new Svg("0 0 24 24",
+				"<polyline points=\"6 9 12 15 18 9\"></polyline>");
 	}
 
 	public static class LabelText extends Model.All
 			implements Directed.NonClassTag {
-		public String label;
-
-		public String text;
-
 		public static class To extends
 				AbstractContextSensitiveModelTransform<String, LabelText> {
 			@Override
@@ -514,6 +520,10 @@ public interface LeafModel {
 				return new LabelText(CommonUtils.deInfix(label), text);
 			}
 		}
+
+		public String label;
+
+		public String text;
 
 		public LabelText(String label, String text) {
 			this.label = label;

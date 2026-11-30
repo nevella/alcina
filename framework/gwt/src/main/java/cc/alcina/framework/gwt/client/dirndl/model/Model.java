@@ -6,9 +6,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.behavior.ElementBehavior;
 import com.google.gwt.dom.client.behavior.ElementOffsetsRequired;
@@ -16,13 +16,14 @@ import com.google.gwt.dom.client.behavior.HasElementBehaviors;
 import com.google.gwt.user.client.ui.impl.FocusImpl;
 import com.google.web.bindery.event.shared.HandlerRegistration;
 
-import java.util.function.Function;
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.csobjects.BaseSourcesPropertyChangeEvents;
 import cc.alcina.framework.common.client.csobjects.Bindable;
 import cc.alcina.framework.common.client.csobjects.HasChanges;
 import cc.alcina.framework.common.client.logic.ListenerBinding;
 import cc.alcina.framework.common.client.logic.ListenerBindings;
 import cc.alcina.framework.common.client.logic.RemovablePropertyChangeListener;
+import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 import cc.alcina.framework.common.client.logic.domain.HasValue;
 import cc.alcina.framework.common.client.logic.domaintransform.spi.AccessLevel;
 import cc.alcina.framework.common.client.logic.reflection.InstanceProperty;
@@ -51,7 +52,6 @@ import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout.Node;
 import cc.alcina.framework.gwt.client.dirndl.overlay.OverlayEvents;
 import cc.alcina.framework.gwt.shadow.com.totsp.gwittir.client.beans.Binding;
 import cc.alcina.framework.gwt.shadow.com.totsp.gwittir.client.beans.BindingBuilder;
-import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 
 /**
  * <p>
