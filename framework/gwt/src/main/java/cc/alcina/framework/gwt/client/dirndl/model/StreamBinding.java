@@ -9,17 +9,19 @@ import java.util.function.Supplier;
 
 import org.slf4j.LoggerFactory;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.core.client.Scheduler;
 
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.logic.ListenerBinding;
+import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 import cc.alcina.framework.common.client.logic.reflection.InstanceProperty;
 import cc.alcina.framework.common.client.logic.reflection.PropertyEnum;
 import cc.alcina.framework.common.client.logic.reflection.TypedProperty;
 import cc.alcina.framework.common.client.reflection.Property;
 import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.service.InstanceOracle;
+import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.FormatBuilder;
 import cc.alcina.framework.common.client.util.NestedName;
 import cc.alcina.framework.common.client.util.Ref;
@@ -28,7 +30,6 @@ import cc.alcina.framework.gwt.client.Client;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvent;
 import cc.alcina.framework.gwt.client.dirndl.event.NodeEvent;
 import cc.alcina.framework.gwt.client.dirndl.model.Model.Bindings;
-import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 
 /**
  *
@@ -61,6 +62,8 @@ import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
  * @param <T>
  */
 public class StreamBinding<T> {
+	public static boolean globalDebug;
+
 	public static class TargetBinding<BSP extends SourcesPropertyChangeEvents, T2> {
 		BSP to;
 
@@ -495,6 +498,7 @@ public class StreamBinding<T> {
 		}
 		return format.toString();
 	}
+	//
 
 	void acceptStreamElement(Object obj) {
 		if (fireOnce) {
@@ -503,6 +507,11 @@ public class StreamBinding<T> {
 			}
 		}
 		fired = true;
+		// #todo - use a processobservable
+		if (globalDebug) {
+			Ax.out("[debug] stream-element: %s :: %s", toString(),
+					Ax.trimForLogging(obj));
+		}
 		Consumer<Runnable> dispatch = ensureDispatch();
 		if (dispatch == null) {
 			acceptStreamElement0(obj);
