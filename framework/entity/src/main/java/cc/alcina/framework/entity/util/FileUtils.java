@@ -57,4 +57,12 @@ public class FileUtils {
 	public static String getExtension(String url) {
 		return url.replaceFirst("(.+)\\.(.+)", "$2");
 	}
+
+	public static String escapePathCharacters(String path) {
+		return path.replaceAll("[/:$\\]", "_");
+	}
+
+	public static String relativePath(File file, File ancestor) {
+		return file.getPath().substring(ancestor.getPath().length());
+	}
 }

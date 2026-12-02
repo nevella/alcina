@@ -152,8 +152,8 @@ public class EntityLocator implements Serializable, TreeSerializable {
 				? (Class<? extends Entity>) Domain.resolveEntityClass(clazz)
 				: null;
 		this.id = id;
+		setLocalId(localId);
 		if (id == 0) {
-			setLocalId(localId);
 			if (Permissions.hasContext()) {
 				this.clientInstanceId = CommonUtils
 						.lv(specifiedOrCurrentClientInstanceId());
@@ -347,5 +347,13 @@ public class EntityLocator implements Serializable, TreeSerializable {
 	private Long specifiedOrCurrentClientInstanceId() {
 		return clientInstanceId != 0 ? clientInstanceId
 				: Permissions.get().getClientInstanceId();
+	}
+
+	public EntityLocator toSingleNumericId() {
+		if (id != 0 && localId != 0) {
+			return new EntityLocator(clazz, id, 0);
+		} else {
+			return this;
+		}
 	}
 }

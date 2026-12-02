@@ -1,9 +1,10 @@
 package cc.alcina.framework.entity.util;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import cc.alcina.framework.common.client.Preconditions;
-
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.util.Ax;
 
@@ -15,8 +16,12 @@ public abstract class DataFolderProvider {
 		return Registry.impl(DataFolderProvider.class);
 	}
 
-	public File getChildFile(String childFileName) {
-		return FileUtils.child(getDataFolder(), childFileName);
+	public File getChildFile(String... childFileParts) {
+		String childPath = Arrays.stream(childFileParts)
+				.collect(Collectors.joining("/"));
+		File child = FileUtils.child(getDataFolder(), childPath);
+		child.getParentFile().mkdirs();
+		return child;
 	}
 
 	public File getClassDataFile(Object instance) {
