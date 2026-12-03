@@ -10,6 +10,7 @@
 	<classpathentry excluding="registry.properties" kind="src" path="framework/servlet/src/main/java" />
 	<classpathentry excluding="registry.properties" kind="src" path="framework/jvmclient/src/main/java" />
 	<classpathentry kind="src" path="framework/gwt-dev-peer/src/main/java" />
+	<classpathentry kind="src" path="framework/gwt-compiler-plugin/src/main/java" />
 	<classpathentry kind="src" path="framework/dev/src/main/java" />
 	<classpathentry exported="true" kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
 		<attributes>
@@ -93,5 +94,8 @@
 	<classpathentry exported="true" kind="lib" path="lib/framework/classmeta/javaparser-symbol-solver-testing-3.24.9.jar" />
 	<classpathentry exported="true" kind="lib" path="lib/framework/servlet/ph-commons-9.0.0-SNAPSHOT.jar" />
 	<classpathentry exported="true" kind="lib" path="lib/framework/servlet/ph-css-6.0.0-SNAPSHOT.jar" />
+	<classpathentry exported="true" kind="lib" path="framework/gwt-compiler-plugin/lib/maven-plugin-annotations-3.6.0.jar" />
+	<classpathentry exported="true" kind="lib" path="framework/gwt-compiler-plugin/lib/maven-plugin-api-3.6.3.jar" />
+	<classpathentry exported="true" kind="lib" path="framework/gwt-compiler-plugin/lib/maven-project-2.2.1.jar" />
 	<classpathentry kind="output" path="bin" />
 </classpath>
