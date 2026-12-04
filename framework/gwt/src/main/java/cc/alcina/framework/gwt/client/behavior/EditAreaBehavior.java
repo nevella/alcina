@@ -1,5 +1,7 @@
 package cc.alcina.framework.gwt.client.behavior;
 
+import java.util.Objects;
+
 import com.google.gwt.dom.client.BrowserEvents;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
@@ -154,6 +156,8 @@ public interface EditAreaBehavior {
 				}
 			}
 			Location shiftedFocusLocation = focusLocation.clone();
+			Location defaultBehaviorShiftedFocusLocation = focusLocation
+					.clone();
 			/*
 			 * Normal keyboard behavior doesn't move if deleting non-collapsed
 			 */
@@ -167,6 +171,7 @@ public interface EditAreaBehavior {
 				} else {
 					shiftedFocusLocation = focusLocation
 							.textRelativeLocation(numericDelta, false);
+					defaultBehaviorShiftedFocusLocation = shiftedFocusLocation;
 				}
 			}
 			if (contextBoundary.contains(shiftedFocusLocation)) {
@@ -222,6 +227,10 @@ public interface EditAreaBehavior {
 					selection.deleteFromDocument();
 				}
 			} else {
+				if (Objects.equals(defaultBehaviorShiftedFocusLocation,
+						shiftedFocusLocation)) {
+					return;
+				}
 				if (extend) {
 					selection.extend(shiftedFocusLocation);
 				} else {
