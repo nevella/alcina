@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
 import java.util.regex.Matcher;
@@ -71,13 +72,18 @@ public class RemoteComponentHandler {
 		this.component = component;
 		this.featurePath = featurePath;
 		this.addOriginHeaders = addOriginHeaders;
-		URL url = getResourceUrl("/rc.html");
+		URL url = getResourceUrl(
+				"/cc.alcina.framework.servlet.component.romcom.RemoteObjectModelComponentClient/WebSocketTransport.js");
 		if (url == null) {
-			throw new RuntimeException("Unable to find resource directory");
+			throw new RuntimeException(
+					"Unable to find resource directory/romcomclient maven project not build");
 		}
 	}
 
 	URL getResourceUrl(String warRelativePart) {
+		if (Objects.equals(warRelativePart, "/rc.html")) {
+			return getClass().getResource("rc.html");
+		}
 		ClassLoader cl = RemoteComponentHandler.class.getClassLoader();
 		return cl.getResource(
 				Ax.format("cc/alcina/framework/servlet/component/romcom/war%s",

@@ -1,10 +1,10 @@
 package cc.alcina.framework.gwt.client.dirndl.cmp.command;
 
 import java.util.Collection;
-import java.util.LinkedHashSet;
 import java.util.Set;
 
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
+import cc.alcina.framework.common.client.util.CountingMap;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvents;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvents.CommandContextRegistration;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvents.CommandContextRegistration.Data;
@@ -31,22 +31,23 @@ public interface CommandContext {
 
 	public static class ContextChangeRegistry
 			implements ModelEvents.CommandContextRegistration.Handler {
-		Set<Class<? extends CommandContext>> contexts = new LinkedHashSet<>();
+		CountingMap<Class<? extends CommandContext>> contexts = new CountingMap<>();
 
 		@Override
 		public void
 				onCommandContextRegistration(CommandContextRegistration event) {
 			Data model = event.getModel();
 			if (model.attached) {
-				contexts.addAll(model.contexts);
+				model.contexts.forEach(contexts::add);
 			} else {
-				contexts.removeAll(model.contexts);
+				model.contexts.forEach(contexts::subtract);
 			}
+			contexts.removeNonPositives();
 		}
 
 		public Collection<? extends Class<? extends CommandContext>>
 				getContexts() {
-			return contexts;
+			return contexts.keySet();
 		}
 	}
 }

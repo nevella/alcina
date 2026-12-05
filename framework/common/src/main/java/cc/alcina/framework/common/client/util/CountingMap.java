@@ -20,6 +20,10 @@ public class CountingMap<K> extends LinkedHashMap<K, Integer> {
 		return add(key, 1);
 	}
 
+	public int subtract(K key) {
+		return add(key, -1);
+	}
+
 	public int add(K key, int i) {
 		int nextValue = i;
 		if (containsKey(key)) {
@@ -130,6 +134,10 @@ public class CountingMap<K> extends LinkedHashMap<K, Integer> {
 			result.put(k, get(k));
 		}
 		return result;
+	}
+
+	public void removeNonPositives() {
+		entrySet().removeIf(e -> e.getValue() <= 0);
 	}
 
 	@Override

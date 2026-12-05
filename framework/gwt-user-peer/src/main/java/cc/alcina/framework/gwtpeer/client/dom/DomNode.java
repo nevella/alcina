@@ -623,7 +623,11 @@ public class DomNode {
 
 	public void removeAttribute(String key) {
 		if (node.getAttributes().getNamedItem(key) != null) {
-			Node removeNamedItem = node.getAttributes().removeNamedItem(key);
+			if (isElement()) {
+				((Element) node).removeAttribute(key);
+			} else {
+				node.getAttributes().removeNamedItem(key);
+			}
 			attributes = null;
 		}
 	}
