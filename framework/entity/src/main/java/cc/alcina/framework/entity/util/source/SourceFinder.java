@@ -7,10 +7,8 @@ import java.security.CodeSource;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 import cc.alcina.framework.common.client.WrappedRuntimeException;
-import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.entity.Io;
 
@@ -87,30 +85,26 @@ public interface SourceFinder {
 				}
 				sourceFileLocation = new URI(sourceFileLocation.toString()
 						.replace("/alcina/bin/",
-								"/alcina/framework/entity/src/")
-						.replace("/bin/", "/src/")
-						.replace("/WebRoot/WEB-INF/classes/", "/src/")
-						.replace("/build/classes/", "/src/")).toURL();
-				if (sourceFileLocation.toString().contains("/build/")
-						&& !sourceFileLocation.toString().contains("/src/")) {
-					sourceFileLocation = new URI(sourceFileLocation.toString()
-							.replace("/build/", "/src/")).toURL();
-				}
+								"/alcina/framework/entity/src/main/java/")
+						.replace("/bin/", "/src/main/java/").replace(
+								"/WebRoot/WEB-INF/classes/", "/src/main/java/"))
+										.toURL();
 				File file2 = new File(toPath(sourceFileLocation));
 				if (file2.exists()) {
 					return file2;
 				}
 				if (sourceFileLocation.getPath()
-						.contains("/alcina/framework/entity/src/")) {
+						.contains("/alcina/framework/entity/src/main/java/")) {
 					List<String> alcinaRoots = List.of(
 							"/alcina/framework/common/src/main/java/",
 							"/alcina/framework/gwt-user-peer/src/main/java/",
 							"/alcina/framework/gwt-dev-peer/src/main/java/",
-							"/alcina/framework/gwt/src/",
-							"/alcina/framework/servlet/src/");
+							"/alcina/framework/gwt/src/main/java/",
+							"/alcina/framework/servlet/src/main/java/");
 					for (String alcinaRoot : alcinaRoots) {
-						URL testLocation = new URI(sourceFileLocation.toString()
-								.replace("/alcina/framework/entity/src/",
+						URL testLocation = new URI(
+								sourceFileLocation.toString().replace(
+										"/alcina/framework/entity/src/main/java/",
 										alcinaRoot)).toURL();
 						File file = new File(toPath(testLocation));
 						if (file.exists()) {

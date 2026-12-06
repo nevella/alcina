@@ -476,6 +476,8 @@ public class RemoteComponentProtocol {
 
 			public WindowState windowState;
 
+			public SelectionRecord selectionRecord;
+
 			public String settingsException;
 
 			public LocationMutation locationMutation;

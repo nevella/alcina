@@ -7,6 +7,7 @@ import java.util.Optional;
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
+import com.google.gwt.dom.client.Selection;
 import com.google.gwt.dom.client.behavior.ElementBehavior;
 import com.google.gwt.dom.client.behavior.HasElementBehaviors;
 
@@ -511,5 +512,17 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 		SuggestingNode last = Ax.last(suggestings);
 		suggestings.forEach(
 				sn -> sn.properties().tabIndex().set(sn == last ? 0 : -1));
+	}
+
+	public void collapseSelectionToEnd() {
+		if (provideIsUnbound()) {
+			return;
+		}
+		provideElement().asDomNode().stream().filter(DomNode::isText)
+				.reduce(Ax.last()).ifPresent(lastText -> {
+					Selection selection = Document.get().getSelection();
+					selection.collapse(lastText.gwtNode(),
+							lastText.textLengthSelf());
+				});
 	}
 }

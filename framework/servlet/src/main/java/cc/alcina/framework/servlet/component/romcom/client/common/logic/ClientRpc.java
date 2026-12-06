@@ -232,6 +232,7 @@ public class ClientRpc {
 		}
 		if (message instanceof Startup) {
 			((Startup) message).windowState = generateWindowState();
+			((Startup) message).selectionRecord = generateSelectionMutation();
 		} else if (message instanceof Message.PrependWindowState) {
 			WindowStateUpdate windowStateUpdate = new WindowStateUpdate();
 			/*

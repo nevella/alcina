@@ -16,7 +16,6 @@ import javax.servlet.http.Cookie;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.dom.client.AttachId;
 import com.google.gwt.dom.client.AttachIdException;
 import com.google.gwt.dom.client.Document;
@@ -34,15 +33,15 @@ import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.user.client.History;
 import com.google.gwt.user.client.Window;
 
-import cc.alcina.framework.common.client.util.Al;
-import cc.alcina.framework.common.client.util.AsyncCallback;
-
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.context.LooseContext;
 import cc.alcina.framework.common.client.logic.reflection.registry.EnvironmentRegistry;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.process.ProcessObserver;
 import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.service.DispatchRefProvider;
+import cc.alcina.framework.common.client.util.Al;
+import cc.alcina.framework.common.client.util.AsyncCallback;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.DatePair;
 import cc.alcina.framework.common.client.util.FormatBuilder;
@@ -1061,6 +1060,7 @@ class Environment {
 		access().applyDomMutations(message.domMutations);
 		access().applyLocationMutation(message.locationMutation, true);
 		access().applyWindowState(message.windowState);
+		access().applySelectionRecord(message.selectionRecord);
 		access().setClientState(message.stringMetadata);
 		initialiseSettings(message.settings);
 		startClient();
