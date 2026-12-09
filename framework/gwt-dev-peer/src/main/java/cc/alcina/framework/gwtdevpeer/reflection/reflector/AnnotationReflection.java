@@ -61,7 +61,11 @@ public class AnnotationReflection extends ReflectionElement
 					}
 				} else {
 					if (annotationValue instanceof Class) {
-						types.add((Class) annotationValue);
+						Class typedAnnotationValue = (Class) annotationValue;
+						if (typedAnnotationValue.isPrimitive()) {
+						} else {
+							types.add((Class) annotationValue);
+						}
 					}
 				}
 			}

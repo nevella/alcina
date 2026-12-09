@@ -76,7 +76,7 @@ public class RemoteComponentHandler {
 				"/cc.alcina.framework.servlet.component.romcom.RemoteObjectModelComponentClient/WebSocketTransport.js");
 		if (url == null) {
 			throw new RuntimeException(
-					"Unable to find resource directory/romcomclient maven project not build");
+					"Unable to find resource directory/romcomclient maven project not built");
 		}
 	}
 
@@ -85,9 +85,24 @@ public class RemoteComponentHandler {
 			return getClass().getResource("rc.html");
 		}
 		ClassLoader cl = RemoteComponentHandler.class.getClassLoader();
-		return cl.getResource(
-				Ax.format("cc/alcina/framework/servlet/component/romcom/war%s",
-						warRelativePart));
+		/*
+		 * currently, js resources are served from the
+		 * romcomclient-1.0-SNAPSHOT.jar-1.0.jar - so not namespaced
+		 */
+		/*
+		 * #fixme #alcina #romcom - namespace these resources again (in a
+		 * package), or find at least a way to support a favicon (or should it
+		 * be a dataurl anyway??)
+		 */
+		String nonAbsolute = warRelativePart.replaceFirst("^/(.+)", "$1");
+		if (nonAbsolute.startsWith(
+				"cc.alcina.framework.servlet.component.romcom.RemoteObjectModelComponentClient")) {
+			return cl.getResource(nonAbsolute);
+		} else {
+			return null;
+		}
+		// Ax.format("cc/alcina/framework/servlet/component/romcom/war%s",
+		// warRelativePart));
 	}
 
 	public void handle(HttpServletRequest request, HttpServletResponse response)

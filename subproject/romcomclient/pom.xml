@@ -24,56 +24,30 @@
 		</dependency>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>
-			<artifactId>dev</artifactId>
+			<artifactId>servlet</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>cc.alcina.framework</groupId>
+			<artifactId>gwtcompiler-maven-plugin</artifactId>
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
 			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>exec-maven-plugin</artifactId>
-				<version>3.7.0</version>
+				<groupId>cc.alcina.framework</groupId>
+				<artifactId>gwtcompiler-maven-plugin</artifactId>
+				<version>1.0-SNAPSHOT</version>
 				<executions>
 					<execution>
 						<goals>
-							<goal>exec</goal>
+							<goal>compile</goal>
 						</goals>
 					</execution>
 				</executions>
 				<configuration>
-					<executable>java</executable>
-					<workingDirectory>../../framework/servlet/src/main/java/cc/alcina/framework/servlet/component/romcom</workingDirectory>
-					<arguments>
-						<argument>-classpath</argument>
-						<!-- automatically creates the classpath using all project dependencies,
-						  also adding the project build directory -->
-						<classpath />
-						<argument>--add-opens</argument>
-						<argument>java.base/java.lang.reflect=ALL-UNNAMED</argument>
-						<argument>--add-opens</argument>
-						<argument>java.base/java.lang=ALL-UNNAMED</argument>
-						<argument>-Xss2M</argument>
-						<argument>-Xmx2G</argument>
-						<!--
-						<argument>-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:31099</argument>
-						-->
-						<argument>com.google.gwt.dev.Compiler</argument>
-						<argument>-style</argument>
-						<argument>pretty</argument>
-						<argument>-compileReport</argument>
-						<argument>-localWorkers</argument>
-						<argument>3</argument>
-						<argument>-logLevel</argument>
-						<argument>INFO</argument>
-						<argument>-sourceLevel</argument>
-						<argument>11</argument>
-						<argument>-gen</argument>
-						<argument>/tmp/var/local/gen-gwt</argument>
-						<argument>-optimize</argument>
-						<argument>1</argument>
-						<argument>cc.alcina.framework.servlet.component.romcom.RemoteObjectModelComponentClient</argument>
-					</arguments>
+					<moduleName>cc.alcina.framework.servlet.component.romcom.RemoteObjectModelComponentClient</moduleName>
 				</configuration>
 			</plugin>
 		</plugins>
@@ -81,6 +55,9 @@
 		<resources>
 			<resource>
 				<directory>src/main/java</directory>
+			</resource>
+			<resource>
+				<directory>target/romcomclient-1.0-SNAPSHOT</directory>
 			</resource>
 		</resources>
 	</build>

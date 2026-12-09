@@ -18,12 +18,12 @@ public interface GwtOptions {
 			args.add(options.getWarDir().getAbsolutePath());
 			args.add("-workDir");
 			args.add(options.getWorkDir().getAbsolutePath());
-			args.add("-deploy");
-			args.add(options.getDeployDir().getAbsolutePath());
-			if (options.getExtraDir() != null) {
-				args.add("-extra");
-				args.add(options.getExtraDir().getAbsolutePath());
-			}
+			// args.add("-deploy");
+			// args.add(options.getDeployDir().getAbsolutePath());
+			// if (options.getExtraDir() != null) {
+			// args.add("-extra");
+			// args.add(options.getExtraDir().getAbsolutePath());
+			// }
 			if (options.getStyle() != null) {
 				args.add("-style");
 				args.add(options.getStyle());

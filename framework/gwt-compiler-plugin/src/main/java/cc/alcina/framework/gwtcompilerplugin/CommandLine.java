@@ -56,8 +56,9 @@ class CommandLine {
 				getExecutable());
 		commandline.addArguments(args);
 		Executor executor = DefaultExecutor.builder().get();
-		executor.setWorkingDirectory(
-				new File(project.getBuild().getDirectory()));
+		File workingDirectory = new File(project.getBuild().getDirectory());
+		workingDirectory.mkdirs();
+		executor.setWorkingDirectory(workingDirectory);
 		executor.setStreamHandler(new PumpStreamHandler(new LogOutputStream() {
 			@Override
 			protected void processLine(String line, int logLevel) {

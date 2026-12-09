@@ -46,5 +46,16 @@
 			<version>1.0</version>
 		</dependency>
 	</dependencies>
-
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.4.2</version>
+				<configuration>
+					<forceCreation>false</forceCreation>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 </project>
