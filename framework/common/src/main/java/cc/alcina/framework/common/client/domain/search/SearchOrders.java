@@ -285,7 +285,7 @@ public class SearchOrders<T> implements Comparator<T>, Serializable,
 		}
 
 		public SearchOrder toSearchOrder() {
-			if (key.contains(".")) {
+			if (Ax.blankToEmpty(key).contains(".")) {
 				Class clazz = Reflections.forName(key);
 				return (SearchOrder) Reflections.newInstance(clazz);
 			} else {

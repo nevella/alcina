@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import cc.alcina.framework.common.client.logic.permissions.Permissions;
+import cc.alcina.framework.common.client.logic.reflection.AlcinaTransient;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean.PropertySource;
 import cc.alcina.framework.common.client.serializer.ReflectiveSerializer;
@@ -108,6 +109,12 @@ public class AlcinaRpc {
 		public String message;
 
 		public RpcException() {
+		}
+
+		@AlcinaTransient
+		@Override
+		public StackTraceElement[] getStackTrace() {
+			return super.getStackTrace();
 		}
 
 		public RpcException(Throwable wrappedException) {
