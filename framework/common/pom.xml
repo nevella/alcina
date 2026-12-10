@@ -5,13 +5,14 @@
 
 	<parent>
 		<groupId>cc.alcina.framework</groupId>
-		<artifactId>base</artifactId>
+		<artifactId>alcina-base</artifactId>
 		<version>1.0-SNAPSHOT</version>
 		<relativePath>../base/pom.xml</relativePath>
 	</parent>
 
-	<artifactId>common</artifactId>
+	<artifactId>alcina-common</artifactId>
 	<name>alcina-common</name>
+	<description>Core Alcina logic and transform classes</description>
 
 	<dependencies>
 		<dependency>

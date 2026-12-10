@@ -5,13 +5,14 @@
 
 	<parent>
 		<groupId>cc.alcina.framework</groupId>
-		<artifactId>base</artifactId>
+		<artifactId>alcina-base</artifactId>
 		<version>1.0-SNAPSHOT</version>
 		<relativePath>../base/pom.xml</relativePath>
 	</parent>
 
-	<artifactId>gwtdevpeer</artifactId>
+	<artifactId>alcina-gwtdevpeer</artifactId>
 	<name>alcina-gwtdevpeer</name>
+	<description>Alcina gwt-dev peer and extended impl classes</description>
 
 	<dependencies>
 		<dependency>
@@ -26,7 +27,7 @@
 		</dependency>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>
-			<artifactId>entity</artifactId>
+			<artifactId>alcina-entity</artifactId>
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 	</dependencies>

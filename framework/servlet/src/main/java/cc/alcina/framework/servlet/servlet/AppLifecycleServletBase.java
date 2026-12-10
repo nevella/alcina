@@ -289,7 +289,6 @@ public abstract class AppLifecycleServletBase extends GenericServlet {
 			initServletConfig = servletConfig;
 			// push to registry
 			AppPersistenceBase.setInstanceReadOnly(false);
-			initCommonImpl();
 			initBootstrapRegistry();
 			initNames();
 			loadCustomProperties();
@@ -297,6 +296,7 @@ public abstract class AppLifecycleServletBase extends GenericServlet {
 			initDevConsoleAndWebApp();
 			initContainerBridge();
 			initServices();
+			initCommonImpl();
 			initCluster();
 			getStatusNotifier().deploying();
 			initEntityLayer();

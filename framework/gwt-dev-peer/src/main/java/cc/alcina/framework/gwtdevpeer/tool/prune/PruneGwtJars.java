@@ -120,20 +120,20 @@ public class PruneGwtJars {
 		{
 			JarPruneTask userTask = new JarPruneTask();
 			userTask.compiledGwtJarPath = "/private/var/local/git/gwt/build/lib/gwt-user.jar";
-			userTask.inputJarPath = "/private/var/local/git/alcina/framework/gwt-user-peer/lib/original/gwt-user-2.9.0.f60f5619e.jar";
+			userTask.inputJarPath = "/private/var/local/git/alcina/framework/lib/original/gwt-user-2.9.0.f60f5619e.jar";
 			userTask.inputSourcePath = "/private/var/local/git/alcina/framework/gwt-user-peer/src/main/java";
-			userTask.outputPath = "/private/var/local/git/alcina/framework/gwt-user-peer/lib/pruned/gwt-user-2.9.0-pruned.jar";
+			userTask.outputPath = "/private/var/local/git/alcina/framework/lib/pruned/gwt-user-2.9.0-pruned.jar";
 			userTask.useZipDeletion = true;
 			userTask.run();
 		}
 		{
 			JarPruneTask devTask = new JarPruneTask();
 			devTask.compiledGwtJarPath = "/private/var/local/git/gwt/build/lib/gwt-dev.jar";
-			devTask.inputJarPath = "/private/var/local/git/alcina/framework/entity/lib/original/gwt-dev-2.9.0.f60f5619e.jar";
-			devTask.inputSourcePath = "/private/var/local/git/alcina/framework/entity/src/main/java";
-			devTask.outputPath = "/private/var/local/git/alcina/framework/entity/lib/pruned/gwt-dev-2.9.0-pruned.jar";
+			devTask.inputJarPath = "/private/var/local/git/alcina/framework/lib/original/gwt-dev-2.9.0.f60f5619e.jar";
+			devTask.inputSourcePath = "/private/var/local/git/alcina/framework/gwt-dev-peer/src/main/java";
+			devTask.outputPath = "/private/var/local/git/alcina/framework/lib/pruned/gwt-dev-2.9.0-pruned.jar";
 			devTask.useZipDeletion = true;
-			devTask.run();
+			// devTask.run();
 		}
 		{
 			CheckNewestFileTask checkTask = new CheckNewestFileTask();

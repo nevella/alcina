@@ -5,18 +5,19 @@
 
 	<parent>
 		<groupId>cc.alcina.framework</groupId>
-		<artifactId>base</artifactId>
+		<artifactId>alcina-base</artifactId>
 		<version>1.0-SNAPSHOT</version>
 		<relativePath>../base/pom.xml</relativePath>
 	</parent>
 
-	<artifactId>servlet</artifactId>
+	<artifactId>alcina-servlet</artifactId>
 	<name>alcina-servlet</name>
+	<description>Alcina servlet layer, including romcom</description>
 
 	<dependencies>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>
-			<artifactId>gwtdevpeer</artifactId>
+			<artifactId>alcina-gwtdevpeer</artifactId>
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 		<!-- Source: https://mvnrepository.com/artifact/com.lambdaworks/scrypt -->
@@ -102,6 +103,11 @@
 			<groupId>org.commonmark</groupId>
 			<artifactId>commonmark-ext-gfm-tables</artifactId>
 			<version>0.18.2</version>
+		</dependency>
+		<dependency>
+			<groupId>cc.alcina.framework</groupId>
+			<artifactId>gwt-typemodel-2.9.0.jar</artifactId>
+			<version>1.0</version>
 		</dependency>
 	</dependencies>
 </project>

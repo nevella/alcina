@@ -85,4 +85,15 @@ mvn org.apache.maven.plugins:maven-install-plugin:2.5.1:install-file \
 -Dfile=../../../alcina/framework/gwt-compiler-plugin/target/gwtcompiler-maven-plugin-1.0-SNAPSHOT.jar \
 -DlocalRepositoryPath=repo
 
+mvn org.apache.maven.plugins:maven-install-plugin:2.5.1:install-file \
+-DgroupId=cc.alcina.framework \
+-DartifactId=gwt-typemodel-2.9.0.jar \
+-Dversion=1.0 \
+-Dfile=original/gwt-typemodel-2.9.0.jar \
+-DlocalRepositoryPath=repo \
+-Dpackaging=jar \
+-DgeneratePom=true
 
+
+
+TODO - remove gwt-typemodel duplications of gwt-dev

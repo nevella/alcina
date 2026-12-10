@@ -5,13 +5,14 @@
 
 	<parent>
 		<groupId>cc.alcina.framework</groupId>
-		<artifactId>base</artifactId>
+		<artifactId>alcina-base</artifactId>
 		<version>1.0-SNAPSHOT</version>
 		<relativePath>../base/pom.xml</relativePath>
 	</parent>
 
-	<artifactId>gwtcompile</artifactId>
+	<artifactId>alcina-gwtcompile</artifactId>
 	<name>alcina-gwtcompile</name>
+	<description>Non-jdk source trees used in gwt compilation</description>
 
 	<dependencies>
 		<dependency>

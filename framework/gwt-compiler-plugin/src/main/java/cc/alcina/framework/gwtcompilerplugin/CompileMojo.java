@@ -172,12 +172,15 @@ public class CompileMojo extends AbstractMojo implements GwtOptions {
 	}
 
 	private void cleanGwtUnitCache() {
-		String unitCacheFolder = String.format("%s/%s", projectBuildDir,
+		String unitCacheFolderPath = String.format("%s/%s", projectBuildDir,
 				"gwt-unitCache");
-		getLog().info(
-				String.format("Cleaning gwt unit cache - %s", unitCacheFolder));
-		Stream.of(new File(unitCacheFolder).listFiles()).filter(File::isFile)
-				.forEach(File::delete);
+		getLog().info(String.format("Cleaning gwt unit cache - %s",
+				unitCacheFolderPath));
+		File unitCacheFolder = new File(unitCacheFolderPath);
+		if (unitCacheFolder.exists()) {
+			Stream.of(unitCacheFolder.listFiles()).filter(File::isFile)
+					.forEach(File::delete);
+		}
 	}
 
 	@Override

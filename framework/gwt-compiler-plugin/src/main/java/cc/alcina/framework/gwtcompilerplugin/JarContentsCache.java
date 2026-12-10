@@ -51,6 +51,7 @@ class JarContentsCache {
 				.map(e -> String.format("%s\n%s", e.getKey(), e.getValue()))
 				.collect(Collectors.joining("\n"));
 		try {
+			cacheFile.getParentFile().mkdirs();
 			Files.writeString(cacheFile.toPath(), serialized,
 					StandardCharsets.UTF_8);
 		} catch (Exception e) {

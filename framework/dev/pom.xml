@@ -5,18 +5,19 @@
 
 	<parent>
 		<groupId>cc.alcina.framework</groupId>
-		<artifactId>base</artifactId>
+		<artifactId>alcina-base</artifactId>
 		<version>1.0-SNAPSHOT</version>
 		<relativePath>../base/pom.xml</relativePath>
 	</parent>
 
-	<artifactId>dev</artifactId>
+	<artifactId>alcina-dev</artifactId>
 	<name>alcina-dev</name>
+	<description>Alcina dev console framework</description>
 
 	<dependencies>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>
-			<artifactId>servlet</artifactId>
+			<artifactId>alcina-servlet</artifactId>
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 		<!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->

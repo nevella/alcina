@@ -5,9 +5,11 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>cc.alcina.framework</groupId>
-	<artifactId>base</artifactId>
+	<artifactId>alcina-base</artifactId>
 	<version>1.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
+	<name>alcina-base</name>
+	<description>Base configuration for alcina framework projects</description>
 
 	<url>https://alcina.cc</url>
 
