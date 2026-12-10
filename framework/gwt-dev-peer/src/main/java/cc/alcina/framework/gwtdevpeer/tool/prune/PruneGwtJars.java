@@ -78,6 +78,12 @@ public class PruneGwtJars {
 			outputFile.delete();
 			if (useZipDeletion) {
 				Io.read().path(inputJarPath).write().toFile(outputFile);
+				relativeClassfilePaths.stream()
+						.filter(path -> path.startsWith("org/w3c/dom"))
+						.forEach(path -> {
+							String script = "zip -d  '%s' '%s' ";
+							Shell.exec(script, outputPath, path);
+						});
 				relativeSourcePaths.forEach(path -> {
 					String script = "zip -d  '%s' '%s' ";
 					try {
@@ -124,7 +130,7 @@ public class PruneGwtJars {
 			userTask.inputSourcePath = "/private/var/local/git/alcina/framework/gwt-user-peer/src/main/java";
 			userTask.outputPath = "/private/var/local/git/alcina/framework/lib/pruned/gwt-user-2.9.0-pruned.jar";
 			userTask.useZipDeletion = true;
-			userTask.run();
+			// userTask.run();
 		}
 		{
 			JarPruneTask devTask = new JarPruneTask();
@@ -133,7 +139,7 @@ public class PruneGwtJars {
 			devTask.inputSourcePath = "/private/var/local/git/alcina/framework/gwt-dev-peer/src/main/java";
 			devTask.outputPath = "/private/var/local/git/alcina/framework/lib/pruned/gwt-dev-2.9.0-pruned.jar";
 			devTask.useZipDeletion = true;
-			// devTask.run();
+			devTask.run();
 		}
 		{
 			CheckNewestFileTask checkTask = new CheckNewestFileTask();
