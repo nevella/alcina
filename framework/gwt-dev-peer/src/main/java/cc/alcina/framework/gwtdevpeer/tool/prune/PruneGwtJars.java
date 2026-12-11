@@ -79,7 +79,8 @@ public class PruneGwtJars {
 			if (useZipDeletion) {
 				Io.read().path(inputJarPath).write().toFile(outputFile);
 				relativeClassfilePaths.stream()
-						.filter(path -> path.startsWith("org/w3c/dom"))
+						.filter(path -> path.startsWith("org/w3c/dom")
+								|| path.startsWith("javax/xml"))
 						.forEach(path -> {
 							String script = "zip -d  '%s' '%s' ";
 							Shell.exec(script, outputPath, path);
