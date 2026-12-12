@@ -8,15 +8,14 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import cc.alcina.framework.common.client.Preconditions;
-
+import cc.alcina.framework.common.client.util.Ax;
+import cc.alcina.framework.common.client.util.NestedName;
+import cc.alcina.framework.common.client.util.TextUtils;
+import cc.alcina.framework.gwt.client.traversal.layer.LayerParser.ParserState;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.gwtpeer.client.dom.Location;
 import cc.alcina.framework.gwtpeer.client.dom.Location.Range;
 import cc.alcina.framework.gwtpeer.client.dom.Measure;
-import cc.alcina.framework.gwt.client.traversal.layer.LayerParser.ParserState;
-import cc.alcina.framework.common.client.util.Ax;
-import cc.alcina.framework.common.client.util.NestedName;
-import cc.alcina.framework.common.client.util.TextUtils;
 
 /**
  * A measure token augmented for use by the layer parser
@@ -416,6 +415,14 @@ public interface BranchToken extends Measure.Token, BranchGroupMember {
 		},
 		NON_WHITESPACE {
 			Pattern PATTERN = Pattern.compile("\\S+");
+
+			@Override
+			public Measure match(ParserState state) {
+				return state.patternMatcher().match(this, PATTERN);
+			}
+		},
+		PATH_SEPARATOR {
+			private Pattern PATTERN = Pattern.compile("/");
 
 			@Override
 			public Measure match(ParserState state) {

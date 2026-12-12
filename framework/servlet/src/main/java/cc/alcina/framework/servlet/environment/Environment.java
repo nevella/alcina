@@ -86,6 +86,7 @@ import cc.alcina.framework.servlet.component.romcom.protocol.StringProtocol.Cach
 import cc.alcina.framework.servlet.component.romcom.protocol.StringProtocol.CacheableStringProvider;
 import cc.alcina.framework.servlet.component.romcom.server.RemoteComponentProtocolServer.MessageProcessingToken;
 import cc.alcina.framework.servlet.component.romcom.server.RemoteComponentProtocolServer.RequestToken;
+import cc.alcina.framework.servlet.servlet.HttpContext;
 
 /*
  * Sync note - most methods will be called already synced on the environment
@@ -437,7 +438,7 @@ class Environment {
 
 	/*
 	 * Provides thread-safe access to the Environment. Don't directly access the
-	 * Environment is
+	 * Environment
 	 */
 	class Access {
 		Access() {
@@ -683,6 +684,21 @@ class Environment {
 
 		public void onResourceLoaded(ResourceLoaded message) {
 			queue.invoke(() -> resourceLoader.onResourceLoaded(message));
+		}
+
+		/**
+		 * <p>
+		 * Note that the returned context request/response won't be released
+		 * during execution
+		 * 
+		 * <p>
+		 * This is called by a handler - but doesn't require that the call be on
+		 * the execution queue (although it is) - hence no wrapping in queue()
+		 * 
+		 * @return
+		 */
+		public HttpContext getActiveHttpContext() {
+			return queue.transportLayer.getActiveHttpContext();
 		}
 	}
 

@@ -24,7 +24,7 @@ public interface AuthenticationTokenStore {
 
 	void setCookieValue(String name, String value);
 
-	default void wrapDelegate(AuthenticationTokenStore existingStore) {
+	default void ensureActiveContext() {
 		// noop
 	}
 

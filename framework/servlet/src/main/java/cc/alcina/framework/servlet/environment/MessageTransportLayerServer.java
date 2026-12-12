@@ -21,6 +21,7 @@ import cc.alcina.framework.servlet.component.romcom.protocol.RemoteComponentRequ
 import cc.alcina.framework.servlet.component.romcom.protocol.StringProtocol;
 import cc.alcina.framework.servlet.component.romcom.server.RemoteComponentProtocolServer.RequestToken;
 import cc.alcina.framework.servlet.environment.MessageTransportLayerServer.AggregateDispatcher.DispatchableToken;
+import cc.alcina.framework.servlet.servlet.HttpContext;
 
 /**
  * <p>
@@ -256,6 +257,12 @@ class MessageTransportLayerServer extends MessageTransportLayer {
 				return dispatchableTokens.size() > 0;
 			}
 		}
+
+		public HttpContext getActiveHttpContext() {
+			DispatchableToken token = getPreferredDispatchableToken();
+			return new HttpContext(token.token.servletRequest,
+					token.token.servletResponse);
+		}
 	}
 
 	long start = System.currentTimeMillis();
@@ -451,5 +458,9 @@ class MessageTransportLayerServer extends MessageTransportLayer {
 
 	boolean hasPendingMutations() {
 		return batcher.hasPendingMutations();
+	}
+
+	public HttpContext getActiveHttpContext() {
+		return aggregateDispatcher.getActiveHttpContext();
 	}
 }

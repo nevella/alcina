@@ -1416,6 +1416,10 @@ public class BranchingParser {
 						.stream();
 			}
 		}
+
+		public String text(Token token) {
+			return measure(token).text();
+		}
 	}
 
 	class State {

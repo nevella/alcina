@@ -225,7 +225,7 @@ public class AuthenticationManager {
 
 		public void setTokenStore(
 				AuthenticationTokenStore authenticationTokenStore) {
-			authenticationTokenStore.wrapDelegate(context.tokenStore);
+			authenticationTokenStore.ensureActiveContext();
 			context.tokenStore = authenticationTokenStore;
 		}
 	}

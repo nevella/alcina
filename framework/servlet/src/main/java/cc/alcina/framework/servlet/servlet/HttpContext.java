@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
+import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.entity.Configuration;
 import cc.alcina.framework.servlet.CookieUtils;
 import cc.alcina.framework.servlet.ServletLayerUtils;
@@ -30,6 +31,12 @@ public class HttpContext implements AuthenticationTokenStore {
 	@Override
 	public void addHeader(String name, String value) {
 		response.addHeader(name, value);
+	}
+
+	@Override
+	public String toString() {
+		return Ax.format("httpcontext - %s - rq - %s - %s", hashCode(), request,
+				request.hashCode());
 	}
 
 	void endContext() {

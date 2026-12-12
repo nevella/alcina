@@ -48,8 +48,13 @@ class RemoteAuthenticationStore implements AuthenticationTokenStore {
 	}
 
 	@Override
-	public void wrapDelegate(AuthenticationTokenStore delegate) {
-		this.delegate = delegate;
+	public void ensureActiveContext() {
+		/*
+		 * #fixme #alcina - the original delegate is created during the rc.html
+		 * GET - wheras this will be called during the subsequent POST. This
+		 * (below) is correct - but doc please
+		 */
+		this.delegate = environment.access().getActiveHttpContext();
 	}
 
 	@Override

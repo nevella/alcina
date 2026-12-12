@@ -5,13 +5,14 @@ import java.beans.PropertyChangeListener;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.BiPredicate;
 
 import cc.alcina.framework.common.client.Preconditions;
+import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 import cc.alcina.framework.common.client.util.AlcinaCollections;
 import cc.alcina.framework.common.client.util.FormatBuilder;
 import cc.alcina.framework.common.client.util.Intersection;
 import cc.alcina.framework.common.client.util.Topic;
-import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 
 /**
  * Enables listening to a graph (generally a tree) of object/property changes,
@@ -49,13 +50,17 @@ public class PropertyGraphListener {
 
 	SourcesPropertyChangeEvents root;
 
+	BiPredicate<Object, Property> reachabilityFilter;
+
 	/**
 	 * 
 	 * @param root
 	 *            The graph root to attach to
 	 */
-	public PropertyGraphListener(SourcesPropertyChangeEvents root) {
+	public PropertyGraphListener(SourcesPropertyChangeEvents root,
+			BiPredicate<Object, Property> reachabilityFilter) {
 		this.root = root;
+		this.reachabilityFilter = reachabilityFilter;
 		register(this.root).bindReachables();
 	}
 
@@ -93,9 +98,11 @@ public class PropertyGraphListener {
 		}
 
 		void bindReachables() {
-			Reflections.at(bean).properties().stream().forEach(property -> {
-				bindValues(property.get(bean));
-			});
+			Reflections.at(bean).properties().stream()
+					.filter(property -> reachabilityFilter.test(bean, property))
+					.forEach(property -> {
+						bindValues(property.get(bean));
+					});
 			bean.addPropertyChangeListener(this);
 		}
 

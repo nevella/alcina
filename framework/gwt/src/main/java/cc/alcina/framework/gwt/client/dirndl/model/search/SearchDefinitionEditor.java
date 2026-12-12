@@ -9,10 +9,10 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import cc.alcina.framework.common.client.util.AsyncCallback;
 import com.google.gwt.user.client.ui.SuggestOracle;
 import com.google.gwt.user.client.ui.SuggestOracle.Response;
 
+import cc.alcina.framework.common.client.logic.domain.Entity;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean.PropertySource;
 import cc.alcina.framework.common.client.meta.Feature;
@@ -23,11 +23,12 @@ import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
 import cc.alcina.framework.common.client.search.SearchCriterion;
 import cc.alcina.framework.common.client.search.SearchDefinition;
-import cc.alcina.framework.common.client.search.SearchUtils;
 import cc.alcina.framework.common.client.search.SearchDefinition.EditSupport;
+import cc.alcina.framework.common.client.search.SearchUtils;
 import cc.alcina.framework.common.client.serializer.FlatTreeSerializer;
 import cc.alcina.framework.common.client.serializer.ReflectiveSerializer;
 import cc.alcina.framework.common.client.util.AlcinaCollectors;
+import cc.alcina.framework.common.client.util.AsyncCallback;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Binding;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Binding.Type;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Directed;
@@ -268,8 +269,11 @@ public class SearchDefinitionEditor extends Model.Fields
 				.clone(this.originalDefinition);
 		searchables = renderedDefinition.allCriteria().stream()
 				.map(Searchable::new).toList();
-		searchablesListener = new PropertyGraphListener(
-				this.renderedDefinition);
+		searchablesListener = new PropertyGraphListener(this.renderedDefinition,
+				(object,
+						// don't listen on changes to (possibly
+						// circular-reffing) entities
+						property) -> !(object instanceof Entity));
 		searchablesListener.topicChangeEvent.add(this::onPropertyGraphChange);
 		this.peer = new Peer();
 		exec(() -> initialRenderComplete = true).deferred().dispatch();
