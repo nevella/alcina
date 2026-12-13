@@ -80,7 +80,8 @@ public class PruneGwtJars {
 				Io.read().path(inputJarPath).write().toFile(outputFile);
 				relativeClassfilePaths.stream()
 						.filter(path -> path.startsWith("org/w3c/dom")
-								|| path.startsWith("javax/xml"))
+								|| path.startsWith("javax/xml")
+								|| path.startsWith("org/xml"))
 						.forEach(path -> {
 							String script = "zip -d  '%s' '%s' ";
 							Shell.exec(script, outputPath, path);
