@@ -23,7 +23,6 @@ import java.util.logging.Logger;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.core.client.GWTBridge;
-import com.google.gwt.dev.About;
 import com.google.gwt.junit.GWTMockUtilities;
 
 import cc.alcina.framework.common.client.WrappedRuntimeException;
@@ -50,7 +49,7 @@ public class GWTDummyClientBridge extends GWTBridge {
 	 */
 	@Override
 	public String getVersion() {
-		return About.getGwtVersionNum();
+		return "2.9.0";
 	}
 
 	public void install() {
