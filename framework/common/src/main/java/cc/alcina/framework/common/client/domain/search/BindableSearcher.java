@@ -81,7 +81,7 @@ public class BindableSearcher<T extends Bindable> {
 		Comparator computedComparator = SearchHandlers.computeComparator(def);
 		Stream<T> stream = query.stream();
 		stream = stream.filter(
-				Registry.impl(DomainSearcherAppFilter.class).filter(def));
+				Registry.impl(SearcherAppFilter.class).filter(def));
 		stream = stream.sorted(order);
 		if (computedComparator != null) {
 			stream = stream.sorted(computedComparator);
@@ -89,14 +89,14 @@ public class BindableSearcher<T extends Bindable> {
 		return stream;
 	}
 
-	@Registration(DomainSearcherAppFilter.class)
-	public static abstract class DomainSearcherAppFilter {
+	@Registration(SearcherAppFilter.class)
+	public static abstract class SearcherAppFilter {
 		public abstract <T extends Bindable> Predicate<T>
 				filter(SearchDefinition def);
 	}
 
-	public static class DomainSearcherAppFilter_DefaultImpl
-			extends DomainSearcherAppFilter {
+	public static class SearcherAppFilter_DefaultImpl
+			extends SearcherAppFilter {
 		@Override
 		public <T extends Bindable> Predicate<T> filter(SearchDefinition def) {
 			return t -> true;

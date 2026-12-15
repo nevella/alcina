@@ -29,7 +29,7 @@ import cc.alcina.framework.gwt.client.entity.place.EntityPlaceTokenizer;
  */
 @Reflected
 @EnvironmentSingleton
-public final class RegistryHistoryMapper implements PlaceHistoryMapper {
+public class RegistryHistoryMapper implements PlaceHistoryMapper {
 	public static RegistryHistoryMapper get() {
 		return Registry.impl(RegistryHistoryMapper.class);
 	}
