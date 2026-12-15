@@ -78,14 +78,12 @@ public class PruneGwtJars {
 			outputFile.delete();
 			if (useZipDeletion) {
 				Io.read().path(inputJarPath).write().toFile(outputFile);
-				relativeClassfilePaths.stream()
-						.filter(path -> path.startsWith("org/w3c/dom")
-								|| path.startsWith("javax/xml")
-								|| path.startsWith("org/xml"))
-						.forEach(path -> {
-							String script = "zip -d  '%s' '%s' ";
-							Shell.exec(script, outputPath, path);
-						});
+				{
+					String script = "zip -d  '%s' '%s' ";
+					Shell.exec(script, outputPath, "org/w3c/dom/*");
+					Shell.exec(script, outputPath, "org/xml/*");
+					Shell.exec(script, outputPath, "javax/xml/*");
+				}
 				relativeSourcePaths.forEach(path -> {
 					String script = "zip -d  '%s' '%s' ";
 					try {
@@ -107,6 +105,15 @@ public class PruneGwtJars {
 				Shell.exec(script, extractedPath, outputPath);
 			}
 			Ax.sysLogHigh("pruned %s ->\n\t%s", extractedPath, outputPath);
+		}
+
+		void exec(String cmd, Object... args) {
+			try {
+				Shell.exec(cmd, args);
+			} catch (Exception e) {
+				e.printStackTrace();
+				throw WrappedRuntimeException.wrap(e);
+			}
 		}
 
 		private String toSourcePath(String classfilePath) {
