@@ -24,9 +24,6 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 
 import cc.alcina.framework.common.client.collections.NotifyingList;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode.DomNodeTree;
-import cc.alcina.framework.gwtpeer.client.dom.Location;
 import cc.alcina.framework.common.client.logic.reflection.reachability.ClientVisible;
 import cc.alcina.framework.common.client.reflection.Property;
 import cc.alcina.framework.common.client.reflection.Reflections;
@@ -43,6 +40,9 @@ import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout.Node;
 import cc.alcina.framework.gwt.client.dirndl.layout.FragmentNodeAccess;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentNode.Transformer;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode.DomNodeTree;
+import cc.alcina.framework.gwtpeer.client.dom.Location;
 
 /**
  * <p>
@@ -605,13 +605,13 @@ public abstract class FragmentNode extends Model.Fields
 			children().toList().forEach(FragmentNode::removeFromParent);
 		}
 
-		public void ensureContentsEqual(FragmentNode contents) {
+		public void ensureChildrenEqual(FragmentNode soleChild) {
 			List<? extends FragmentNode> list = children().toList();
-			if (list.equals(List.of(contents))) {
+			if (list.equals(List.of(soleChild))) {
 				return;
 			}
 			list.forEach(FragmentNode::removeFromParent);
-			append(contents);
+			append(soleChild);
 		}
 	}
 
