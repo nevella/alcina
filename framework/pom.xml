@@ -29,6 +29,7 @@
 		<module>dev</module>
 		<module>story</module>
 		<module>gwt-compile</module>
+		<module>gwt-compiler-plugin</module>
 	</modules>
 
 	<dependencies>
