@@ -3,12 +3,12 @@ package cc.alcina.framework.common.client.util;
 import java.util.function.Supplier;
 
 import cc.alcina.framework.common.client.Preconditions;
-import cc.alcina.framework.common.client.logic.ListenerBinding;
+import cc.alcina.framework.common.client.logic.HasBind;
 
 public interface ListenerReference {
-	static ListenerBinding
+	static HasBind
 			asBinding(Supplier<ListenerReference> listenerReferenceSupplier) {
-		return new ListenerBinding() {
+		return new HasBind() {
 			private ListenerReference reference;
 
 			@Override
@@ -25,7 +25,7 @@ public interface ListenerReference {
 		};
 	}
 
-	default ListenerBinding asBinding() {
+	default HasBind asBinding() {
 		return asBinding(() -> this);
 	}
 
@@ -34,7 +34,7 @@ public interface ListenerReference {
 	void removeOnFire();
 
 	public static class Wrapping implements ListenerReference {
-		public ListenerBinding asBinding() {
+		public HasBind asBinding() {
 			return wrapped.asBinding();
 		}
 

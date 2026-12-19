@@ -13,7 +13,7 @@ import com.google.gwt.core.client.Scheduler;
 
 import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.WrappedRuntimeException;
-import cc.alcina.framework.common.client.logic.ListenerBinding;
+import cc.alcina.framework.common.client.logic.HasBind;
 import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 import cc.alcina.framework.common.client.logic.reflection.InstanceProperty;
 import cc.alcina.framework.common.client.logic.reflection.PropertyEnum;
@@ -178,7 +178,7 @@ public class StreamBinding<T> {
 
 	BiConsumer<?, ?> changeConsumer;
 
-	ListenerBinding listener;
+	HasBind listener;
 
 	boolean setOnInitialise = true;
 

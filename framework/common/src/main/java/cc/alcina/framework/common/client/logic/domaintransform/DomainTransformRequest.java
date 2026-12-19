@@ -24,21 +24,21 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import javax.persistence.MappedSuperclass;
 import javax.persistence.Transient;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import cc.alcina.framework.common.client.regexp.shared.MatchResult;
-import cc.alcina.framework.common.client.regexp.shared.RegExp;
 
 import cc.alcina.framework.common.client.context.LooseContext;
-import cc.alcina.framework.common.client.context.LooseContext.Key;
 import cc.alcina.framework.common.client.logic.domain.Entity;
 import cc.alcina.framework.common.client.logic.domain.EntityHelper;
 import cc.alcina.framework.common.client.logic.domaintransform.protocolhandlers.DTRProtocolSerializer;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
 import cc.alcina.framework.common.client.reflection.Reflections;
+import cc.alcina.framework.common.client.regexp.shared.MatchResult;
+import cc.alcina.framework.common.client.regexp.shared.RegExp;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.IntPair;
 
@@ -106,6 +106,11 @@ public class DomainTransformRequest implements Serializable {
 			result.addAll(request.getEvents());
 		}
 		return result;
+	}
+
+	Stream<DomainTransformEvent> allEvents() {
+		return allRequests().stream().map(DomainTransformRequest::getEvents)
+				.flatMap(Collection::stream);
 	}
 
 	public static boolean checkSequential(List<DomainTransformEvent> events) {
@@ -392,5 +397,9 @@ public class DomainTransformRequest implements Serializable {
 		for (DomainTransformEvent dte : deep ? allTransforms() : getEvents()) {
 			dte.setCommitType(commitType);
 		}
+	}
+
+	public TransformCollation toCollation() {
+		return new TransformCollation(allEvents().toList());
 	}
 }

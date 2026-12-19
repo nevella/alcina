@@ -9,7 +9,6 @@ import cc.alcina.framework.common.client.logic.reflection.PropertyEnum;
 import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.util.ListenerReference;
 import cc.alcina.framework.common.client.util.TopicListener;
-import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
 
 /**
  *
@@ -17,7 +16,7 @@ import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
  *
  */
 public class RemovablePropertyChangeListener
-		implements PropertyChangeListener, ListenerReference, ListenerBinding {
+		implements PropertyChangeListener, ListenerReference, HasBind {
 	private SourcesPropertyChangeEvents source;
 
 	protected String propertyName;

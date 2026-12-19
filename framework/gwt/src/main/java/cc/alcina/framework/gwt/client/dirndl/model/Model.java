@@ -20,7 +20,7 @@ import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.common.client.csobjects.BaseSourcesPropertyChangeEvents;
 import cc.alcina.framework.common.client.csobjects.Bindable;
 import cc.alcina.framework.common.client.csobjects.HasChanges;
-import cc.alcina.framework.common.client.logic.ListenerBinding;
+import cc.alcina.framework.common.client.logic.HasBind;
 import cc.alcina.framework.common.client.logic.ListenerBindings;
 import cc.alcina.framework.common.client.logic.RemovablePropertyChangeListener;
 import cc.alcina.framework.common.client.logic.SourcesPropertyChangeEvents;
@@ -362,8 +362,8 @@ public abstract class Model extends Bindable
 		}
 
 		/**
-		 * Add a ListenerBinding (often a RemovablePropertyChangeListener which
-		 * fires on a model property change) e.g:
+		 * Add a HasBind (often a RemovablePropertyChangeListener which fires on
+		 * a model property change) e.g:
 		 *
 		 * <pre>
 		 * <code>
@@ -372,7 +372,7 @@ public abstract class Model extends Bindable
 		 * </code>
 		 * </pre>
 		 */
-		public void addListener(ListenerBinding listenerBinding) {
+		public void addListener(HasBind listenerBinding) {
 			listenerBindings.add(listenerBinding);
 		}
 
@@ -463,9 +463,9 @@ public abstract class Model extends Bindable
 			addListener(listener);
 		}
 
-		private ListenerBinding asBinding(
+		private HasBind asBinding(
 				Supplier<HandlerRegistration> handlerRegistrationSupplier) {
-			return new ListenerBinding() {
+			return new HasBind() {
 				private HandlerRegistration reference;
 
 				@Override
@@ -584,7 +584,7 @@ public abstract class Model extends Bindable
 	public interface BindHandler {
 		void accept(boolean bound);
 
-		static class Reference implements ListenerBinding {
+		static class Reference implements HasBind {
 			BindHandler bindHandler;
 
 			Reference(BindHandler bindHandler) {

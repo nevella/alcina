@@ -24,7 +24,6 @@ import java.util.stream.Collectors;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.user.client.Window;
-import cc.alcina.framework.common.client.util.AsyncCallback;
 
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.context.LooseContext;
@@ -47,6 +46,8 @@ import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.Registration.EnvironmentSingleton;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
+import cc.alcina.framework.common.client.process.ContextObservable;
+import cc.alcina.framework.common.client.util.AsyncCallback;
 import cc.alcina.framework.common.client.util.Callback;
 import cc.alcina.framework.common.client.util.CommonUtils;
 import cc.alcina.framework.common.client.util.Timer;
@@ -333,6 +334,7 @@ public class CommitToStorageTransformListener
 					} else {
 						topicStateChanged.publish(State.COMMITTED);
 						topicTransformsCommitted.publish(response);
+						new StorageObservable(request, response).publish();
 					}
 				}
 			}
@@ -743,5 +745,17 @@ public class CommitToStorageTransformListener
 	 * accelerate change conflict checking
 	 */
 	void updateTransformQueueVersions() {
+	}
+
+	public static class StorageObservable implements ContextObservable.Base {
+		public DomainTransformResponse response;
+
+		public DomainTransformRequest request;
+
+		public StorageObservable(DomainTransformRequest request,
+				DomainTransformResponse response) {
+			this.response = response;
+			this.request = request;
+		}
 	}
 }

@@ -5,12 +5,12 @@ import java.util.List;
 
 import cc.alcina.framework.common.client.Preconditions;
 
-public class ListenerBindings implements ListenerBinding {
-	private List<ListenerBinding> listenerBindings = new ArrayList<>();
+public class ListenerBindings implements HasBind {
+	private List<HasBind> listenerBindings = new ArrayList<>();
 
 	boolean bound = false;
 
-	public void add(ListenerBinding listenerBinding) {
+	public void add(HasBind listenerBinding) {
 		listenerBindings.add(listenerBinding);
 		if (bound) {
 			listenerBinding.bind();
@@ -20,14 +20,14 @@ public class ListenerBindings implements ListenerBinding {
 	@Override
 	public void bind() {
 		Preconditions.checkState(!bound);
-		listenerBindings.forEach(ListenerBinding::bind);
+		listenerBindings.forEach(HasBind::bind);
 		bound = true;
 	}
 
 	@Override
 	public void unbind() {
 		Preconditions.checkState(bound);
-		listenerBindings.forEach(ListenerBinding::unbind);
+		listenerBindings.forEach(HasBind::unbind);
 		bound = false;
 	}
 }

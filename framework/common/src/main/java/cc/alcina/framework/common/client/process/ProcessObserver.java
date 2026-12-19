@@ -2,13 +2,13 @@ package cc.alcina.framework.common.client.process;
 
 import java.util.List;
 
+import cc.alcina.framework.common.client.logic.HasBind;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
 import cc.alcina.framework.common.client.logic.reflection.registry.Registry;
 import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.TopicListener;
-import cc.alcina.framework.common.client.logic.HasBind;
 
 /**
  * Marker interface: observes AlcinaProcess observable topics

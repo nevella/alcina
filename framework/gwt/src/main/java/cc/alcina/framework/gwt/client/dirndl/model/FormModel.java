@@ -32,7 +32,7 @@ import cc.alcina.framework.common.client.actions.RemoteActionWithParameters;
 import cc.alcina.framework.common.client.actions.instances.NonstandardObjectAction;
 import cc.alcina.framework.common.client.context.LooseContext;
 import cc.alcina.framework.common.client.csobjects.Bindable;
-import cc.alcina.framework.common.client.logic.ListenerBinding;
+import cc.alcina.framework.common.client.logic.HasBind;
 import cc.alcina.framework.common.client.logic.RemovablePropertyChangeListener;
 import cc.alcina.framework.common.client.logic.domain.Entity;
 import cc.alcina.framework.common.client.logic.domain.EntityAction;
@@ -1181,8 +1181,7 @@ public class FormModel extends Model
 		}
 	}
 
-	public static class TransformRegistrationBinding
-			implements ListenerBinding {
+	public static class TransformRegistrationBinding implements HasBind {
 		Entity entity;
 
 		public TransformRegistrationBinding(Entity entity) {

@@ -12,6 +12,7 @@ import cc.alcina.framework.common.client.util.Topic;
 import cc.alcina.framework.gwt.client.dirndl.event.LayoutEvents.Bind;
 import cc.alcina.framework.gwt.client.dirndl.layout.DirectedLayout.Node;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
+import cc.alcina.framework.gwt.client.logic.CommitToStorageTransformListener;
 
 public class ReflectedEvents {
 	public static class Back
@@ -439,6 +440,29 @@ public class ReflectedEvents {
 
 		public interface Handler extends NodeEvent.Handler {
 			void onFilter(Filter event);
+		}
+	}
+
+	public static class TransformsCommitted extends
+			ReflectedEvent<CommitToStorageTransformListener.StorageObservable, TransformsCommitted.Handler, TransformsCommitted.Reflector>
+			implements ReflectedEvent.NotStored {
+		@Override
+		public void dispatch(TransformsCommitted.Handler handler) {
+			handler.onTransformsCommitted(this);
+		}
+
+		public interface Handler extends NodeEvent.Handler {
+			void onTransformsCommitted(TransformsCommitted event);
+		}
+
+		public interface Binding extends Handler {
+			@Override
+			default void onTransformsCommitted(TransformsCommitted event) {
+				((Model) this).bindings().onNodeEvent(event);
+			}
+		}
+
+		public interface Reflector extends ModelEvent.Reflector {
 		}
 	}
 }
