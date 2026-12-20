@@ -12,6 +12,7 @@ import com.google.gwt.place.shared.StructuredPlace;
 import com.google.gwt.user.client.ui.AcceptsOneWidget;
 
 import cc.alcina.framework.common.client.actions.PermissibleAction;
+import cc.alcina.framework.common.client.logic.domain.EntityAction;
 import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.Registration.EnvironmentRegistration;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
@@ -25,8 +26,6 @@ import cc.alcina.framework.common.client.util.Topic;
 import cc.alcina.framework.gwt.client.dirndl.action.PlaceAction;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Directed;
 import cc.alcina.framework.gwt.client.dirndl.model.Model;
-
-import cc.alcina.framework.common.client.logic.domain.EntityAction;
 import cc.alcina.framework.gwt.client.entity.place.EntityPlace;
 import cc.alcina.framework.gwt.client.entity.view.AppController;
 import cc.alcina.framework.gwt.client.place.BasePlace;
@@ -34,13 +33,12 @@ import cc.alcina.framework.gwt.client.place.BindablePlace;
 import cc.alcina.framework.gwt.client.place.CategoryNamePlace;
 
 /**
- * <h2>TransformSourceModified.Handler implementation</h2>
+ * <h2>Persistent object load lifecycle</h2>
  * <p>
  * Implementations may require additional (remote) data before rendering - the
- * dirndl way to implement that is via emission of a TransformSourceModified
- * event (which both DirectedEntityActivity and DirectedBindableSearchActivity
- * do), and interception/re-render (via property change) by the container or the
- * activity subclass itself
+ * dirndl way to implement that via emission of a ReflectedEvents (EntityLoaded,
+ * SearchReturned) , and interception/re-render (via property change) by the
+ * container or the activity subclass itself
  *
  * <p>
  * Normally application routing works by having a 'main area', the type of which
@@ -49,7 +47,7 @@ import cc.alcina.framework.gwt.client.place.CategoryNamePlace;
  * appropriate UI model via &#064;Directed.Transform
  *
  * @param <P>
- * 
+ *
  * @see PlaceUpdateable
  */
 @Registration(DirectedActivity.class)
