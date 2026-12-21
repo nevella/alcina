@@ -4,10 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import cc.alcina.framework.common.client.Preconditions;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.behavior.ElementOffsetsRequired;
 
+import cc.alcina.framework.common.client.Preconditions;
+import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
+import cc.alcina.framework.common.client.process.TreeProcess.Node;
+import cc.alcina.framework.common.client.util.Ax;
+import cc.alcina.framework.common.client.util.HtmlConstants;
+import cc.alcina.framework.common.client.util.IntPair;
+import cc.alcina.framework.gwt.client.traversal.layer.MeasureSelection;
+import cc.alcina.framework.gwt.client.traversal.layer.overlay.BoundaryParser.ExtendResult;
 import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode.DomNodeTree;
@@ -22,14 +29,6 @@ import cc.alcina.framework.gwtpeer.client.dom.LocationRunnable.MutationEffect;
 import cc.alcina.framework.gwtpeer.client.dom.LocationRunnable.OrderedMutations;
 import cc.alcina.framework.gwtpeer.client.dom.Measure;
 import cc.alcina.framework.gwtpeer.client.dom.Measure.Token.DocumentElementToken;
-import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
-import cc.alcina.framework.common.client.process.TreeProcess.Node;
-import cc.alcina.framework.gwt.client.traversal.layer.MeasureSelection;
-import cc.alcina.framework.gwt.client.traversal.layer.overlay.BoundaryParser.ExtendResult;
-import cc.alcina.framework.gwt.client.traversal.layer.overlay.MeasureOverlay.StyleResolver.Html;
-import cc.alcina.framework.common.client.util.Ax;
-import cc.alcina.framework.common.client.util.HtmlConstants;
-import cc.alcina.framework.common.client.util.IntPair;
 
 /* 
 @formatter:off
@@ -475,7 +474,7 @@ public class MeasureOverlay {
 		if (skipForwardsPastImages) {
 			positioningElement = skipForwardsPastImages(positioningElement);
 		}
-		Element gwtElement = positioningElement.gwtElement();
+		Element gwtElement = positioningElement.asGwtElement();
 		ElementOffsetsRequired offsetsBehavior = getOffsetsBehavior();
 		if (!gwtElement.hasBehavior(offsetsBehavior.getClass())) {
 			gwtElement.addBehavior(offsetsBehavior);
@@ -529,7 +528,7 @@ public class MeasureOverlay {
 		 * add the first text (if any) for accurate positioining
 		 */
 		containedTexts().stream().map(node -> {
-			com.google.gwt.dom.client.Node parentNode = node.gwtNode()
+			com.google.gwt.dom.client.Node parentNode = node.asGwtNode()
 					.getParentNode();
 			if (parentNode instanceof Element.RestrictedElementContent) {
 				return null;
@@ -570,7 +569,7 @@ public class MeasureOverlay {
 	}
 
 	Element getElement() {
-		return getPositioningElement().gwtElement();
+		return getPositioningElement().asGwtElement();
 	}
 
 	public void mergeExtensionRanges(List<ExtendResult> extendResults) {

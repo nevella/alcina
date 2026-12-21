@@ -129,9 +129,9 @@ public class BehaviorRegistry
 			if (focusLocation != null) {
 				DomNode node = focusLocation.getContainingNode();
 				if (node.isElement()) {
-					targetElement = node.gwtElement();
+					targetElement = node.asGwtElement();
 				} else if (node.isText()) {
-					targetElement = node.parent().gwtElement();
+					targetElement = node.parent().asGwtElement();
 				}
 			}
 			break;

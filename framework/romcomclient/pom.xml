@@ -3,8 +3,8 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>cc.alcina.app</groupId>
-	<artifactId>romcomclient</artifactId>
+	<groupId>cc.alcina.framework</groupId>
+	<artifactId>alcina-romcom-client</artifactId>
 	<version>1.0-SNAPSHOT</version>
 
 	<url>https://alcina.cc</url>
@@ -19,17 +19,17 @@
 	<dependencies>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>
-			<artifactId>gwtcompile</artifactId>
+			<artifactId>alcina-gwtcompile</artifactId>
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>
-			<artifactId>servlet</artifactId>
+			<artifactId>alcina-servlet</artifactId>
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>cc.alcina.framework</groupId>
-			<artifactId>gwtcompiler-maven-plugin</artifactId>
+			<artifactId>alcina-gwtcompiler-maven-plugin</artifactId>
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
@@ -37,7 +37,7 @@
 		<plugins>
 			<plugin>
 				<groupId>cc.alcina.framework</groupId>
-				<artifactId>gwtcompiler-maven-plugin</artifactId>
+				<artifactId>alcina-gwtcompiler-maven-plugin</artifactId>
 				<version>1.0-SNAPSHOT</version>
 				<executions>
 					<execution>

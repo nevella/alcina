@@ -7,6 +7,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.google.gwt.core.client.GWT;
 
@@ -169,6 +170,11 @@ public abstract class StandaloneObjectStore implements ObjectStore {
 		public void put(Entity obj) {
 			FastIdLookup lookup = ensureLookup(obj.getClass());
 			lookup.put(obj, obj.getId() == 0);
+		}
+
+		public int size() {
+			return lookups.values().stream().map(il -> il.values().size())
+					.collect(Collectors.summingInt(i -> i));
 		}
 	}
 }

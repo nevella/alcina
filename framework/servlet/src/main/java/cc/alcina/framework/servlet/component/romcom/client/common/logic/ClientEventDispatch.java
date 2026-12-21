@@ -154,7 +154,8 @@ class ClientEventDispatch {
 							.elements();
 					for (int idx = 0; idx < childElements.size(); idx++) {
 						DomNode node = childElements.get(idx);
-						if (node.gwtElement().getPropertyBoolean("selected")) {
+						if (node.asGwtElement()
+								.getPropertyBoolean("selected")) {
 							eventData.selectedIndicies.add(idx);
 						}
 					}

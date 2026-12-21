@@ -1,10 +1,5 @@
 Local maven repo
 
-Includes intermediate artifacts - 
-alcina/subproject/romcomclient/target/romcomclient-1.0-SNAPSHOT.jar
-alcina/framework/gwt-compiler-plugin/target/gwtcompiler-maven-plugin-1.0-SNAPSHOT.jar
-
-
 
  maven - 
  https://stackoverflow.com/questions/26618192/install-local-jar-dependency-as-part-of-the-lifecycle-before-maven-attempts-to
@@ -70,20 +65,6 @@ mvn org.apache.maven.plugins:maven-install-plugin:2.5.1:install-file \
 -DlocalRepositoryPath=repo \
 -Dpackaging=jar \
 -DgeneratePom=true
-
-mvn org.apache.maven.plugins:maven-install-plugin:2.5.1:install-file \
--DgroupId=cc.alcina.framework \
--DartifactId=romcomclient-1.0-SNAPSHOT.jar \
--Dversion=1.0 \
--Dfile=../../../alcina/subproject/romcomclient/target/romcomclient-1.0-SNAPSHOT.jar \
--DlocalRepositoryPath=repo
-
-mvn org.apache.maven.plugins:maven-install-plugin:2.5.1:install-file \
--DgroupId=cc.alcina.framework \
--DartifactId=gwtcompiler-maven-plugin \
--Dversion=1.0 \
--Dfile=../../../alcina/framework/gwt-compiler-plugin/target/gwtcompiler-maven-plugin-1.0-SNAPSHOT.jar \
--DlocalRepositoryPath=repo
 
 mvn org.apache.maven.plugins:maven-install-plugin:2.5.1:install-file \
 -DgroupId=cc.alcina.framework \

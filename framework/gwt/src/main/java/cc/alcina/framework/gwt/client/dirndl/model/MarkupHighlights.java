@@ -9,9 +9,6 @@ import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.LocalDom;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
-import cc.alcina.framework.gwtpeer.client.dom.Location.Range;
 import cc.alcina.framework.common.client.serializer.TypeSerialization;
 import cc.alcina.framework.common.client.util.IntPair;
 import cc.alcina.framework.common.client.util.Timer;
@@ -24,6 +21,9 @@ import cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Click;
 import cc.alcina.framework.gwt.client.dirndl.event.LayoutEvents.Bind;
 import cc.alcina.framework.gwt.client.dirndl.event.ModelEvent;
 import cc.alcina.framework.gwt.client.dirndl.event.NodeEvent;
+import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.gwtpeer.client.dom.Location.Range;
 
 /**
  * <p>
@@ -193,7 +193,7 @@ public class MarkupHighlights extends Model.Fields {
 			if (wrapped.isEmpty()) {
 				return;
 			}
-			Element gwtElement = wrapped.get(0).gwtElement();
+			Element gwtElement = wrapped.get(0).asGwtElement();
 			// FIXME - this is to workaround out-of-order client processing -
 			// revisit with romcom.trans
 			Timer.Provider.get()

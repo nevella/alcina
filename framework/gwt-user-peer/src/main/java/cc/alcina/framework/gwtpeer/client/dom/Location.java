@@ -1309,6 +1309,11 @@ public class Location implements Comparable<Location> {
 				containingNode, locationContext);
 	}
 
+	public Location toStartOfTextLocation() {
+		Preconditions.checkState(containingNode.isText());
+		return containingNode.asLocation();
+	}
+
 	public Location toEndTextLocationIfAtStart() {
 		ensureCurrent();
 		if (isAtNodeStart() && index != 0) {

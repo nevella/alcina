@@ -585,7 +585,7 @@ public class ElementAttachId extends NodeAttachId implements ElementRemote {
 					.elements();
 			for (int idx = 0; idx < childElements.size(); idx++) {
 				DomNode node = childElements.get(idx);
-				ElementAttachId typed = node.gwtElement().attachIdRemote();
+				ElementAttachId typed = node.asGwtElement().attachIdRemote();
 				typed.selected = indexSet.contains(idx);
 			}
 		}

@@ -11,14 +11,12 @@ import com.google.gwt.dom.client.Selection;
 import com.google.gwt.dom.client.Text;
 import com.google.gwt.dom.client.behavior.ElementBehavior;
 import com.google.gwt.dom.client.behavior.HasElementBehaviors;
-import cc.alcina.framework.common.client.regexp.shared.MatchResult;
-import cc.alcina.framework.common.client.regexp.shared.RegExp;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
-import cc.alcina.framework.gwtpeer.client.dom.DomNode.SplitResult;
 import cc.alcina.framework.common.client.reflection.Property;
 import cc.alcina.framework.common.client.reflection.Reflections;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
+import cc.alcina.framework.common.client.regexp.shared.MatchResult;
+import cc.alcina.framework.common.client.regexp.shared.RegExp;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Binding;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Binding.Type;
@@ -34,6 +32,8 @@ import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentIsolate;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentModel;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.FragmentNode;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.TextNode;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode.SplitResult;
 
 /**
  * The base class for a visual model of a decorated measure, such as a hashtag
@@ -214,7 +214,7 @@ public abstract class DecoratorNode<WT, SR> extends EditNode implements
 		if (cursorTarget == null) {
 			cursorTarget = nodes().append(new TextNode(""));
 		}
-		Node cursorGwtNode = cursorTarget.domNode().gwtNode();
+		Node cursorGwtNode = cursorTarget.domNode().asGwtNode();
 		Selection selection = Document.get().getSelection();
 		selection.collapse(cursorGwtNode, 0);// after zws
 	}

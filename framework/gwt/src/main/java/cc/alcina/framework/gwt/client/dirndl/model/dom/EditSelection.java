@@ -7,12 +7,12 @@ import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Node;
 import com.google.gwt.dom.client.Selection;
 
+import cc.alcina.framework.common.client.util.FormatBuilder;
+import cc.alcina.framework.common.client.util.NestedName;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode.DomNodeTree;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode.SplitResult;
 import cc.alcina.framework.gwtpeer.client.dom.Location;
-import cc.alcina.framework.common.client.util.FormatBuilder;
-import cc.alcina.framework.common.client.util.NestedName;
 
 /**
  * A utility wrapper around a DOM Selection, for use by annotators and
@@ -126,16 +126,16 @@ public class EditSelection {
 		}
 		if (modifiedAnchorLocation != null) {
 			selection.collapse(
-					modifiedAnchorLocation.getContainingNode().gwtNode(),
+					modifiedAnchorLocation.getContainingNode().asGwtNode(),
 					modifiedAnchorLocation.indexInNode());
 			Location extendTo = modifiedFocusLocation != null
 					? modifiedFocusLocation
 					: selection.getFocusLocation();
-			selection.extend(extendTo.getContainingNode().gwtNode(),
+			selection.extend(extendTo.getContainingNode().asGwtNode(),
 					extendTo.indexInNode());
 		} else if (modifiedFocusLocation != null) {
 			Location extendTo = modifiedFocusLocation;
-			selection.extend(extendTo.getContainingNode().gwtNode(),
+			selection.extend(extendTo.getContainingNode().asGwtNode(),
 					extendTo.indexInNode());
 		}
 	}

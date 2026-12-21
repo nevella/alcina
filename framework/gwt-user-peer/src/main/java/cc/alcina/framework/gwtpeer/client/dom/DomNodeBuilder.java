@@ -217,12 +217,12 @@ public class DomNodeBuilder {
 
 	public DomNode wrapMultiple(Set<DomNode> toWrap) {
 		com.google.gwt.dom.client.Node gwtNode = relativeTo.isGwtNode()
-				? relativeTo.gwtNode()
+				? relativeTo.asGwtNode()
 				: null;
 		try {
 			if (gwtNode != null) {
 				List<com.google.gwt.dom.client.Node> gwtNodes = toWrap.stream()
-						.map(DomNode::gwtNode).toList();
+						.map(DomNode::asGwtNode).toList();
 				gwtNode.getOwnerDocument().setWillReattach(gwtNodes);
 				gwtNode.mutationGroups().enterWrap();
 				/*

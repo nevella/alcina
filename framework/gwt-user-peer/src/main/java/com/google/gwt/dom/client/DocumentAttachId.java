@@ -17,10 +17,10 @@ import com.google.gwt.dom.client.mutations.LocationMutation;
 import com.google.gwt.dom.client.mutations.MutationNode;
 import com.google.gwt.dom.client.mutations.MutationRecord;
 import com.google.gwt.dom.client.mutations.SelectionRecord;
-import cc.alcina.framework.common.client.util.AsyncCallback;
 
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
 import cc.alcina.framework.common.client.util.AlcinaCollections;
+import cc.alcina.framework.common.client.util.AsyncCallback;
 import cc.alcina.framework.common.client.util.Ax;
 import cc.alcina.framework.common.client.util.Topic;
 
@@ -608,7 +608,12 @@ public class DocumentAttachId extends NodeAttachId
 		case attributes:
 			switch (mutation.attributeName) {
 			case "id":
-				elementsById.put(mutation.newValue, mutation.target.attachId);
+				elementsById.remove(mutation.oldValue,
+						mutation.target.attachId);
+				if (mutation.newValue != null) {
+					elementsById.put(mutation.newValue,
+							mutation.target.attachId);
+				}
 				break;
 			}
 			break;

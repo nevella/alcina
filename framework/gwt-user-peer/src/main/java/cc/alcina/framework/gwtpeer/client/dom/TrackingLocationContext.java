@@ -160,7 +160,7 @@ class TrackingLocationContext implements LocationContext {
 					Document gwtDoc = (Document) toClear.document.w3cDoc();
 					List<Node> willReattach = gwtDoc.getWillReattach();
 					if (willReattach != null
-							&& willReattach.contains(toClear.gwtNode())) {
+							&& willReattach.contains(toClear.asGwtNode())) {
 						return;
 					}
 				}
@@ -1123,7 +1123,7 @@ class TrackingLocationContext implements LocationContext {
 				Ax.err("Location exception: [%s->%s] %s :: -> %s [correct: %s] - node/attachid: %s/%s",
 						documentMutationPosition, getDocumentMutationPosition(),
 						preEnsure, locationTuple, cumulative, n.toIndexDebug(),
-						n.gwtNode().getAttachId());
+						n.asGwtNode().getAttachId());
 				validationLocation = locationClone.clone();
 				ensureCurrent(validationLocation, true);
 				throw new LocationValidationException();
@@ -1146,7 +1146,7 @@ class TrackingLocationContext implements LocationContext {
 				Location location = n.asLocation();
 				IndexTuple preEnsure = location.asIndexTuple();
 				Ax.out("%s :: %s", preEnsure, location.getContainingNode()
-						.gwtNode().toNameAttachId());
+						.asGwtNode().toNameAttachId());
 			}
 		});
 	}

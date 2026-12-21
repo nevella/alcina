@@ -13,6 +13,7 @@ import com.google.gwt.event.dom.client.DomEvent;
 import com.google.gwt.event.dom.client.KeyCodes;
 import com.google.gwt.user.client.Event.NativePreviewEvent;
 
+import cc.alcina.framework.common.client.Preconditions;
 import cc.alcina.framework.gwt.client.dirndl.event.NodeEvent;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.gwtpeer.client.dom.Location;
@@ -171,6 +172,19 @@ public interface EditAreaBehavior {
 				} else {
 					shiftedFocusLocation = focusLocation
 							.textRelativeLocation(numericDelta, false);
+					// beginnings of handling selection of empty elements
+					if (shiftedFocusLocation.getTreeIndex() != focusLocation
+							.getTreeIndex()) {
+						Preconditions
+								.checkState(shiftedFocusLocation.isTextNode());
+						if (numericDelta < 0) {
+							shiftedFocusLocation = shiftedFocusLocation
+									.toEndOfTextLocation();
+						} else {
+							shiftedFocusLocation = shiftedFocusLocation
+									.toStartOfTextLocation();
+						}
+					}
 					defaultBehaviorShiftedFocusLocation = shiftedFocusLocation;
 				}
 			}

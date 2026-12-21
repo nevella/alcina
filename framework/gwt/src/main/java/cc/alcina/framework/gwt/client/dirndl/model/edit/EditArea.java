@@ -479,6 +479,7 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 	public List<ElementBehavior> getBehaviors() {
 		return List.of(
 				new ElementBehavior.DisableContentEditableOnIsolateMousedown(),
+				new ElementBehavior.MarkDomSelectionBehaviour(),
 				new EditAreaBehavior.ExtendKeyboardNavigationAction2(),
 				new EditAreaBehavior.RejectConflictingMutation());
 	}
@@ -499,7 +500,7 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 		last.ifPresentOrElse(SuggestingNode::collapseSelectionToStart, () -> {
 			DomNode lastDescendant = provideElement().asDomNode().relative()
 					.lastDescendant();
-			Document.get().getSelection().collapse(lastDescendant.gwtNode());
+			Document.get().getSelection().collapse(lastDescendant.asGwtNode());
 		});
 	}
 
@@ -521,7 +522,7 @@ public class EditArea extends Model.Fields implements FocusOnBind, HasTag,
 		provideElement().asDomNode().stream().filter(DomNode::isText)
 				.reduce(Ax.last()).ifPresent(lastText -> {
 					Selection selection = Document.get().getSelection();
-					selection.collapse(lastText.gwtNode(),
+					selection.collapse(lastText.asGwtNode(),
 							lastText.textLengthSelf());
 				});
 	}

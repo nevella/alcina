@@ -2,6 +2,7 @@ package com.google.gwt.dom.client.behavior;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import com.google.gwt.dom.client.BrowserEvents;
 import com.google.gwt.dom.client.Document;
@@ -20,9 +21,10 @@ import cc.alcina.framework.common.client.logic.reflection.Registration;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Bean.PropertySource;
 import cc.alcina.framework.common.client.logic.reflection.reachability.Reflected;
-import cc.alcina.framework.common.client.util.IntPair;
+import cc.alcina.framework.common.client.util.AlcinaCollections;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.gwtpeer.client.dom.Location;
+import cc.alcina.framework.gwtpeer.client.dom.Location.Range;
 
 /**
  * <p>
@@ -121,34 +123,101 @@ public interface ElementBehavior extends EventBehavior {
 			return BrowserEvents.SELECTIONCHANGE;
 		}
 
+		transient boolean contains = false;
+
+		transient ElementBehavior registerAllEventsBehavior;
+
+		public MarkContainsCursorBehaviour() {
+			registerAllEventsBehavior = this;
+		}
+
+		MarkContainsCursorBehaviour(ElementBehavior registerAllEventsBehavior) {
+			this.registerAllEventsBehavior = registerAllEventsBehavior;
+		}
+
 		@Override
 		public void onNativeEvent(NativePreviewEvent event,
 				Element registeredElement,
 				RegisterAllEvents registerAllEvents) {
 			if (!registeredElement.asDomNode().isAttached()) {
 				// a little messy - handle higher up?
-				registerAllEvents.registerAllEvents(registeredElement, this,
-						false);
+				registerAllEvents.registerAllEvents(registeredElement,
+						registerAllEventsBehavior, false);
 				return;
 			}
 			Selection selection = Document.get().getSelection();
-			boolean contains = false;
+			contains = false;
 			if (selection.hasAttachedSelection()) {
-				IntPair elementPair = registeredElement.asDomNode().asRange()
-						.toIntPair();
-				int selectionIndex = selection.getFocusLocation().getIndex();
-				contains = elementPair.containsExBoundaries(selectionIndex)
-						|| selection.isCollapsed()
-								&& elementPair.i1 == selectionIndex;
+				contains = registeredElement.asDomNode().asRange().toIntPair()
+						.intersectsWithNonPoint(selection.asRange().toIntPair())
+						|| (selection.isCollapsed()
+								&& registeredElement.asDomNode().asRange()
+										.contains(selection.asRange()));
 			}
 			if (contains) {
 				registeredElement.setAttribute(CONTAINS_CURSOR, "true");
-				registerAllEvents.registerAllEvents(registeredElement, this,
-						true);
+				registerAllEvents.registerAllEvents(registeredElement,
+						registerAllEventsBehavior, true);
 			} else {
 				registeredElement.removeAttribute(CONTAINS_CURSOR);
-				registerAllEvents.registerAllEvents(registeredElement, this,
-						false);
+				registerAllEvents.registerAllEvents(registeredElement,
+						registerAllEventsBehavior, false);
+			}
+		}
+
+		@Override
+		public void onNativeEvent(NativePreviewEvent event,
+				Element registeredElement) {
+			throw new UnsupportedOperationException();
+		}
+	}
+
+	/**
+	 * <p>
+	 * Since css:selection only applies to text nodes, 'attribute' type nodes
+	 * (such as x:after{contents:attr}) and other non-text non-zero domrect
+	 * nodes require additional kit to display selection highlight state
+	 *
+	 */
+	public static class MarkDomSelectionBehaviour
+			extends ElementBehavior.NonParameterised {
+		static final String DOM_SELECTION = "dom-selection";
+
+		public static void clearUiAttribute(Element elem) {
+			elem.removeAttribute(DOM_SELECTION);
+		}
+
+		@Override
+		public String getEventType() {
+			return BrowserEvents.SELECTIONCHANGE;
+		}
+
+		transient MarkContainsCursorBehaviour containsBehavior = new MarkContainsCursorBehaviour(
+				this);
+
+		transient Set<Element> markedElements = AlcinaCollections
+				.newUniqueSet();
+
+		@Override
+		public void onNativeEvent(NativePreviewEvent event,
+				Element registeredElement,
+				RegisterAllEvents registerAllEvents) {
+			containsBehavior.onNativeEvent(event, registeredElement,
+					registerAllEvents);
+			markedElements.forEach(MarkDomSelectionBehaviour::clearUiAttribute);
+			markedElements.clear();
+			if (containsBehavior.contains) {
+				Selection selection = Document.get().getSelection();
+				Range range = selection.asRange();
+				range.stream().forEach(loc -> {
+					DomNode node = loc.getContainingNode();
+					if (node.isElement() && range.contains(node.asRange())) {
+						Element elem = node.asGwtElement();
+						if (markedElements.add(elem)) {
+							elem.setAttribute(DOM_SELECTION, "true");
+						}
+					}
+				});
 			}
 		}
 
@@ -377,7 +446,7 @@ public interface ElementBehavior extends EventBehavior {
 								.previousSibling();
 						if (previousSibling != null
 								&& previousSibling.isText()) {
-							selection.collapse(previousSibling.gwtNode());
+							selection.collapse(previousSibling.asGwtNode());
 						}
 					} else if (containingNode.attrIs("contenteditable",
 							"true")) {
@@ -387,7 +456,7 @@ public interface ElementBehavior extends EventBehavior {
 							DomNode lastChild = focusNode.asDomNode().children
 									.lastNode();
 							if (lastChild != null) {
-								selection.collapse(lastChild.gwtNode());
+								selection.collapse(lastChild.asGwtNode());
 							}
 						}
 					}

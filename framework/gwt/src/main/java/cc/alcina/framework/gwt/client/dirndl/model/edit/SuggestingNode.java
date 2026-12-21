@@ -7,7 +7,6 @@ import com.google.gwt.dom.client.behavior.ElementBehavior;
 import com.google.gwt.dom.client.behavior.ElementOffsetsRequired;
 import com.google.gwt.dom.client.behavior.HasElementBehaviors;
 
-import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.common.client.reflection.TypedProperties;
 import cc.alcina.framework.gwt.client.behavior.EditAreaBehavior;
 import cc.alcina.framework.gwt.client.dirndl.annotation.Binding;
@@ -17,6 +16,7 @@ import cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focus;
 import cc.alcina.framework.gwt.client.dirndl.event.DomEvents.Focusin;
 import cc.alcina.framework.gwt.client.dirndl.model.fragment.TextNode;
 import cc.alcina.framework.gwt.client.dirndl.model.suggest.Suggestor;
+import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 
 /**
  * A node in an editable DOM region serving as the input for a {@link Suggestor}
@@ -96,7 +96,7 @@ public class SuggestingNode extends EditNode
 			return;
 		}
 		DomNode domNode = provideElement().asDomNode();
-		Selection selection = domNode.gwtNode().getOwnerDocument()
+		Selection selection = domNode.asGwtNode().getOwnerDocument()
 				.getSelection();
 		boolean collapse = !selection.hasAttachedSelection()
 				|| !domNode.asRange().contains(selection.getFocusLocation());

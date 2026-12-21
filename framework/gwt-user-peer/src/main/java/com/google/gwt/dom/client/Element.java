@@ -924,7 +924,10 @@ public class Element extends Node implements ClientDomElement,
 		// FIXME - dirndl - doesn't actually remove. To remove via mutation
 		// (which isn't really covered in the w3c DomMutation) spec, possibly
 		// add another field to the Mutation API
-		mutations().notifyAttributeModification(this, name, "");
+		/*
+		 * ...later, using null as a remove marker
+		 */
+		mutations().notifyAttributeModification(this, name, null);
 		sync(() -> remote().removeAttribute(name));
 	}
 

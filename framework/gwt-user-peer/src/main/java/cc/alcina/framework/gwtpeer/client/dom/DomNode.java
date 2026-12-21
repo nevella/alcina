@@ -477,11 +477,11 @@ public class DomNode {
 		return (ProcessingInstruction) node;
 	}
 
-	public com.google.gwt.dom.client.Node gwtNode() {
+	public com.google.gwt.dom.client.Node asGwtNode() {
 		return (com.google.gwt.dom.client.Node) node;
 	}
 
-	public com.google.gwt.dom.client.Element gwtElement() {
+	public com.google.gwt.dom.client.Element asGwtElement() {
 		return (com.google.gwt.dom.client.Element) node;
 	}
 
@@ -520,7 +520,7 @@ public class DomNode {
 	}
 
 	public boolean isAttached() {
-		return isGwtNode() ? gwtNode().isAttached()
+		return isGwtNode() ? asGwtNode().isAttached()
 				: document.getDocumentElementNode().isAncestorOf(this);
 	}
 
@@ -723,12 +723,13 @@ public class DomNode {
 	 */
 	public DomNode strip() {
 		List<DomNode> nodes = children.nodes();
-		com.google.gwt.dom.client.Node gwtNode = isGwtNode() ? gwtNode() : null;
+		com.google.gwt.dom.client.Node gwtNode = isGwtNode() ? asGwtNode()
+				: null;
 		try {
 			if (gwtNode != null) {
 				gwtNode.mutationGroups().enterStrip();
 				List<com.google.gwt.dom.client.Node> gwtNodes = nodes.stream()
-						.map(DomNode::gwtNode).toList();
+						.map(DomNode::asGwtNode).toList();
 				gwtNode.getOwnerDocument().setWillReattach(gwtNodes);
 				/*
 				 * the location mutations will operate directly on the stripped
@@ -2510,7 +2511,7 @@ public class DomNode {
 
 	public String toShortDebugString() {
 		if (isGwtNode()) {
-			return Ax.format("%s :: %s", gwtNode().toNameAttachId(),
+			return Ax.format("%s :: %s", asGwtNode().toNameAttachId(),
 					Ax.ntrim(Ax.trimForLogging(textContent()), 25));
 		} else {
 			return Ax.format("%s :: %s", toTagClassName(),
@@ -2574,11 +2575,11 @@ public class DomNode {
 	}
 
 	public boolean hasBehavior(Class<? extends ElementBehavior> clazz) {
-		return isElement() && gwtElement().hasBehavior(clazz);
+		return isElement() && asGwtElement().hasBehavior(clazz);
 	}
 
 	public AttachId attachId() {
-		return AttachId.forNode(gwtNode());
+		return AttachId.forNode(asGwtNode());
 	}
 
 	public boolean isCDataSectionNode() {

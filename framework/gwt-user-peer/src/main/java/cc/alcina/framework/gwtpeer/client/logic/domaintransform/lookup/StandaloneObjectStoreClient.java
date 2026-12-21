@@ -134,6 +134,7 @@ public class StandaloneObjectStoreClient extends StandaloneObjectStore {
 				|| mappedObjects.contains(entity)) {
 			return;
 		}
+		mappedObjects.put(entity);
 		Class<? extends Entity> clazz = entity.getClass();
 		FastIdLookup lookup = ensureLookup(clazz);
 		lookup.put(entity, entity.getId() == 0);
@@ -148,7 +149,6 @@ public class StandaloneObjectStoreClient extends StandaloneObjectStore {
 								.collect(Collectors.toList()));
 		childRegisterReflectors.stream().map(p -> p.get(entity))
 				.forEach(this::addObjectOrCollectionToEndOfQueue);
-		mappedObjects.put(entity);
 	}
 
 	public synchronized void registerAsync(Collection registerableDomainObjects,

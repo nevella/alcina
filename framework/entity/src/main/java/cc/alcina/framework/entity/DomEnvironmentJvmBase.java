@@ -12,11 +12,11 @@ import com.google.gwt.dom.client.Document.RemoteType;
 
 import cc.alcina.framework.common.client.WrappedRuntimeException;
 import cc.alcina.framework.common.client.context.LooseContext;
+import cc.alcina.framework.common.client.util.CommonUtils;
 import cc.alcina.framework.gwtpeer.client.dom.DomDocument;
 import cc.alcina.framework.gwtpeer.client.dom.DomEnvironment;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode;
 import cc.alcina.framework.gwtpeer.client.dom.DomNode.XpathEvaluator;
-import cc.alcina.framework.common.client.util.CommonUtils;
 
 public abstract class DomEnvironmentJvmBase implements DomEnvironment {
 	@Override
@@ -105,7 +105,7 @@ public abstract class DomEnvironmentJvmBase implements DomEnvironment {
 	String getGwtNodeMarkup(DomNode domNode, boolean pretty, boolean asXml) {
 		String markup = null;
 		if (domNode.isElement()) {
-			markup = domNode.gwtElement().getOuterHtml(pretty, !asXml);
+			markup = domNode.asGwtElement().getOuterHtml(pretty, !asXml);
 		} else if (domNode.isDocumentNode()) {
 			markup = getGwtNodeMarkup(domNode.document.getDocumentElementNode(),
 					pretty, asXml);

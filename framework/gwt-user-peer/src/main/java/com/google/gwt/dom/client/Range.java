@@ -181,7 +181,7 @@ public class Range implements org.w3c.dom.ranges.Range {
 			com.google.gwt.dom.client.Node lastCloned = null;
 			for (;;) {
 				com.google.gwt.dom.client.Node cloned = ascentCursor
-						.cloneNode(false).gwtNode();
+						.cloneNode(false).asGwtNode();
 				if (lastCloned != null) {
 					cloned.appendChild(lastCloned);
 				}
